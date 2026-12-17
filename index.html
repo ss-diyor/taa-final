@@ -154,11 +154,10 @@ textarea{resize:vertical;min-height:80px}input[type=password]:focus,textarea:foc
 <div class="chips" id="chips"></div><div class="err" id="err"></div>
 <button class="btn full" id="goRand" data-i="goRand"></button></div>
 <label class="t"><input type="checkbox" id="instant" checked=""> <span data-i="instant"></span></label>
-<div class="mode"><h2 data-i="modeC"></h2><div class="mu" data-i="modeCd"></div>
+<div class="mode"><h2 data-i="modeC"></h2>
 <div class="mkh"><span id="mkTxt"></span><span id="mkPct"></span></div>
 <div class="bar mkbar"><i id="mkBar"></i></div>
 <div class="mkg" id="mkGrid"></div>
-<div class="mu" data-i="mkLegend" style="margin-top:10px;font-size:.85rem"></div>
 <button class="btn full" id="goMock"></button></div>
 </section>
 <a class="dl" id="pdfLink" href="https://drive.google.com/drive/folders/1MODVtauYfwDqXUM8JPPaTDSH10yM-_ND?usp=sharing" target="_blank" rel="noopener">
@@ -300,7 +299,7 @@ loadBank();
 
 /* ---------- Translations ---------- */
 const I18N={
-en:{title:'Final Test',modeC:'Mode C: Exam mocks',modeCd:'30 sequential mocks, each with 30 questions and a 60-minute countdown. The first 8 mocks share no questions; later mocks never repeat questions from the previous three. Correct answers are shown only at the end.',mkDone:'{0} / {1} mocks completed',mkNext:'Next',mkUp:'Upcoming',mkLegend:'Green = completed (can be retaken) · Blue = next available · Gray = upcoming.',mkStart:'Start Mock {0}',mkRetakeQ:'Retake Mock {0}? Your best score will be kept.',mockN:'Mock {0}',mode_mock:'Mock',timeUp:'Time is up! Your test has been submitted.',pdfDl:'Download the answer bank as PDF',subtitle:'TAA · Final test · {0} questions',expl:'Explanation',lblExp:'Explanation (optional)',
+en:{title:'Final Test',modeC:'Mode C: Exam mocks',mkDone:'{0} / {1} mocks completed',mkNext:'Next',mkUp:'Locked',mkStart:'Start Mock {0}',mkRetakeQ:'Retake Mock {0}? Your best score will be kept.',mockN:'Mock {0}',mode_mock:'Mock',timeUp:'Time is up! Your test has been submitted.',pdfDl:'Download the answer bank as PDF',subtitle:'TAA · Final test · {0} questions',expl:'Explanation',lblExp:'Explanation (optional)',
 modeA:'Mode A: Full test',modeAd:'All questions in the original order.',goFull:'Start full test',
 modeB:'Mode B: Custom random test',modeBd:'Pick how many questions you want. Smart selection: questions you have not seen yet or got wrong come up more often, and questions from your last tests come up less.',range:'questions (1–{0})',goRand:'Start random test',
 instant:'Show correct answer immediately after each question',errCount:'Enter a whole number from 1 to {0}.',
@@ -326,7 +325,7 @@ aSqPh:'Search questions and options to edit',fMod:'Modified',fFlag:'To check',ta
 editQ:'Edit question {0}',newQ:'New question',lblQ:'Question text',lblOpt:'Option {0}',lblCorr:'Correct',eSave:'Save',eSaveNext:'Save and next',eBack:'Back to list',eDel:'Delete question',eReset:'Restore original',eFlagT:'Mark for check',
 errQ:'Question text cannot be empty.',errOpt:'Fill in all four options.',errCorr:'Select at least one correct answer.',aSaved:'Saved.',aDeleted:'Question deleted.',aRestored:'Original restored.',aImported:'Imported {0} questions.',aAdded:'Question added.',delQ2:'Delete question {0}? This cannot be undone.',
 noteTitle:'Update',finishHere:'Finish here',fhQ:'Finish here? Results will be based on the first {0} of {1} questions (up to your last answered question). Unanswered questions in this range count as skipped.',fhNone:'Answer at least one question first.',partialNote:'Finished early: results are based on the first {0} of {1} questions.',partialTag:'partial',aProfile:'Student profile',aExit:'Exit profile',aSearch:'Search all questions',aFMinus:'Decrease font size',aFPlus:'Increase font size',aTheme:'Toggle theme',aDel:'Delete profile'},
-uz:{title:'Yakuniy test',modeC:'C rejim: Mock imtihonlar',modeCd:'30 ta ketma-ket mock: har birida 30 ta savol va 60 daqiqalik vaqt. Dastlabki 8 ta mockda savollar takrorlanmaydi, keyingi mocklarga oldingi 3 ta mock savollari tushmaydi. To‘g‘ri javoblar faqat oxirida ko‘rsatiladi.',mkDone:'{0} / {1} ta mock yakunlandi',mkNext:'Keyingi',mkUp:'Yopiq',mkLegend:'Yashil — yakunlangan (qayta ishlash mumkin) · Ko‘k — navbatdagi · Kulrang — hali ochilmagan.',mkStart:'Mock {0} ni boshlash',mkRetakeQ:'Mock {0} ni qayta ishlaysizmi? Eng yaxshi natijangiz saqlanib qoladi.',mockN:'Mock {0}',mode_mock:'Mock',timeUp:'Vaqt tugadi! Test avtomatik yakunlandi.',pdfDl:'Javoblar bankini PDF formatda yuklab olish',subtitle:'TAA · Final test · {0} ta savol',expl:'Izoh',lblExp:'Izoh (ixtiyoriy)',
+uz:{title:'Yakuniy test',modeC:'C rejim: Mock imtihonlar',mkDone:'{0} / {1} ta mock yakunlandi',mkNext:'Keyingi',mkUp:'Yopiq',mkStart:'Mock {0} ni boshlash',mkRetakeQ:'Mock {0} ni qayta ishlaysizmi? Eng yaxshi natijangiz saqlanib qoladi.',mockN:'Mock {0}',mode_mock:'Mock',timeUp:'Vaqt tugadi! Test avtomatik yakunlandi.',pdfDl:'Javoblar bankini PDF formatda yuklab olish',subtitle:'TAA · Final test · {0} ta savol',expl:'Izoh',lblExp:'Izoh (ixtiyoriy)',
 modeA:'A rejim: To‘liq test',modeAd:'Barcha savollar asl tartibda.',goFull:'To‘liq testni boshlash',
 modeB:'B rejim: Tasodifiy test',modeBd:'Savollar sonini tanlang. Aqlli tanlov: hali ishlamagan va xato qilgan savollaringiz ko‘proq, oxirgi testlaringizdagi savollar esa kamroq tushadi.',range:'ta savol (1–{0})',goRand:'Tasodifiy testni boshlash',
 instant:'Har bir savoldan keyin to‘g‘ri javobni darhol ko‘rsatish',errCount:'1 dan {0} gacha butun son kiriting.',
