@@ -113,6 +113,17 @@ textarea{resize:vertical;min-height:80px}input[type=password]:focus,textarea:foc
 .ex{margin-top:12px;padding:10px 14px;border-left:4px solid var(--ac);background:var(--acs);border-radius:10px;font-size:.95rem}.ex b{color:var(--ac)}
 .rv .ex{margin-top:8px}.so+.ex{margin-top:10px}
 .dl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:14px 18px;background:var(--card);border:1px solid var(--ln);border-radius:14px;color:var(--ac);font-weight:600;text-decoration:none;text-align:center}
+.mkh{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-size:.9rem;color:var(--mu);font-weight:600}
+#mkTxt{color:var(--tx);font-weight:700;font-size:.95rem}
+.mkbar{margin:8px 0 12px}
+.mkg{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+@media(max-width:600px){.mkg{grid-template-columns:repeat(5,1fr)}}
+.mk{display:flex;flex-direction:column;align-items:center;gap:1px;border:1px solid var(--ln);background:var(--bg);color:var(--mu);border-radius:10px;padding:8px 2px;line-height:1.15;min-width:0}
+.mk b{font-size:1rem}.mk span{font-size:.62rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mk.d{background:var(--oks);border-color:var(--ok);color:var(--ok)}
+.mk.n{background:var(--ac);border-color:var(--ac);color:#fff}:root[data-theme="dark"] .mk.n{color:#0f1220}
+.mk:disabled{cursor:default;opacity:.8}.mk:not(:disabled):hover{border-color:var(--ac)}
+#timer{font-weight:700;color:var(--ac);font-variant-numeric:tabular-nums}#timer.low{color:var(--no)}
 .dl:hover{border-color:var(--ac);text-decoration:underline}.dl svg{width:24px;height:22px;flex:none}
 </style></head><body><div class="w">
 
@@ -143,13 +154,19 @@ textarea{resize:vertical;min-height:80px}input[type=password]:focus,textarea:foc
 <div class="chips" id="chips"></div><div class="err" id="err"></div>
 <button class="btn full" id="goRand" data-i="goRand"></button></div>
 <label class="t"><input type="checkbox" id="instant" checked=""> <span data-i="instant"></span></label>
+<div class="mode"><h2 data-i="modeC"></h2><div class="mu" data-i="modeCd"></div>
+<div class="mkh"><span id="mkTxt"></span><span id="mkPct"></span></div>
+<div class="bar mkbar"><i id="mkBar"></i></div>
+<div class="mkg" id="mkGrid"></div>
+<div class="mu" data-i="mkLegend" style="margin-top:10px;font-size:.85rem"></div>
+<button class="btn full" id="goMock"></button></div>
 </section>
 <a class="dl" id="pdfLink" href="https://drive.google.com/drive/folders/1MODVtauYfwDqXUM8JPPaTDSH10yM-_ND?usp=sharing" target="_blank" rel="noopener">
 <svg viewBox="0 0 87.3 78" aria-hidden="true"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0-1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>
 <span data-i="pdfDl"></span></a>
 
 <section id="quiz" hidden="">
-<div class="top"><span id="mode"></span><span id="pos"></span></div>
+<div class="top"><span id="mode"></span><span id="timer" hidden=""></span><span id="pos"></span></div>
 <div class="bar"><i id="pb"></i></div>
 <div class="card"><div class="q" id="qt"></div><div id="opts"></div>
 <div class="nav"><button class="btn sec" id="prev" data-i="back"></button><button class="btn" id="next"></button></div></div>
@@ -283,9 +300,9 @@ loadBank();
 
 /* ---------- Translations ---------- */
 const I18N={
-en:{title:'Final Test',pdfDl:'Download the answer bank as PDF',subtitle:'TAA · Final test · {0} questions',expl:'Explanation',lblExp:'Explanation (optional)',
+en:{title:'Final Test',modeC:'Mode C: Exam mocks',modeCd:'30 sequential mocks, each with 30 questions and a 60-minute countdown. The first 8 mocks share no questions; later mocks never repeat questions from the previous three. Correct answers are shown only at the end.',mkDone:'{0} / {1} mocks completed',mkNext:'Next',mkUp:'Upcoming',mkLegend:'Green = completed (can be retaken) · Blue = next available · Gray = upcoming.',mkStart:'Start Mock {0}',mkRetakeQ:'Retake Mock {0}? Your best score will be kept.',mockN:'Mock {0}',mode_mock:'Mock',timeUp:'Time is up! Your test has been submitted.',pdfDl:'Download the answer bank as PDF',subtitle:'TAA · Final test · {0} questions',expl:'Explanation',lblExp:'Explanation (optional)',
 modeA:'Mode A: Full test',modeAd:'All questions in the original order.',goFull:'Start full test',
-modeB:'Mode B: Custom random test',modeBd:'Pick how many questions you want. They are chosen randomly and shuffled.',range:'questions (1–{0})',goRand:'Start random test',
+modeB:'Mode B: Custom random test',modeBd:'Pick how many questions you want. Smart selection: questions you have not seen yet or got wrong come up more often, and questions from your last tests come up less.',range:'questions (1–{0})',goRand:'Start random test',
 instant:'Show correct answer immediately after each question',errCount:'Enter a whole number from 1 to {0}.',
 back:'Back',next:'Next',finish:'Finish',quit:'Quit to menu',quitQ:'Quit this test? Progress will be lost.',pos:'Question {0} / {1}',
 unans:'{0} question(s) unanswered. Finish anyway?',
@@ -299,7 +316,7 @@ welcome:'Welcome',editT:'Edit profile',newT:'New profile',setupSub:'Enter your d
 fName:'Full name',fGroup:'Academic group',eName:'Enter your full name.',eGroup:'Enter your academic group.',save:'Save and continue',cancel:'Cancel',
 editProfile:'Edit profile',group:'Group: {0}',attempts:'Attempts',average:'Average',best:'Best score',history:'Test history',
 hDate:'Date',hMode:'Mode',hTotal:'Total',hCorrect:'Correct',hWrong:'Wrong',hSkipped:'Skipped',hScore:'Score',noTests:'No completed tests yet.',
-clearH:'Clear history',clearQ:'Clear all test history for this profile?',profiles:'Profiles',addProfile:'Add new profile',active:'Active',sw:'Switch',
+clearH:'Clear history',clearQ:'Clear all test history and mock progress for this profile?',profiles:'Profiles',addProfile:'Add new profile',active:'Active',sw:'Switch',
 delQ:'Delete profile "{0}" and all of its history?',att1:'{0} attempt',attN:'{0} attempts',
 admTitle:'Admin panel',admSub:'{0} questions · {1} modified · {2} new · {3} deleted',admNote:'Changes are saved on this device only. To update the site for students, download the updated site and use it as index.html.',admBack:'Exit admin',
 addQ:'Add question',dlSite:'Download updated site',expJson:'Export JSON',impJson:'Import JSON',resetAll:'Restore original',resetAllQ:'Discard all edits and restore the original questions?',
@@ -309,9 +326,9 @@ aSqPh:'Search questions and options to edit',fMod:'Modified',fFlag:'To check',ta
 editQ:'Edit question {0}',newQ:'New question',lblQ:'Question text',lblOpt:'Option {0}',lblCorr:'Correct',eSave:'Save',eSaveNext:'Save and next',eBack:'Back to list',eDel:'Delete question',eReset:'Restore original',eFlagT:'Mark for check',
 errQ:'Question text cannot be empty.',errOpt:'Fill in all four options.',errCorr:'Select at least one correct answer.',aSaved:'Saved.',aDeleted:'Question deleted.',aRestored:'Original restored.',aImported:'Imported {0} questions.',aAdded:'Question added.',delQ2:'Delete question {0}? This cannot be undone.',
 noteTitle:'Update',finishHere:'Finish here',fhQ:'Finish here? Results will be based on the first {0} of {1} questions (up to your last answered question). Unanswered questions in this range count as skipped.',fhNone:'Answer at least one question first.',partialNote:'Finished early: results are based on the first {0} of {1} questions.',partialTag:'partial',aProfile:'Student profile',aExit:'Exit profile',aSearch:'Search all questions',aFMinus:'Decrease font size',aFPlus:'Increase font size',aTheme:'Toggle theme',aDel:'Delete profile'},
-uz:{title:'Yakuniy test',pdfDl:'Javoblar bankini PDF formatda yuklab olish',subtitle:'TAA · Final test · {0} ta savol',expl:'Izoh',lblExp:'Izoh (ixtiyoriy)',
+uz:{title:'Yakuniy test',modeC:'C rejim: Mock imtihonlar',modeCd:'30 ta ketma-ket mock: har birida 30 ta savol va 60 daqiqalik vaqt. Dastlabki 8 ta mockda savollar takrorlanmaydi, keyingi mocklarga oldingi 3 ta mock savollari tushmaydi. To‘g‘ri javoblar faqat oxirida ko‘rsatiladi.',mkDone:'{0} / {1} ta mock yakunlandi',mkNext:'Keyingi',mkUp:'Yopiq',mkLegend:'Yashil — yakunlangan (qayta ishlash mumkin) · Ko‘k — navbatdagi · Kulrang — hali ochilmagan.',mkStart:'Mock {0} ni boshlash',mkRetakeQ:'Mock {0} ni qayta ishlaysizmi? Eng yaxshi natijangiz saqlanib qoladi.',mockN:'Mock {0}',mode_mock:'Mock',timeUp:'Vaqt tugadi! Test avtomatik yakunlandi.',pdfDl:'Javoblar bankini PDF formatda yuklab olish',subtitle:'TAA · Final test · {0} ta savol',expl:'Izoh',lblExp:'Izoh (ixtiyoriy)',
 modeA:'A rejim: To‘liq test',modeAd:'Barcha savollar asl tartibda.',goFull:'To‘liq testni boshlash',
-modeB:'B rejim: Tasodifiy test',modeBd:'Savollar sonini tanlang. Ular tasodifiy tanlanadi va aralashtiriladi.',range:'ta savol (1–{0})',goRand:'Tasodifiy testni boshlash',
+modeB:'B rejim: Tasodifiy test',modeBd:'Savollar sonini tanlang. Aqlli tanlov: hali ishlamagan va xato qilgan savollaringiz ko‘proq, oxirgi testlaringizdagi savollar esa kamroq tushadi.',range:'ta savol (1–{0})',goRand:'Tasodifiy testni boshlash',
 instant:'Har bir savoldan keyin to‘g‘ri javobni darhol ko‘rsatish',errCount:'1 dan {0} gacha butun son kiriting.',
 back:'Orqaga',next:'Keyingi',finish:'Yakunlash',quit:'Menyuga chiqish',quitQ:'Testdan chiqasizmi? Natijalar saqlanmaydi.',pos:'Savol {0} / {1}',
 unans:'{0} ta savolga javob berilmagan. Baribir yakunlaysizmi?',
@@ -325,7 +342,7 @@ welcome:'Xush kelibsiz',editT:'Profilni tahrirlash',newT:'Yangi profil',setupSub
 fName:'Familiya va ism',fGroup:'Akademik guruh',eName:'Familiya va ismingizni kiriting.',eGroup:'Akademik guruhingizni kiriting.',save:'Saqlash va davom etish',cancel:'Bekor qilish',
 editProfile:'Profilni tahrirlash',group:'Guruh: {0}',attempts:'Urinishlar',average:'O‘rtacha',best:'Eng yaxshi natija',history:'Testlar tarixi',
 hDate:'Sana',hMode:'Rejim',hTotal:'Jami',hCorrect:'To‘g‘ri',hWrong:'Noto‘g‘ri',hSkipped:'O‘tkazilgan',hScore:'Natija',noTests:'Hali yakunlangan testlar yo‘q.',
-clearH:'Tarixni tozalash',clearQ:'Ushbu profilning butun test tarixi o‘chirilsinmi?',profiles:'Profillar',addProfile:'Yangi profil qo‘shish',active:'Faol',sw:'Tanlash',
+clearH:'Tarixni tozalash',clearQ:'Ushbu profilning butun test tarixi va mock natijalari o‘chirilsinmi?',profiles:'Profillar',addProfile:'Yangi profil qo‘shish',active:'Faol',sw:'Tanlash',
 delQ:'"{0}" profili va uning butun tarixi o‘chirilsinmi?',att1:'{0} ta urinish',attN:'{0} ta urinish',
 admTitle:'Admin panel',admSub:'{0} ta savol · {1} ta o‘zgartirilgan · {2} ta yangi · {3} ta o‘chirilgan',admNote:'O‘zgarishlar faqat shu qurilmada saqlanadi. Talabalar uchun saytni yangilash uchun yangilangan saytni yuklab oling va uni index.html sifatida ishlating.',admBack:'Admin paneldan chiqish',
 addQ:'Savol qo‘shish',dlSite:'Yangilangan saytni yuklab olish',expJson:'JSON eksport',impJson:'JSON import',resetAll:'Asl holiga qaytarish',resetAllQ:'Barcha o‘zgarishlar bekor qilinib, asl savollar qaytarilsinmi?',
@@ -342,7 +359,7 @@ const t=(k,...a)=>(I18N[lang][k]||I18N.en[k]||k).replace(/\{(\d)\}/g,(m,i)=>a[i]
 function plAttempts(n){return t(n===1?'att1':'attN',n)}
 
 /* ---------- State ---------- */
-let set=[],ans=[],i=0,label='full',instant=true,filter='all',cur='start',beforeSearch='start',beforeProfile='start',lastRes=null;
+let mockNo=0,set=[],ans=[],i=0,label='full',instant=true,filter='all',cur='start',beforeSearch='start',beforeProfile='start',lastRes=null;
 const isOk=(x,a)=>a!==null&&x.c.includes(a);
 
 /* ---------- Theme and font ---------- */
@@ -353,12 +370,14 @@ $('fMinus').onclick=()=>{if(si>0){si--;applyFs()}};$('fPlus').onclick=()=>{if(si
 
 /* ---------- Navigation ---------- */
 const show=id=>{if(!me()&&id!=='setup'){openSetup(null);return}
- ['start','quiz','result','search','setup','profile','admin','aedit'].forEach(s=>$(s).hidden=s!==id);cur=id;$('pdfLink').hidden=id!=='start';
+ ['start','quiz','result','search','setup','profile','admin','aedit'].forEach(s=>$(s).hidden=s!==id);cur=id;$('pdfLink').hidden=id!=='start';if(id!=='quiz')stopTimer();
  $('bSearch').classList.toggle('on',id==='search');$('bProfile').classList.toggle('on',id==='profile');
  $('bProfile').setAttribute('aria-label',t(id==='profile'?'aExit':'aProfile'));
  const lock=id==='quiz'||id==='setup'||id==='admin'||id==='aedit';$('bSearch').hidden=lock;$('bProfile').hidden=lock;
- if(id==='start')updateWho();if(id==='profile')renderProfile();if(id==='admin')renderAdmin()};
-function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+ if(id==='start'){updateWho();renderMocks()}if(id==='profile')renderProfile();if(id==='admin')renderAdmin()};
+/* crypto-strength random number in (0,1) */
+const rand=()=>{try{const a=new Uint32Array(1);crypto.getRandomValues(a);return(a[0]+1)/4294967297}catch(e){return Math.random()||1e-9}};
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(rand()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
 
 /* ---------- Language ---------- */
 function applyLang(){
@@ -384,18 +403,67 @@ $('bLang').onclick=()=>{lang=lang==='uz'?'en':'uz';store.set('taa-lang',lang);ap
 /* ---------- Start screen ---------- */
 function buildStart(){$('cnt').max=BANK.length;$('chips').innerHTML='';
  [10,20,30,50,100].filter(n=>n<=BANK.length).forEach(n=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.onclick=()=>$('cnt').value=n;$('chips').appendChild(b)});
- $('sub').textContent=t('subtitle',BANK.length);$('rng').textContent=t('range',BANK.length)}
+ $('sub').textContent=t('subtitle',BANK.length);$('rng').textContent=t('range',BANK.length);renderMocks()}
 $('goFull').onclick=()=>begin(BANK.slice(),'full');
 $('goRand').onclick=()=>{const n=parseInt($('cnt').value,10);
  if(!Number.isInteger(n)||n<1||n>BANK.length){$('err').textContent=t('errCount',BANK.length);return}
- $('err').textContent='';begin(shuffle(BANK).slice(0,n),'random')};
+ $('err').textContent='';begin(shuffle(pickRandom(n)),'random')};
+
+/* Smart random (Mode B): weighted sampling without replacement (Efraimidis-Spirakis).
+   Unseen questions and questions often answered wrong get a higher weight;
+   questions from the student's last tests get a much lower weight. */
+function pickRandom(n){const p=me(),qs=(p&&p.qs)||{},tc=(p&&p.tc)||0;
+ return BANK.map(x=>{const s=qs[x.id];let w=4;
+  if(s){w=1+3*s.w/Math.max(1,s.s);const g=tc-s.l;if(g<1)w*=.1;else if(g<2)w*=.25;else if(g<4)w*=.5}
+  return{x,k:Math.pow(rand(),1/w)}}).sort((a,b)=>b.k-a.k).slice(0,n).map(v=>v.x)}
+function trackStats(pr,n){pr.tc=(pr.tc||0)+1;pr.qs=pr.qs||{};
+ for(let k=0;k<n;k++){const x=set[k],s=pr.qs[x.id]||(pr.qs[x.id]={s:0,w:0,l:0});s.s++;if(!isOk(x,ans[k]))s.w++;s.l=pr.tc}}
+
+/* ---------- Mocks (Mode C) ---------- */
+/* 30 mocks x 30 questions, the same for every student. Greedy fill: least-used questions first,
+   then the ones unused for longest; questions of the previous 3 mocks are excluded.
+   With 250 questions the first 8 mocks are fully disjoint. */
+const MOCKS_N=30,MOCK_Q=30,MOCK_MIN=60;
+const pad=n=>String(n).padStart(2,'0');
+function seeded(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let r=Math.imul(a^a>>>15,1|a);r=r+Math.imul(r^r>>>7,61|r)^r;return((r^r>>>14)>>>0)/4294967296}}
+let MK=null,MKK='';
+function getMocks(){const key=BANK.map(x=>x.id).join('|');if(key===MKK&&MK)return MK;MKK=key;
+ const ids=BANK.map(x=>x.id),S=Math.min(MOCK_Q,ids.length),rnd=seeded(20262027),use=new Map(ids.map(id=>[id,{c:0,l:-99,r:0}])),out=[];
+ for(let m=0;m<MOCKS_N;m++){const recent=new Set(out.slice(Math.max(0,m-3)).flat());
+  let cand=ids.filter(id=>!recent.has(id));if(cand.length<S)cand=ids.slice();
+  cand.forEach(id=>use.get(id).r=rnd());
+  cand.sort((a,b)=>{const A=use.get(a),B=use.get(b);return A.c-B.c||A.l-B.l||A.r-B.r});
+  const pick=cand.slice(0,S);pick.forEach(id=>{const u=use.get(id);u.c++;u.l=m});
+  for(let k=pick.length-1;k>0;k--){const j=Math.floor(rnd()*(k+1));[pick[k],pick[j]]=[pick[j],pick[k]]}
+  out.push(pick)}
+ return MK=out}
+function renderMocks(){const p=me(),best=(p&&p.mk)||{},N=MOCKS_N;let next=0,done=0;
+ for(let k=1;k<=N;k++){if(best[k]!=null)done++;else if(!next)next=k}
+ const pc=Math.round(done/N*100);
+ $('mkTxt').textContent=t('mkDone',done,N);$('mkPct').textContent=pc+'%';$('mkBar').style.width=pc+'%';
+ let html='';for(let n=1;n<=N;n++){const d=best[n]!=null,nx=n===next;
+  html+=`<button class="mk${d?' d':nx?' n':''}" data-mk="${n}" ${d||nx?'':'disabled'}><b>${pad(n)}</b><span>${d?'✓ '+best[n]+'%':t(nx?'mkNext':'mkUp')}</span></button>`}
+ $('mkGrid').innerHTML=html;
+ $('goMock').hidden=!next;if(next){$('goMock').textContent=t('mkStart',pad(next));$('goMock').dataset.mk=next}}
+function startMock(n){const byId=new Map(BANK.map(x=>[x.id,x]));mockNo=n;begin(getMocks()[n-1].map(id=>byId.get(id)).filter(Boolean),'mock')}
+$('mkGrid').onclick=e=>{const b=e.target.closest('[data-mk]');if(!b||b.disabled)return;const n=+b.dataset.mk;
+ if(b.classList.contains('d')&&!confirm(t('mkRetakeQ',pad(n))))return;startMock(n)};
+$('goMock').onclick=()=>startMock(+$('goMock').dataset.mk);
+
+/* ---------- Mock timer ---------- */
+let tEnd=0,tInt=null;
+function stopTimer(){clearInterval(tInt);tInt=null;$('timer').hidden=true}
+function startTimer(min){stopTimer();tEnd=Date.now()+min*60000;$('timer').hidden=false;tick();tInt=setInterval(tick,500)}
+function tick(){const ms=tEnd-Date.now();
+ if(ms<=0){stopTimer();if(cur==='quiz'&&label==='mock'){alert(t('timeUp'));finish()}return}
+ const s=Math.ceil(ms/1000);$('timer').textContent=pad(Math.floor(s/60))+':'+pad(s%60);$('timer').classList.toggle('low',s<300)}
 
 /* ---------- Quiz ---------- */
 /* ans[i] = original option index (0-3); the displayed letter is its position in x.ord */
-function begin(list,name){set=list.map(x=>({...x,ord:shuffle([0,1,2,3])}));ans=new Array(set.length).fill(null);i=0;label=name;instant=$('instant').checked;show('quiz');
+function begin(list,name){set=list.map(x=>({...x,ord:shuffle([0,1,2,3])}));ans=new Array(set.length).fill(null);i=0;label=name;instant=name==='mock'?false:$('instant').checked;show('quiz');if(name==='mock')startTimer(MOCK_MIN);
  $('dots').innerHTML='';set.forEach((_,k)=>{const d=document.createElement('button');d.className='dot';d.textContent=k+1;d.onclick=()=>{i=k;render()};$('dots').appendChild(d)});render();window.scrollTo(0,0)}
 function render(){const x=set[i],a=ans[i],locked=instant&&a!==null;
- $('mode').textContent=t('mode_'+label);$('pos').textContent=t('pos',i+1,set.length);
+ $('mode').textContent=label==='mock'?t('mockN',pad(mockNo)):t('mode_'+label);$('pos').textContent=t('pos',i+1,set.length);
  $('pb').style.width=(ans.filter(v=>v!==null).length/set.length*100)+'%';
  $('qt').innerHTML=fmt(x.q);
  $('opts').innerHTML=x.ord.map((k,p)=>{let c='o';if(locked){if(x.c.includes(k))c+=' ok';else if(k===a)c+=' no'}else if(k===a)c+=' sel';
@@ -420,7 +488,7 @@ let resN=0;
 function finish(limit){const n=limit||set.length;let c=0,w=0,s=0;
  for(let k=0;k<n;k++){const a=ans[k];if(a===null)s++;else if(isOk(set[k],a))c++;else w++}
  const p=Math.round(c/n*100),pr=me(),partial=n<set.length;let saved=false;
- if(pr){const rec={t:Date.now(),mode:label,total:n,c,w,s,p};if(partial){rec.partial=true;rec.of=set.length}pr.history.push(rec);saveDB();saved=true}
+ if(pr){const rec={t:Date.now(),mode:label,total:n,c,w,s,p};if(partial){rec.partial=true;rec.of=set.length}if(label==='mock'){rec.mock=mockNo;if(!partial){pr.mk=pr.mk||{};pr.mk[mockNo]=Math.max(pr.mk[mockNo]??0,p)}}trackStats(pr,n);pr.history.push(rec);saveDB();saved=true}
  resN=n;lastRes={c,w,s,p,n,of:set.length,partial,saved};resultText();filter='all';review();show('result');window.scrollTo(0,0)}
 function finishHere(){let last=-1;ans.forEach((a,k)=>{if(a!==null)last=k});
  if(last<0){alert(t('fhNone'));return}
@@ -484,7 +552,7 @@ function renderProfile(){const p=me();if(!p)return;
  $('kA').textContent=n;$('kAvg').textContent=n?Math.round(H.reduce((a,r)=>a+r.p,0)/n)+'%':'-';$('kBest').textContent=n?Math.max(...H.map(r=>r.p))+'%':'-';
  $('hClear').hidden=!n;
  $('hist').innerHTML=n?'<div class="sc"><table><thead><tr>'+['hDate','hMode','hTotal','hCorrect','hWrong','hSkipped','hScore'].map(k=>'<th>'+t(k)+'</th>').join('')+'</tr></thead><tbody>'+
-  H.slice().reverse().map(r=>`<tr><td>${fmtDate(r.t)}</td><td>${esc(modeName(r.mode))}${r.partial?' · '+t('partialTag'):''}</td><td>${r.partial?r.total+' / '+r.of:r.total}</td><td>${r.c}</td><td>${r.w}</td><td>${r.s}</td><td><span class="pill ${r.p>=71?'ok':r.p>=56?'mid':'no'}">${r.p}%</span></td></tr>`).join('')+'</tbody></table></div>'
+  H.slice().reverse().map(r=>`<tr><td>${fmtDate(r.t)}</td><td>${esc(r.mode==='mock'?t('mockN',pad(r.mock)):modeName(r.mode))}${r.partial?' · '+t('partialTag'):''}</td><td>${r.partial?r.total+' / '+r.of:r.total}</td><td>${r.c}</td><td>${r.w}</td><td>${r.s}</td><td><span class="pill ${r.p>=71?'ok':r.p>=56?'mid':'no'}">${r.p}%</span></td></tr>`).join('')+'</tbody></table></div>'
   :`<div class="card empty">${t('noTests')}</div>`;
  $('plist').innerHTML=DB.profiles.map(q=>`<div class="prow"><div><b>${esc(q.name)}</b><span class="mu">${esc(q.group)} · ${plAttempts(q.history.length)}</span></div>
   ${q.id===DB.active?`<span class="tag">${t('active')}</span>`:`<button class="btn sec sm" data-act="sw" data-id="${q.id}">${t('sw')}</button>`}
@@ -494,7 +562,7 @@ $('plist').onclick=e=>{const b=e.target.closest('button[data-act]');if(!b)return
  else{const q=DB.profiles.find(x=>x.id===id);if(!confirm(t('delQ',q.name)))return;
   DB.profiles=DB.profiles.filter(x=>x.id!==id);if(DB.active===id)DB.active=DB.profiles.length?DB.profiles[0].id:null;saveDB();
   if(!DB.profiles.length){openSetup(null)}else renderProfile()}};
-$('hClear').onclick=()=>{if(confirm(t('clearQ'))){me().history=[];saveDB();renderProfile()}};
+$('hClear').onclick=()=>{if(confirm(t('clearQ'))){const pr=me();pr.history=[];delete pr.mk;delete pr.qs;delete pr.tc;saveDB();renderProfile()}};
 
 /* ---------- Global search ---------- */
 const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[\u2018\u2019\u02bb\u02bc\u02b9`\u00b4]/g,"'");
