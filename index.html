@@ -112,6 +112,8 @@ textarea{resize:vertical;min-height:80px}input[type=password]:focus,textarea:foc
 .upd-text{margin-top:2px;white-space:pre-line;overflow-wrap:anywhere}
 .ex{margin-top:12px;padding:10px 14px;border-left:4px solid var(--ac);background:var(--acs);border-radius:10px;font-size:.95rem}.ex b{color:var(--ac)}
 .rv .ex{margin-top:8px}.so+.ex{margin-top:10px}
+.dl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:14px 18px;background:var(--card);border:1px solid var(--ln);border-radius:14px;color:var(--ac);font-weight:600;text-decoration:none;text-align:center}
+.dl:hover{border-color:var(--ac);text-decoration:underline}.dl svg{width:24px;height:22px;flex:none}
 </style></head><body><div class="w">
 
 <div class="tb">
@@ -142,6 +144,9 @@ textarea{resize:vertical;min-height:80px}input[type=password]:focus,textarea:foc
 <button class="btn full" id="goRand" data-i="goRand"></button></div>
 <label class="t"><input type="checkbox" id="instant" checked=""> <span data-i="instant"></span></label>
 </section>
+<a class="dl" id="pdfLink" href="https://drive.google.com/drive/folders/1MODVtauYfwDqXUM8JPPaTDSH10yM-_ND?usp=sharing" target="_blank" rel="noopener">
+<svg viewBox="0 0 87.3 78" aria-hidden="true"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0-1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>
+<span data-i="pdfDl"></span></a>
 
 <section id="quiz" hidden="">
 <div class="top"><span id="mode"></span><span id="pos"></span></div>
@@ -278,7 +283,7 @@ loadBank();
 
 /* ---------- Translations ---------- */
 const I18N={
-en:{title:'Final Test',subtitle:'TAA · Final test · {0} questions',expl:'Explanation',lblExp:'Explanation (optional)',
+en:{title:'Final Test',pdfDl:'Download the answer bank as PDF',subtitle:'TAA · Final test · {0} questions',expl:'Explanation',lblExp:'Explanation (optional)',
 modeA:'Mode A: Full test',modeAd:'All questions in the original order.',goFull:'Start full test',
 modeB:'Mode B: Custom random test',modeBd:'Pick how many questions you want. They are chosen randomly and shuffled.',range:'questions (1–{0})',goRand:'Start random test',
 instant:'Show correct answer immediately after each question',errCount:'Enter a whole number from 1 to {0}.',
@@ -304,7 +309,7 @@ aSqPh:'Search questions and options to edit',fMod:'Modified',fFlag:'To check',ta
 editQ:'Edit question {0}',newQ:'New question',lblQ:'Question text',lblOpt:'Option {0}',lblCorr:'Correct',eSave:'Save',eSaveNext:'Save and next',eBack:'Back to list',eDel:'Delete question',eReset:'Restore original',eFlagT:'Mark for check',
 errQ:'Question text cannot be empty.',errOpt:'Fill in all four options.',errCorr:'Select at least one correct answer.',aSaved:'Saved.',aDeleted:'Question deleted.',aRestored:'Original restored.',aImported:'Imported {0} questions.',aAdded:'Question added.',delQ2:'Delete question {0}? This cannot be undone.',
 noteTitle:'Update',finishHere:'Finish here',fhQ:'Finish here? Results will be based on the first {0} of {1} questions (up to your last answered question). Unanswered questions in this range count as skipped.',fhNone:'Answer at least one question first.',partialNote:'Finished early: results are based on the first {0} of {1} questions.',partialTag:'partial',aProfile:'Student profile',aExit:'Exit profile',aSearch:'Search all questions',aFMinus:'Decrease font size',aFPlus:'Increase font size',aTheme:'Toggle theme',aDel:'Delete profile'},
-uz:{title:'Yakuniy test',subtitle:'TAA · Final test · {0} ta savol',expl:'Izoh',lblExp:'Izoh (ixtiyoriy)',
+uz:{title:'Yakuniy test',pdfDl:'Javoblar bankini PDF formatda yuklab olish',subtitle:'TAA · Final test · {0} ta savol',expl:'Izoh',lblExp:'Izoh (ixtiyoriy)',
 modeA:'A rejim: To‘liq test',modeAd:'Barcha savollar asl tartibda.',goFull:'To‘liq testni boshlash',
 modeB:'B rejim: Tasodifiy test',modeBd:'Savollar sonini tanlang. Ular tasodifiy tanlanadi va aralashtiriladi.',range:'ta savol (1–{0})',goRand:'Tasodifiy testni boshlash',
 instant:'Har bir savoldan keyin to‘g‘ri javobni darhol ko‘rsatish',errCount:'1 dan {0} gacha butun son kiriting.',
@@ -348,7 +353,7 @@ $('fMinus').onclick=()=>{if(si>0){si--;applyFs()}};$('fPlus').onclick=()=>{if(si
 
 /* ---------- Navigation ---------- */
 const show=id=>{if(!me()&&id!=='setup'){openSetup(null);return}
- ['start','quiz','result','search','setup','profile','admin','aedit'].forEach(s=>$(s).hidden=s!==id);cur=id;
+ ['start','quiz','result','search','setup','profile','admin','aedit'].forEach(s=>$(s).hidden=s!==id);cur=id;$('pdfLink').hidden=id!=='start';
  $('bSearch').classList.toggle('on',id==='search');$('bProfile').classList.toggle('on',id==='profile');
  $('bProfile').setAttribute('aria-label',t(id==='profile'?'aExit':'aProfile'));
  const lock=id==='quiz'||id==='setup'||id==='admin'||id==='aedit';$('bSearch').hidden=lock;$('bProfile').hidden=lock;
