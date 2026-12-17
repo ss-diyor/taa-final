@@ -1,397 +1,501 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light"><head><meta charset="UTF-8">
+<html lang="uz" data-theme="light"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Language Aspects Quiz</title>
+<title>Yakuniy test</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <script>
-(function(){var t=null;try{t=localStorage.getItem('pal-theme')}catch(e){}
+(function(){var t=null;try{t=localStorage.getItem('taa-theme')}catch(e){}
 if(!t)t=window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
 document.documentElement.setAttribute('data-theme',t)})();
 </script>
 <style>
-:root{--fs:1;color-scheme:light;--ink:#17233b;--muted:#65738b;--line:#dfe6f0;--paper:#fff;--bg:#f4f7fb;--blue:#3459d5;--blue-dark:#2444b5;--blue-soft:#edf1ff;--on:#fff;--green:#16794d;--green-bg:#e8f7ef;--green-ink:#145e3c;--gb:#8fd0ad;--red:#bd3844;--red-bg:#fff0f0;--red-ink:#9c2732;--rb:#e7a0a5;--panel:rgba(255,255,255,.94);--chip:#f2f5fb;--hover:#fafbff;--nbg:#fff9e9;--nink:#6d5725;--shadow:0 18px 55px rgba(34,53,92,.09);--mark:#ffe58a;--glow:radial-gradient(ellipse at 12% 0%,#e9efff 0,transparent 42%);--oink:#35435d;--bar:rgba(244,247,251,.92)}
-:root[data-theme="dark"]{color-scheme:dark;--ink:#e8ecf6;--muted:#9aa6bd;--line:#2c3547;--paper:#1b2130;--bg:#10141d;--blue:#7f97ff;--blue-dark:#9cb0ff;--blue-soft:#232c4d;--on:#0f1220;--green:#4ade80;--green-bg:#14301f;--green-ink:#8be0ae;--gb:#2f7a4f;--red:#f87171;--red-bg:#3a1d21;--red-ink:#fca5a5;--rb:#8b3a41;--panel:rgba(27,33,48,.94);--chip:#252c3d;--hover:#212940;--nbg:#2e2815;--nink:#e6cf8a;--shadow:0 18px 55px rgba(0,0,0,.35);--mark:#6b5a10;--glow:radial-gradient(ellipse at 12% 0%,#1a2240 0,transparent 42%);--oink:#cdd5e6;--bar:rgba(16,20,29,.92)}
-*{box-sizing:border-box}html{font-size:calc(16px*var(--fs))}
-body{margin:0;background:var(--glow),var(--bg);color:var(--ink);font:1rem/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-button{font:inherit;cursor:pointer}[hidden]{display:none!important}
-.shell{width:min(100% - 32px,1020px);margin:0 auto;padding:0 0 64px}
-.topline{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;background:var(--bar);backdrop-filter:blur(10px)}
-.tb{display:flex;gap:6px;flex:none}
-.ib{width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:11px;padding:0}
-.ib:hover{border-color:var(--blue);color:var(--blue)}.ib.on{background:var(--blue);border-color:var(--blue);color:var(--on)}.ib:disabled{opacity:.4;cursor:default}
-.ib svg,.ic svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:root{--fs:1;--bg:#f4f6fb;--card:#fff;--tx:#1c2333;--mu:#6a7388;--ln:#dfe3ee;--ac:#4361ee;--acs:#e8ecff;--ok:#16a34a;--oks:#dcf5e5;--no:#dc2626;--nos:#fde4e4;--mark:#ffe58a}
+:root[data-theme="dark"]{--bg:#12151d;--card:#1c212d;--tx:#e8ebf3;--mu:#97a0b5;--ln:#2c3343;--ac:#7f97ff;--acs:#252d4d;--ok:#4ade80;--oks:#143023;--no:#f87171;--nos:#3a1c1f;--mark:#6b5a10}
+*{box-sizing:border-box}
+html{font-size:calc(16px*var(--fs))}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5;font-size:1rem}
+.w{max-width:720px;margin:0 auto;padding:0 14px 60px}
+.tb{position:sticky;top:0;z-index:30;background:var(--bg);display:flex;justify-content:flex-end;gap:6px;padding:10px 0}
+.ib{width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ln);background:var(--card);color:var(--tx);border-radius:11px;padding:0}
+.ib:hover{border-color:var(--ac);color:var(--ac)}.ib.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.ib:disabled{opacity:.4;cursor:default}
+.ib svg,.ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ic{display:inline-flex;vertical-align:-4px;margin-right:4px}.ic svg{width:1.1em;height:1.1em}
 #pExit{display:none}.ib.on #pUser{display:none}.ib.on #pExit{display:block}#sun{display:none}:root[data-theme="dark"] #sun{display:block}:root[data-theme="dark"] #moon{display:none}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
-.pad{padding:clamp(20px,4vw,34px)}
-.start{padding:clamp(24px,5vw,56px)}.eyebrow{margin:0 0 10px;color:var(--blue);font-size:.78rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase}
-h1{max-width:720px;margin:0;font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;letter-spacing:-.045em;user-select:none}h2{margin:0;font-size:1.3rem;letter-spacing:-.025em}
-.intro{max-width:650px;margin:17px 0 28px;color:var(--muted);font-size:1.04rem}
-.variant-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.mode{min-height:92px;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:18px;padding:18px 20px;border:1px solid var(--line);border-radius:17px;background:var(--paper);color:var(--ink);transition:border-color .15s,transform .15s,box-shadow .15s}
-.mode:hover:not(:disabled),.mode:focus-visible{outline:none;border-color:#9aabf3;transform:translateY(-2px);box-shadow:0 10px 24px #3459d51a}.mode:disabled{opacity:.5;cursor:default}
-.mode strong{display:block;font-size:1.03rem}.mode small{display:block;color:var(--muted);margin-top:3px}
-.mode-icon{flex:none;width:37px;height:37px;display:grid;place-items:center;border-radius:12px;background:var(--blue-soft);color:var(--blue);font-weight:800;font-size:.85rem}
-.mode.wide{grid-column:1/-1;background:linear-gradient(105deg,var(--blue-soft),var(--paper));border-color:#ccd5fb}
-.rand{grid-column:1/-1;border:1px solid var(--line);border-radius:17px;padding:18px 20px;background:var(--paper)}
-.rand strong{display:block;font-size:1.03rem}.rand small{color:var(--muted)}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
-input[type=number],input[type=text],input[type=search],input[type=password],textarea,select{font:inherit;padding:11px 13px;border:2px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);outline:none}
-input[type=number]{width:100px}input[type=text],input[type=search],input[type=password],textarea,select{width:100%}
-input:focus,textarea:focus,select:focus{border-color:var(--blue)}textarea{resize:vertical;min-height:80px}
-.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{background:var(--blue-soft);color:var(--blue);border:0;border-radius:8px;padding:5px 12px;font-weight:700}.chip.on{background:var(--blue);color:var(--on)}
-.err{color:var(--red);font-size:.9rem;min-height:1.3em;margin-top:6px}.msg{min-height:1.3em;margin-top:8px;font-size:.9rem;color:var(--green)}
-.opt-line{display:flex;gap:8px;align-items:center;margin-top:18px;color:var(--muted);font-size:.92rem}
-.source-note{margin:22px 0 0;color:var(--muted);font-size:.83rem}
-.primary{border:0;border-radius:12px;padding:12px 19px;background:var(--blue);color:var(--on);font-weight:800;box-shadow:0 6px 15px #3459d533}.primary:hover{background:var(--blue-dark)}.primary:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
-.secondary{border:0;border-radius:12px;padding:12px 19px;background:var(--blue-soft);color:var(--blue);font-weight:800}.secondary:disabled{opacity:.5;cursor:default}
-.sm{padding:8px 14px;font-size:.9rem}.danger{color:var(--red)}
-.quiz-head{padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:4px 0 16px}
-.quiz-title{display:flex;align-items:center;gap:13px;min-width:0}.quiz-title .eyebrow{margin-bottom:2px}.quiz-title h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.head-actions{display:flex;align-items:center;gap:10px;flex:none}.pill{padding:8px 12px;background:var(--chip);border-radius:999px;color:var(--muted);font-size:.84rem;font-weight:700;white-space:nowrap}
-.link-button{border:0;background:none;color:var(--blue);font-weight:750;padding:9px 4px}.link-button:hover{text-decoration:underline}
-.progress-wrap{height:7px;margin:0 3px 14px;background:var(--line);border-radius:99px;overflow:hidden}.progress{height:100%;width:0;background:linear-gradient(90deg,#6378ed,#3459d5);border-radius:inherit;transition:width .2s}
-.dots{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:18px}
-.dot{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--muted);font-size:.75rem;padding:0}
-.dot.a{background:var(--blue-soft);color:var(--blue);border-color:var(--blue)}.dot.ok{background:var(--green);color:var(--on);border-color:var(--green)}.dot.no{background:var(--red);color:var(--on);border-color:var(--red)}
-.dot.c{outline:2px solid var(--blue);outline-offset:1px}
-.question-list{display:grid;gap:15px}
-.question{padding:22px 24px;border:1px solid var(--line);border-radius:19px;background:var(--paper);box-shadow:0 6px 18px rgba(34,53,92,.035);scroll-margin-top:90px}
-.question.current{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 22%,transparent)}
-.q-top{display:flex;gap:12px;align-items:flex-start}.q-number{flex:none;width:33px;height:33px;display:grid;place-items:center;border-radius:11px;background:var(--blue-soft);color:var(--blue);font-size:.86rem;font-weight:850}
-.q-prompt{margin:3px 0 15px;font-weight:750;font-size:1.04rem;line-height:1.45}.q-origin{display:inline-block;margin-left:8px;vertical-align:2px;color:var(--muted);font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-left:45px}
-.option{display:flex;align-items:flex-start;gap:10px;min-height:45px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--oink);cursor:pointer;transition:background .12s,border-color .12s}
-.option:hover{border-color:#aab8ed;background:var(--hover)}.option input{flex:none;margin:4px 0 0;accent-color:var(--blue)}
-.option .letter{color:var(--muted);font-size:.83rem;font-weight:800}.option .opt-text{font-size:.94rem;line-height:1.4}
-.option:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
-.option.correct{border-color:var(--gb);background:var(--green-bg);color:var(--green-ink)}.option.incorrect{border-color:var(--rb);background:var(--red-bg);color:var(--red-ink)}
-.option:has(input:disabled){cursor:default}
-.question.result-correct{border-color:var(--gb)}.question.result-wrong{border-color:var(--rb)}
-.feedback{margin:13px 0 0 45px;padding:10px 12px;border-radius:11px;background:var(--chip);color:var(--muted);font-size:.88rem}.feedback.good{background:var(--green-bg);color:var(--green-ink)}.feedback.bad{background:var(--red-bg);color:var(--red-ink)}
-.note{margin:9px 0 0 45px;padding:10px 12px;border-left:3px solid #e5b24d;border-radius:0 9px 9px 0;background:var(--nbg);color:var(--nink);font-size:.85rem}
-.footer-actions{position:sticky;bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:18px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);border-radius:17px;box-shadow:0 8px 25px rgba(34,53,92,.1);backdrop-filter:blur(12px)}
-.helper{color:var(--muted);font-size:.88rem}
-.result-banner{margin-bottom:18px;padding:24px 27px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.result-score{font-size:1.75rem;font-weight:850;letter-spacing:-.04em}.result-caption{color:var(--muted)}.rb-actions{display:flex;gap:10px;flex-wrap:wrap}
-.mu{color:var(--muted);font-size:.9rem}.empty{text-align:center;color:var(--muted);padding:30px 0}
-.fl{display:block;margin-top:16px;font-weight:600;font-size:.95rem}.fl input,.fl textarea,.fl select{margin-top:6px}
-.who{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.9rem;margin-bottom:14px}
-.av{width:56px;height:56px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.2rem;flex:none}
-.ph{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.ph>div:nth-child(2){flex:1;min-width:140px}.ph h1{font-size:1.5rem;letter-spacing:-.02em}
-.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.kp div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.kp b{display:block;font-size:1.3rem}.kp span{font-size:.8rem;color:var(--muted)}
-.sc{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
-table{border-collapse:collapse;width:100%;min-width:560px;font-size:.9rem}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600;font-size:.8rem;background:var(--bg)}tr:last-child td{border-bottom:0}
-.sp{display:inline-block;border-radius:999px;padding:1px 10px;font-weight:700;font-size:.85rem}.sp.ok{background:var(--green-bg);color:var(--green)}.sp.no{background:var(--red-bg);color:var(--red)}.sp.mid{background:var(--blue-soft);color:var(--blue)}
-.prow,.arow{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 12px;margin-bottom:8px}
-.prow>div:first-child{flex:1;min-width:0}.prow b{display:block;overflow:hidden;text-overflow:ellipsis}
-.arow{cursor:pointer}.arow:hover{border-color:var(--blue)}.arow .at{flex:1;min-width:0}
-.aq{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;font-size:.95rem}
-.num{display:inline-block;background:var(--blue);color:var(--on);border-radius:7px;padding:0 8px;font-size:.8rem;font-weight:700;flex:none;white-space:nowrap}
-.tag{font-size:.75rem;background:var(--blue-soft);color:var(--blue);border-radius:6px;padding:1px 7px;margin-right:4px;white-space:nowrap}.tag.mod{background:var(--red-bg);color:var(--red)}.tag.nw{background:var(--green-bg);color:var(--green)}
-h2.sec{margin:24px 0 10px;font-size:1.05rem}
-.abar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.anote{margin-top:10px;font-size:.85rem;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
-.eo{border:1px solid var(--line);border-radius:12px;padding:4px 12px 12px;margin-top:12px}.ck{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.92rem}
-.so{padding:7px 12px;border:1px solid var(--line);border-radius:8px;margin-top:6px;font-size:.95rem}.so.ok{background:var(--green-bg);border-color:var(--gb);color:var(--green-ink);font-weight:600}.so.hit{outline:2px solid var(--blue)}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:20px}
+h1{font-size:1.4rem;margin:0 0 4px}h2{font-size:1.1rem;margin:0 0 10px}
+.mu{color:var(--mu);font-size:.9rem}
+.mode{border:2px solid var(--ln);border-radius:14px;padding:16px;margin-top:14px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:600}
+:root[data-theme="dark"] .btn{color:#0f1220}
+.btn.sec{background:var(--acs);color:var(--ac)}
+:root[data-theme="dark"] .btn.sec{color:var(--ac)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.full{width:100%;margin-top:10px}
+input[type=number],input[type=search]{width:100px;font:inherit;padding:10px;border:2px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx)}
+input[type=search]{width:100%;padding:12px 14px;outline:none}input[type=search]:focus{border-color:var(--ac)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chip{background:var(--acs);color:var(--ac);border:0;border-radius:8px;padding:5px 12px;font-weight:600}
+.err{color:var(--no);font-size:.9rem;min-height:1.3em;margin-top:6px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:.9rem;color:var(--mu)}
+.bar{height:8px;background:var(--ln);border-radius:8px;overflow:hidden;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--ac);width:0;transition:width .25s}
+.q{font-size:1.15rem;font-weight:600;margin:4px 0 14px}
+.o{display:flex;gap:10px;width:100%;text-align:left;background:var(--card);color:var(--tx);border:2px solid var(--ln);border-radius:12px;padding:12px 14px;margin-bottom:9px}
+.o:hover:not(:disabled){border-color:var(--ac)}.o b{min-width:1.3em;color:var(--ac)}
+.o.sel{border-color:var(--ac);background:var(--acs)}
+.o.ok{border-color:var(--ok);background:var(--oks)}.o.no{border-color:var(--no);background:var(--nos)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:8px}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin-top:16px}
+.dot{width:30px;height:30px;border-radius:8px;border:1px solid var(--ln);background:var(--card);color:var(--mu);font-size:.75rem;padding:0}
+.dot.a{background:var(--acs);color:var(--ac);border-color:var(--ac)}
+.dot.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.dot.no{background:var(--no);color:#fff;border-color:var(--no)}
+.dot.c{outline:2px solid var(--ac);outline-offset:1px}
+.score{text-align:center}.big{font-size:3rem;font-weight:800;line-height:1.1}
+.stats{display:flex;justify-content:center;gap:22px;margin:10px 0 14px;flex-wrap:wrap}
+.stats div{font-weight:600}.g{color:var(--ok)}.r{color:var(--no)}
+.tabs{display:flex;gap:8px;margin:18px 0 10px;flex-wrap:wrap}
+.rv{border:1px solid var(--ln);border-left:6px solid var(--ln);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--card)}
+.rv.c{border-left-color:var(--ok)}.rv.w{border-left-color:var(--no)}
+.rv p{margin:2px 0 6px;font-weight:600}.rv div{font-size:.95rem}
+.so{padding:7px 12px;border:1px solid var(--ln);border-radius:8px;margin-top:6px;font-size:.95rem}
+.so b{display:inline-block;min-width:1.5em}
+.so.ok{background:var(--oks);border-color:var(--ok);color:var(--ok);font-weight:600}
+.so.hit{outline:2px solid var(--ac)}
+.tag{font-size:.75rem;background:var(--acs);color:var(--ac);border-radius:6px;padding:1px 7px;margin-right:4px;white-space:nowrap}
 mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
-.ib.fl2{width:36px;height:36px;flex:none}
-.upd{display:flex;gap:12px;align-items:flex-start;background:var(--blue-soft);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;padding:12px 14px;margin-bottom:18px}
-.upd-ic{flex:none;display:inline-flex;margin-top:2px;color:var(--blue)}.upd-ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.upd-body{flex:1;min-width:0;font-size:.92rem}.upd-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.upd-top b{color:var(--blue)}.upd-top span{color:var(--muted);font-size:.8rem}
-.upd-text{margin-top:2px;white-space:pre-line;overflow-wrap:anywhere}
-.upd-x{width:30px;height:30px;flex:none;border-radius:8px}.upd-x svg{width:16px;height:16px}
-@media(max-width:680px){.shell{width:min(100% - 20px,1020px)}.start{padding:24px 18px}.variant-grid{grid-template-columns:1fr}.mode.wide,.rand{grid-column:auto}.quiz-head{padding:16px;align-items:flex-start}.head-actions{flex-direction:column;align-items:flex-end;gap:2px}.question{padding:18px 15px}.options{grid-template-columns:1fr;margin-left:0}.q-prompt{font-size:1rem}.feedback,.note{margin-left:0}.footer-actions{bottom:7px;padding:11px 12px}.helper{max-width:52%;font-size:.8rem}.result-banner{padding:19px}}
-</style></head><body><main class="shell">
+label.t{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:.92rem}
+.empty{text-align:center;color:var(--mu);padding:30px 0}
+input[type=text]{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx);outline:none;margin-top:6px}
+input[type=text]:focus{border-color:var(--ac)}
+.fl{display:block;margin-top:16px;font-weight:600;font-size:.95rem}
+.who{display:flex;align-items:center;gap:8px;color:var(--mu);font-size:.9rem;margin-bottom:12px}
+.av{width:56px;height:56px;border-radius:50%;background:var(--acs);color:var(--ac);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.2rem;flex:none}
+.ph{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.ph>div:nth-child(2){flex:1;min-width:140px}
+.ph h1{margin:0}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.kp div{background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:10px;text-align:center}
+.kp b{display:block;font-size:1.3rem}.kp span{font-size:.8rem;color:var(--mu)}
+.sc{overflow-x:auto;border:1px solid var(--ln);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.9rem}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--ln);white-space:nowrap}
+th{color:var(--mu);font-weight:600;font-size:.8rem;background:var(--bg)}tr:last-child td{border-bottom:0}
+.pill{display:inline-block;border-radius:999px;padding:1px 10px;font-weight:700;font-size:.85rem}
+.pill.ok{background:var(--oks);color:var(--ok)}.pill.no{background:var(--nos);color:var(--no)}.pill.mid{background:var(--acs);color:var(--ac)}
+.prow{display:flex;align-items:center;gap:10px;border:1px solid var(--ln);background:var(--card);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.prow>div:first-child{flex:1;min-width:0}.prow b{display:block;overflow:hidden;text-overflow:ellipsis}
+.sm{padding:7px 12px;font-size:.9rem}
+h2.sec{margin:22px 0 10px}
+[hidden]{display:none!important}
 
-<div class="topline">
+input[type=password],textarea{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx);outline:none;margin-top:6px}
+textarea{resize:vertical;min-height:80px}input[type=password]:focus,textarea:focus{border-color:var(--ac)}
+.num{display:inline-block;background:var(--ac);color:#fff;border-radius:7px;padding:0 8px;font-size:.85rem;font-weight:600;flex:none}
+:root[data-theme="dark"] .num{color:#0f1220}
+.abar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.note{margin-top:10px;font-size:.85rem;color:var(--mu);background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:8px 12px}
+.msg{min-height:1.3em;margin-top:8px;font-size:.9rem;color:var(--ok)}
+.arow{display:flex;align-items:center;gap:10px;border:1px solid var(--ln);background:var(--card);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.arow:hover{border-color:var(--ac)}.arow .at{flex:1;min-width:0}
+.aq{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;font-size:.95rem}
+.ck{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:.92rem}
+.eo{border:1px solid var(--ln);border-radius:12px;padding:4px 12px 12px;margin-top:12px}
+.ib.fl{width:36px;height:36px;flex:none}
+.tag.mod{background:var(--nos);color:var(--no)}.tag.nw{background:var(--oks);color:var(--ok)}
+
+.ib.lg{width:auto;padding:0 12px;gap:6px;font-weight:700;font-size:.8rem}.ib.lg svg{width:18px;height:18px}
+.upd{display:flex;gap:12px;align-items:flex-start;background:var(--acs);border:0;border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.upd-ic{flex:none;display:inline-flex;align-self:center;color:var(--ac)}.upd-ic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.upd-body{flex:1;min-width:0;font-size:.92rem}
+.upd-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.upd-top b{color:var(--ac)}.upd-top span{color:var(--mu);font-size:.8rem}
+.upd-text{margin-top:2px;white-space:pre-line;overflow-wrap:anywhere}
+.ex{margin-top:12px;padding:10px 14px;border-left:4px solid var(--ac);background:var(--acs);border-radius:10px;font-size:.95rem}.ex b{color:var(--ac)}
+.rv .ex{margin-top:8px}.so+.ex{margin-top:10px}
+</style></head><body><div class="w">
 
 <div class="tb">
-<button class="ib" id="bProfile" aria-label="Student profile"><svg id="pUser" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><svg id="pExit" viewBox="0 0 24 24"><path d="M15 21h4a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4"/><path d="m8 17-5-5 5-5"/><path d="M3 12h12"/></svg></button>
-<button class="ib" id="bSearch" aria-label="Search all questions"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
-<button class="ib" id="fMinus" aria-label="Decrease font size"><svg viewBox="0 0 24 24"><path d="M3 18 8 6l5 12M5 14h6"/><path d="M16 12h6"/></svg></button>
-<button class="ib" id="fPlus" aria-label="Increase font size"><svg viewBox="0 0 24 24"><path d="M3 18 8 6l5 12M5 14h6"/><path d="M19 9v6M16 12h6"/></svg></button>
-<button class="ib" id="bTheme" aria-label="Toggle theme"><svg id="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-</div></div>
+<button class="ib lg" id="bLang" aria-label="Language"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><span id="lgTxt"></span></button>
+<button class="ib" id="bProfile" data-al="aProfile"><svg id="pUser" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><svg id="pExit" viewBox="0 0 24 24"><path d="M15 21h4a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4"></path><path d="m8 17-5-5 5-5"></path><path d="M3 12h12"></path></svg></button>
+<button class="ib" id="bSearch" data-al="aSearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
+<button class="ib" id="fMinus" data-al="aFMinus"><svg viewBox="0 0 24 24"><path d="M3 18 8 6l5 12M5 14h6"></path><path d="M16 12h6"></path></svg></button>
+<button class="ib" id="fPlus" data-al="aFPlus"><svg viewBox="0 0 24 24"><path d="M3 18 8 6l5 12M5 14h6"></path><path d="M19 9v6M16 12h6"></path></svg></button>
+<button class="ib" id="bTheme" data-al="aTheme">
+<svg id="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+<svg id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+</button>
+</div>
 
-<section id="start" class="panel start">
-<div class="upd" id="siteNote" role="status" hidden>
-<span class="upd-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg></span>
-<div class="upd-body"><div class="upd-top"><b>Update</b><span id="noteDate"></span></div><div class="upd-text" id="noteText"></div></div>
-<button class="ib upd-x" id="noteClose" type="button" aria-label="Dismiss"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<section id="start" class="card">
+<div class="upd" id="siteNote" role="status" hidden="">
+<span class="upd-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 16v-4M12 8h.01"></path></svg></span>
+<div class="upd-body"><div class="upd-top"><b id="noteTitle"></b><span id="noteDate"></span></div><div class="upd-text" id="noteText"></div></div>
 </div>
 <div class="who" id="who"></div>
-
-<h1 id="mainTitle">Choose a variant and begin.</h1>
-<p class="intro">Practise the exam questions by variant, shuffle all of them together, or build a random test of your own size. Answer options are shuffled every time.</p>
-<div class="variant-grid">
-<button class="mode" data-mode="I" id="vbI"><span><strong>Variant I</strong><small id="vcI"></small></span><span class="mode-icon" aria-hidden="true">I</span></button>
-<button class="mode" data-mode="II" id="vbII"><span><strong>Variant II</strong><small id="vcII"></small></span><span class="mode-icon" aria-hidden="true">II</span></button>
-<button class="mode" data-mode="III" id="vbIII"><span><strong>Variant III</strong><small id="vcIII"></small></span><span class="mode-icon" aria-hidden="true">III</span></button>
-<button class="mode" data-mode="IV" id="vbIV"><span><strong>Variant IV</strong><small id="vcIV"></small></span><span class="mode-icon" aria-hidden="true">IV</span></button>
-<button class="mode wide" data-mode="mix" id="vbMix"><span><strong>Mix / Shuffle</strong><small id="mixc"></small></span><span class="mode-icon" aria-hidden="true">All</span></button>
-<div class="rand"><strong>Custom random test</strong><small>Choose how many questions you want from the whole bank.</small>
-<div class="row"><input type="number" id="cnt" min="1" value="30" inputmode="numeric"><span class="mu" id="rng"></span><div class="chips" id="chips"></div></div>
-<div class="err" id="err"></div>
-<button class="primary" id="goRand">Start random test</button></div>
-</div>
-<label class="opt-line"><input type="checkbox" id="instant"> <span>Show the correct answer immediately after each answer</span></label>
-<p class="source-note">Includes the extracted questions and an answer key. A few source items have ambiguous or incomplete wording; those are explained in the review.</p>
+<h1 data-i="title" id="title1" style="user-select:none"></h1>
+<div class="mu" id="sub"></div>
+<div class="mode"><h2 data-i="modeA"></h2><div class="mu" data-i="modeAd"></div>
+<button class="btn full" id="goFull" data-i="goFull"></button></div>
+<div class="mode"><h2 data-i="modeB"></h2><div class="mu" data-i="modeBd"></div>
+<div class="row" style="margin-top:10px"><input type="number" id="cnt" min="1" value="30" inputmode="numeric"><span class="mu" id="rng"></span></div>
+<div class="chips" id="chips"></div><div class="err" id="err"></div>
+<button class="btn full" id="goRand" data-i="goRand"></button></div>
+<label class="t"><input type="checkbox" id="instant" checked=""> <span data-i="instant"></span></label>
 </section>
 
-<section id="quiz" hidden aria-label="Quiz">
-<header class="panel quiz-head">
-<div class="quiz-title"><div><p id="modeLabel" class="eyebrow">Quiz</p><h2 id="quizHeading"></h2></div></div>
-<div class="head-actions"><span id="answeredCount" class="pill"></span><button id="homeButton" class="link-button" type="button">Change mode</button></div>
-</header>
-<div class="progress-wrap"><div id="progressBar" class="progress"></div></div>
+<section id="quiz" hidden="">
+<div class="top"><span id="mode"></span><span id="pos"></span></div>
+<div class="bar"><i id="pb"></i></div>
+<div class="card"><div class="q" id="qt"></div><div id="opts"></div>
+<div class="nav"><button class="btn sec" id="prev" data-i="back"></button><button class="btn" id="next"></button></div></div>
 <div class="dots" id="dots"></div>
-<div id="resultBanner" class="panel result-banner" role="status" aria-live="polite" hidden></div>
-<div id="questionList" class="question-list"></div>
-<div class="footer-actions"><span id="footerHelper" class="helper">Choose one answer for each question.</span><button id="submitButton" class="primary" type="button">Submit answers</button></div>
+<button class="btn sec full" id="finishHere" data-i="finishHere"></button>
+<button class="btn sec full" id="quit" data-i="quit"></button>
 </section>
 
-<section id="search" hidden>
-<input type="search" id="sq" placeholder="Search in all questions and options" autocomplete="off">
+<section id="result" hidden="">
+<div class="card score"><div class="mu" data-i="yourResult"></div><div class="big" id="pct"></div><div id="msg" class="mu"></div><div id="saved" class="mu" style="margin-top:6px"></div><div id="partial" class="mu" style="margin-top:6px"></div>
+<div class="stats">
+<div class="g"><span class="ic"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"></path></svg></span><span id="nc"></span> <span data-i="correct"></span></div>
+<div class="r"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></svg></span><span id="nw"></span> <span data-i="wrong"></span></div>
+<div class="mu"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12h14"></path></svg></span><span id="ns"></span> <span data-i="skipped"></span></div></div>
+<div class="row" style="justify-content:center"><button class="btn" id="again" data-i="newTest"></button><button class="btn sec" id="retryW" data-i="retry"></button></div></div>
+<div class="tabs"><button class="chip" data-f="all" data-i="fAll"></button><button class="chip" data-f="w" data-i="fWrong"></button><button class="chip" data-f="c" data-i="fCorrect"></button></div>
+<div id="review"></div>
+</section>
+
+<section id="search" hidden="">
+<input type="search" id="sq" data-ph="sPh" autocomplete="off">
 <div class="mu" id="sinfo" style="margin:8px 0 12px;min-height:1.3em"></div>
 <div id="slist"></div>
 </section>
 
-<section id="setup" class="panel pad" hidden>
-<h1 id="setupTitle" style="font-size:1.8rem"></h1>
+<section id="setup" class="card" hidden="">
+<h1 id="setupTitle"></h1>
 <div class="mu" id="setupSub"></div>
-<label class="fl">Full name<input type="text" id="pName" maxlength="60" autocomplete="name" placeholder="Aliyev Vali"></label>
-<label class="fl">Academic group<input type="text" id="pGroup" maxlength="20" autocomplete="off" placeholder="XTA-26/5"></label>
+<label class="fl"><span data-i="fName"></span><input type="text" id="pName" maxlength="60" autocomplete="name" placeholder="Aliyev Vali"></label>
+<label class="fl"><span data-i="fGroup"></span><input type="text" id="pGroup" maxlength="20" autocomplete="off" placeholder="XTA-26/5"></label>
 <div class="err" id="pErr"></div>
-<div class="row"><button class="primary" id="pSave">Save and continue</button><button class="secondary" id="pCancel" hidden>Cancel</button></div>
+<div class="row"><button class="btn" id="pSave" data-i="save"></button><button class="btn sec" id="pCancel" data-i="cancel" hidden=""></button></div>
 </section>
 
-<section id="profile" hidden>
-<div class="panel pad">
-<div class="ph"><div class="av" id="pAv"></div><div><h1 id="pTitle"></h1><div class="mu" id="pGrp"></div></div><button class="secondary sm" id="pEdit">Edit profile</button></div>
-<div class="kp"><div><b id="kA"></b><span>Attempts</span></div><div><b id="kAvg"></b><span>Average</span></div><div><b id="kBest"></b><span>Best score</span></div></div>
+<section id="profile" hidden="">
+<div class="card">
+<div class="ph"><div class="av" id="pAv"></div><div><h1 id="pTitle"></h1><div class="mu" id="pGrp"></div></div>
+<button class="btn sec sm" id="pEdit" data-i="editProfile"></button></div>
+<div class="kp"><div><b id="kA"></b><span data-i="attempts"></span></div><div><b id="kAvg"></b><span data-i="average"></span></div><div><b id="kBest"></b><span data-i="best"></span></div></div>
 </div>
-<h2 class="sec">Test history</h2><div id="hist"></div>
-<button class="secondary sm" id="hClear" style="margin-top:10px" hidden>Clear history</button>
-<h2 class="sec">Profiles</h2><div id="plist"></div>
-<button class="secondary" id="pNew" style="width:100%;margin-top:4px">Add new profile</button>
+<h2 class="sec" data-i="history"></h2>
+<div id="hist"></div>
+<button class="btn sec sm" id="hClear" style="margin-top:10px" data-i="clearH" hidden=""></button>
+<h2 class="sec" data-i="profiles"></h2>
+<div id="plist"></div>
+<button class="btn sec full" id="pNew" data-i="addProfile"></button>
 </section>
 
-<section id="admin" hidden>
-<div id="aGate" class="panel pad" hidden>
-<h2>Admin panel</h2>
-<label class="fl">PIN<input type="password" id="gIn" autocomplete="off"></label>
+<section id="admin" hidden="">
+<div id="aGate" class="card" hidden="">
+<h2 data-i="admTitle"></h2>
+<label class="fl"><span data-i="pinLbl"></span><input type="password" id="gIn" autocomplete="off"></label>
 <div class="err" id="gErr"></div>
-<div class="row"><button class="primary" id="gGo">Enter</button><button class="secondary" id="gExit">Exit admin</button></div>
+<div class="row"><button class="btn" id="gGo" data-i="pinEnter"></button><button class="btn sec" id="gExit" data-i="admBack"></button></div>
 </div>
 <div id="aPanel">
-<div class="panel pad">
-<div class="row" style="justify-content:space-between;margin:0"><h2>Admin panel</h2><button class="secondary sm" id="aExit">Exit admin</button></div>
+<div class="card">
+<div class="row" style="justify-content:space-between"><h1 style="font-size:1.3rem;margin:0" data-i="admTitle"></h1><button class="btn sec sm" id="aExit" data-i="admBack"></button></div>
 <div class="mu" id="aSum" style="margin-top:6px"></div>
-<div class="anote">Changes are saved on this device only. To update the site for students, download the updated site and use it as index.html.</div>
-<div class="abar"><button class="primary sm" id="aAdd">Add question</button><button class="primary sm" id="aSite">Download updated site</button><button class="secondary sm" id="aExp">Export JSON</button><button class="secondary sm" id="aImp">Import JSON</button><button class="secondary sm" id="aRst">Restore original</button></div>
-<input type="file" id="aFile" accept=".json,application/json" hidden>
-<div class="msg" id="aMsg"></div>
-<div class="row" style="margin-top:6px"><input type="password" id="pinIn" placeholder="New PIN (4+ characters)" autocomplete="off" style="max-width:240px"><button class="secondary sm" id="pinSet">Set PIN</button><button class="secondary sm" id="pinOff" hidden>Remove PIN</button></div>
+<div class="note" data-i="admNote"></div>
+<div class="abar">
+<button class="btn sm" id="aAdd" data-i="addQ"></button>
+<button class="btn sm" id="aSite" data-i="dlSite"></button>
+<button class="btn sec sm" id="aExp" data-i="expJson"></button>
+<button class="btn sec sm" id="aImp" data-i="impJson"></button>
+<button class="btn sec sm" id="aRst" data-i="resetAll"></button>
 </div>
-<div style="margin-top:14px"><input type="search" id="aSq" placeholder="Search questions and options to edit" autocomplete="off">
-<div class="chips" style="margin-top:8px"><button class="chip" data-af="all">All</button><button class="chip" data-af="mod">Modified</button><button class="chip" data-af="flag">To check</button></div></div>
+<input type="file" id="aFile" accept=".json,application/json" hidden="">
+<div class="msg" id="aMsg"></div>
+<div class="row" style="margin-top:6px"><input type="password" id="pinIn" data-ph="pinPh" autocomplete="off" style="max-width:240px;margin-top:0"><button class="btn sec sm" id="pinSet" data-i="pinSet"></button><button class="btn sec sm" id="pinOff" data-i="pinOff" hidden=""></button></div>
+</div>
+<div style="margin-top:14px"><input type="search" id="aSq" data-ph="aSqPh" autocomplete="off">
+<div class="chips"><button class="chip" data-af="all" data-i="fAll"></button><button class="chip" data-af="mod" data-i="fMod"></button><button class="chip" data-af="flag" data-i="fFlag"></button></div></div>
 <div id="aList" style="margin-top:10px"></div>
 </div>
 </section>
 
-<section id="aedit" class="panel pad" hidden>
-<h1 id="eTitle" style="font-size:1.6rem"></h1>
-<label class="fl">Variant<select id="eV"><option>I</option><option>II</option><option>III</option><option>IV</option></select></label>
-<label class="fl">Question text<textarea id="eQ" rows="3"></textarea></label>
-<div class="eo"><label class="fl">Option A<input type="text" id="eO0" maxlength="400"></label><label class="ck"><input type="checkbox" id="eC0"> <span>Correct</span></label></div>
-<div class="eo"><label class="fl">Option B<input type="text" id="eO1" maxlength="400"></label><label class="ck"><input type="checkbox" id="eC1"> <span>Correct</span></label></div>
-<div class="eo"><label class="fl">Option C<input type="text" id="eO2" maxlength="400"></label><label class="ck"><input type="checkbox" id="eC2"> <span>Correct</span></label></div>
-<div class="eo"><label class="fl">Option D<input type="text" id="eO3" maxlength="400"></label><label class="ck"><input type="checkbox" id="eC3"> <span>Correct</span></label></div>
-
-<label class="fl">Answer note (optional, shown after submitting)<textarea id="eN" rows="2"></textarea></label>
+<section id="aedit" class="card" hidden="">
+<h1 id="eTitle" style="font-size:1.3rem"></h1>
+<label class="fl"><span data-i="lblQ"></span><textarea id="eQ" rows="3"></textarea></label>
+<div class="eo"><label class="fl"><span id="eL0"></span><input type="text" id="eO0" maxlength="400"></label><label class="ck"><input type="checkbox" id="eC0"> <span data-i="lblCorr"></span></label></div>
+<div class="eo"><label class="fl"><span id="eL1"></span><input type="text" id="eO1" maxlength="400"></label><label class="ck"><input type="checkbox" id="eC1"> <span data-i="lblCorr"></span></label></div>
+<div class="eo"><label class="fl"><span id="eL2"></span><input type="text" id="eO2" maxlength="400"></label><label class="ck"><input type="checkbox" id="eC2"> <span data-i="lblCorr"></span></label></div>
+<div class="eo"><label class="fl"><span id="eL3"></span><input type="text" id="eO3" maxlength="400"></label><label class="ck"><input type="checkbox" id="eC3"> <span data-i="lblCorr"></span></label></div>
+<label class="fl"><span data-i="lblExp"></span><textarea id="eE" rows="2"></textarea></label>
 <div class="err" id="eErr"></div>
-<div class="abar"><button class="primary" id="eSave">Save</button><button class="primary" id="eSaveNext">Save and next</button><button class="secondary" id="eBack">Back to list</button></div>
-<div class="abar"><button class="secondary sm" id="eFlag"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span>Mark for check</button><button class="secondary sm" id="eReset" hidden>Restore original</button><button class="secondary sm danger" id="eDel">Delete question</button></div>
+<div class="abar">
+<button class="btn" id="eSave" data-i="eSave"></button>
+<button class="btn" id="eSaveNext" data-i="eSaveNext"></button>
+<button class="btn sec" id="eBack" data-i="eBack"></button>
+</div>
+<div class="abar">
+<button class="btn sec sm" id="eFlag"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"></path></svg></span><span data-i="eFlagT"></span></button>
+<button class="btn sec sm" id="eReset" data-i="eReset" hidden=""></button>
+<button class="btn sec sm" id="eDel" data-i="eDel" style="color:var(--no)"></button>
+</div>
 </section>
-</main>
+</div>
 
-<!-- ===== UPDATE NOTE: edit this block to show a notice on the start page ===== -->
+<!-- ===== UPDATE NOTE: yangilanish izohini shu yerda tahrirlang ===== -->
 <script id="noteData" type="application/json">
 {
   "show": false,
   "date": "",
-  "text": ""
+  "uz": "",
+  "en": ""
 }
 </script>
-<script id="bankData" type="application/json">[{"id": "I1", "v": "I", "q": "Choose the correct form. Winning a lot of money ___ misery is actually a myth.", "o": ["results in", "is caused by", "causes", "leads to"], "c": [0, 2, 3], "note": "The source sentence is incomplete and three options form plausible causative phrases. A, C, and D are accepted; C is the most direct intended choice."}, {"id": "I2", "v": "I", "q": "Choose the correct travel expression. If a train is ___ on time, it arrives at the expected time.", "o": ["making", "running", "going", "taking"], "c": [1]}, {"id": "I3", "v": "I", "q": "Choose the correct expression. Which phrase means that something was a habit in the past but is not true now?", "o": ["get used to", "be used to", "usually", "used to"], "c": [3]}, {"id": "I4", "v": "I", "q": "Choose the correct form. I’ll never forget the time I ___ my leg.", "o": ["was used to breaking", "broke", "would break", "used to break"], "c": [1]}, {"id": "I5", "v": "I", "q": "Choose the best answer. They won’t ___ you park there.", "o": ["force", "let", "suppose", "allowing"], "c": [1]}, {"id": "I6", "v": "I", "q": "Choose the word that best matches the definition. “The position of a building” is its:", "o": ["feature", "structure", "setting", "outskirts"], "c": [2]}, {"id": "I7", "v": "I", "q": "Choose the correct form. I’ll never forget ___ that tune for the first time.", "o": ["hear", "to hear", "hearing", "heard"], "c": [2]}, {"id": "I8", "v": "I", "q": "Choose the word that best matches the definition. Someone expecting the future to be good is:", "o": ["optimistic", "pessimistic", "cautious", "realistic"], "c": [0]}, {"id": "I9", "v": "I", "q": "Choose the best reply. “That’s not a ___ idea.”", "o": ["bad", "worth", "risk", "chance"], "c": [0]}, {"id": "I10", "v": "I", "q": "Choose the word that best matches the definition. “Very difficult because the training is thorough and detailed” means:", "o": ["relaxed", "rigorous", "easy", "ordinary"], "c": [1]}, {"id": "I11", "v": "I", "q": "Choose the correct preposition. They measured how happy people are as a result ___ winning the lottery.", "o": ["from", "to", "on", "of"], "c": [3]}, {"id": "I12", "v": "I", "q": "Choose the word that best fits. I hope it won’t ___ our friendship.", "o": ["result", "lead", "effect", "affect"], "c": [3]}, {"id": "I13", "v": "I", "q": "Choose the correct meaning. Future continuous describes:", "o": ["an activity in progress around a particular future time", "an action completed before now", "a general fact", "a past state"], "c": [0]}, {"id": "I14", "v": "I", "q": "Choose the correct form. I tried ___ to him, but he didn’t answer his phone.", "o": ["talked", "to talk", "talk", "talking"], "c": [1, 3], "note": "Both “tried to talk” (attempted) and “tried talking” (tested that approach) are grammatical here."}, {"id": "I15", "v": "I", "q": "Choose the correct meaning. Which expression means “cause something to happen”?", "o": ["effect on", "lead to", "be caused by", "as a result of"], "c": [1]}, {"id": "I16", "v": "I", "q": "Choose the word that best fits. Hundreds of villagers’ lives were saved as a ___ of the government’s help.", "o": ["result", "cause", "effect", "lead"], "c": [0]}, {"id": "I17", "v": "I", "q": "Choose the correct expression. Which phrase means “in my opinion”?", "o": ["as a whole", "as follows", "as far as I know", "as far as I’m concerned"], "c": [3]}, {"id": "I18", "v": "I", "q": "Choose the correct word. They were exhausted by the time they got there and not in the mood for ___.", "o": ["setting", "feature", "trekking", "structure"], "c": [2]}, {"id": "I19", "v": "I", "q": "Choose the best answer. We ___ to change our password straight away.", "o": ["couldn’t", "didn’t need", "had", "were allowed"], "c": [2]}, {"id": "I20", "v": "I", "q": "Choose the best answer. I was ___ to give the money back, but I forgot.", "o": ["supposed", "able", "allowed", "let"], "c": [0]}, {"id": "I21", "v": "I", "q": "Choose the correct verb form. She wants ___ for an aid organisation.", "o": ["worked", "working", "work", "to work"], "c": [3]}, {"id": "I22", "v": "I", "q": "Choose the correct form. I think I ___ similar things every day.", "o": ["will have done", "will be doing", "did", "have done"], "c": [1]}, {"id": "I23", "v": "I", "q": "Choose the correct verb form. I worry too much about ___ mistakes.", "o": ["to make", "make", "made", "making"], "c": [3]}, {"id": "I24", "v": "I", "q": "Choose the best answer. If something is very unlikely, which is suitable?", "o": ["We probably won’t go.", "There’s a good chance we’ll go.", "We are bound to go.", "We will certainly go."], "c": [0]}, {"id": "I25", "v": "I", "q": "Choose the correct collocation. ___ warming", "o": ["rough", "global", "solar", "environmentally"], "c": [1]}, {"id": "I26", "v": "I", "q": "Choose the best response. Which response is cautious rather than enthusiastic?", "o": ["What a brilliant idea!", "Mm, I don’t know about that.", "Yes, good idea.", "That’s a great idea!"], "c": [1]}, {"id": "I27", "v": "I", "q": "Choose the correct form. I tried ___ to him, but he’s still angry.", "o": ["talked", "to talk", "talking", "talk"], "c": [1, 2], "note": "Both “tried to talk” and “tried talking” are grammatical, with different nuances."}, {"id": "I28", "v": "I", "q": "Choose the correct word. A person who travels for pleasure is a:", "o": ["volunteer", "tourist", "manager", "researcher"], "c": [1]}, {"id": "I29", "v": "I", "q": "Choose the grammatically correct sentence. Which sentence correctly uses used to for a past state?", "o": ["I was used to be good at maths.", "I would be good at maths.", "I used to be good at maths.", "I use to be good at maths."], "c": [2]}, {"id": "I30", "v": "I", "q": "Choose the best answer. I’m ___ to give the money back, but I don’t want to.", "o": ["let", "forced", "supposed", "allowed"], "c": [2]}, {"id": "II1", "v": "II", "q": "Choose the correct form. It’s normal for me now; I ___ the job.", "o": ["used to", "am used to", "use to", "would"], "c": [1]}, {"id": "II2", "v": "II", "q": "Choose the correct verb form. She doesn’t expect ___ much money.", "o": ["earned", "earning", "to earn", "earn"], "c": [2]}, {"id": "II3", "v": "II", "q": "Choose the best answer. If the probability is around 50%, which is suitable?", "o": ["There’s no chance we’ll go.", "We might go.", "We will certainly go.", "We certainly won’t go."], "c": [1]}, {"id": "II4", "v": "II", "q": "Choose the best answer. The Optimism Bias can sometimes lead people to make:", "o": ["perfect decisions", "only financial decisions", "bad decisions", "no decisions"], "c": [2]}, {"id": "II5", "v": "II", "q": "Choose the best reply. “That might be ___ a try.”", "o": ["worth", "possibility", "bad", "cautious"], "c": [0]}, {"id": "II6", "v": "II", "q": "Choose the correct use. “I’ll be getting up at 4 am every day” describes:", "o": ["a completed future action", "a future routine", "a past habit", "a present fact"], "c": [1]}, {"id": "II7", "v": "II", "q": "Choose the correct form. I ___ have a dog, but he died about five years ago.", "o": ["used to", "was used to", "would", "use"], "c": [0]}, {"id": "II8", "v": "II", "q": "Choose the correct passive form. The local people are angry because these old trees ___ next week.", "o": ["are going to be cut down", "have cut down", "will cut down", "are going to cut down"], "c": [0]}, {"id": "II9", "v": "II", "q": "Choose the correct form to complete the sentence. When I was young, we’d ___ the whole summer playing in the fields.", "o": ["spent", "spending", "spend", "to spend"], "c": [2]}, {"id": "II10", "v": "II", "q": "Choose the best adjective. Uruapan has really ___ scenery.", "o": ["uninspiring", "dull", "ordinary", "remarkable"], "c": [3]}, {"id": "II11", "v": "II", "q": "Choose the best reply. “Or readings. Have poetry readings.” “Yeah, that’s a ___.”", "o": ["possibility", "cautious", "risk", "bad"], "c": [0]}, {"id": "II12", "v": "II", "q": "Choose the passive sentence. Choose the correct passive of “I wrote that report.”", "o": ["That report is writing by me.", "That report was written by me.", "That report wrote me.", "I was written by that report."], "c": [1]}, {"id": "II13", "v": "II", "q": "Choose the best answer. Yes, it’s OK. You ___ go home.", "o": ["have to", "mustn’t", "can", "cannot"], "c": [2]}, {"id": "II14", "v": "II", "q": "Choose the best answer. You ___ remove your helmet. It’s dangerous.", "o": ["mustn’t", "should", "don’t have to", "can"], "c": [0]}, {"id": "II15", "v": "II", "q": "Choose the correct collocation. ___ change", "o": ["carbon", "solar", "climate", "fragile"], "c": [2]}, {"id": "II16", "v": "II", "q": "Choose the word that best matches the definition. “Extremely tiring and difficult” means:", "o": ["easy", "gruelling", "ordinary", "light"], "c": [1]}, {"id": "II17", "v": "II", "q": "Choose the expression that is most enthusiastic. Which is the most enthusiastic?", "o": ["Yes, that makes sense.", "Mm, I don’t know about that.", "It’s an idea, I suppose.", "What a brilliant idea!"], "c": [3]}, {"id": "II18", "v": "II", "q": "Choose the correct collocation. ___ friendly", "o": ["fragile", "ecological", "environmentally", "climate"], "c": [2]}, {"id": "II19", "v": "II", "q": "Choose the correct verb form. Look both ways when ___ the road.", "o": ["cross", "crossed", "crossing", "to cross"], "c": [2]}, {"id": "II20", "v": "II", "q": "When I was a child, I ___ like vegetables, but now I love them.", "o": ["used to", "use to", "would", "am used to"], "c": [0]}, {"id": "II21", "v": "II", "q": "Choose the best adjective. If you want to see something original and ___, go to Kizhi Island.", "o": ["dull", "ordinary", "common", "unique"], "c": [3]}, {"id": "II22", "v": "II", "q": "Choose the adjective with a neutral/ordinary meaning. Which adjective means not special?", "o": ["mind-blowing", "ordinary", "fabulous", "awe-inspiring"], "c": [1]}, {"id": "II23", "v": "II", "q": "Choose the best adjective. Ha Long Bay has ___ islands made of limestone.", "o": ["dull", "astonishing", "uninspiring", "ordinary"], "c": [1]}, {"id": "II24", "v": "II", "q": "Choose the correct word. A place where tourists stay is:", "o": ["accommodation", "feature", "atmosphere", "outskirts"], "c": [0]}, {"id": "II25", "v": "II", "q": "Choose the correct form. ___ refers to things we weren’t able to do in the past.", "o": ["might not", "probably won’t", "may not", "couldn’t"], "c": [3]}, {"id": "II26", "v": "II", "q": "Choose the best expression. Which expression means an event is impossible or has a 0% chance?", "o": ["We could …", "There’s a good chance that …", "It’s likely that …", "There’s no chance that …"], "c": [3]}, {"id": "II27", "v": "II", "q": "Choose the word that best matches the definition. “Things that you build” are:", "o": ["settings", "structures", "outskirts", "features"], "c": [1]}, {"id": "II28", "v": "II", "q": "Choose the best answer. I think you ___ give the money back.", "o": ["don’t have to", "should", "can’t", "mustn’t"], "c": [1]}, {"id": "II29", "v": "II", "q": "Choose the adjective with a negative meaning. Which adjective is negative?", "o": ["out of this world", "awesome", "uninspiring", "awe-inspiring"], "c": [2]}, {"id": "II30", "v": "II", "q": "Choose the best answer. We ___ go out on Friday. (= Perhaps we won’t.)", "o": ["mustn’t", "can’t have", "may not", "couldn’t"], "c": [2]}, {"id": "III1", "v": "III", "q": "Choose the correct collocation. ___ energy", "o": ["solar", "rough", "carbon", "global"], "c": [0]}, {"id": "III2", "v": "III", "q": "Choose the word that best fits. Smoking can ___ cancer.", "o": ["affect", "cause", "effect", "result"], "c": [1]}, {"id": "III3", "v": "III", "q": "Choose the word that best matches the definition. Someone not seeing things as they are may be:", "o": ["cautious", "unrealistic", "realistic", "certain"], "c": [1]}, {"id": "III4", "v": "III", "q": "Choose the correct form. Which sentence is NOT correct?", "o": ["I didn’t used to like jazz.", "I didn’t use to like jazz.", "I used to live here.", "Did you use to live here?"], "c": [0]}, {"id": "III5", "v": "III", "q": "Choose the correct meaning. Future perfect describes:", "o": ["a past habit", "an action happening now", "an action expected to be completed before a specific future time", "a present state"], "c": [2]}, {"id": "III6", "v": "III", "q": "Choose the correct form to complete the sentence. When I was young, we never ___ go on holidays.", "o": ["are used to", "used to", "use", "would to"], "c": [1]}, {"id": "III7", "v": "III", "q": "Choose the correct form. I’m looking forward to ___ you.", "o": ["seeing", "to see", "saw", "see"], "c": [0]}, {"id": "III8", "v": "III", "q": "Choose the best answer. We ___ go out on Friday. (= Perhaps we won’t.)", "o": ["needn’t", "couldn’t", "might not", "mustn’t"], "c": [2]}, {"id": "III9", "v": "III", "q": "Choose the adjective with a positive meaning. Which adjective is positive?", "o": ["ordinary", "awesome", "disappointing", "dull"], "c": [1]}, {"id": "III10", "v": "III", "q": "Choose the correct expression. If a flight stops in another city for a while, you:", "o": ["head up", "stop over", "turn up", "put up"], "c": [1]}, {"id": "III11", "v": "III", "q": "Choose the correct tense. “I’ll still be driving home at 5 pm” uses:", "o": ["past continuous", "future perfect", "future continuous", "present continuous"], "c": [2]}, {"id": "III12", "v": "III", "q": "Choose the best expression. Which expression means something is possible but not certain?", "o": ["It will certainly …", "It’s certain that …", "There’s no chance that …", "There’s a good chance that …"], "c": [3]}, {"id": "III13", "v": "III", "q": "Choose the correct form. This small pot ___ to me by my great-grandfather.", "o": ["was giving", "was given", "has give", "gave"], "c": [1]}, {"id": "III14", "v": "III", "q": "Choose the word that best fits. Borrowing large amounts of money can ___ in serious financial problems.", "o": ["result", "cause by", "effect on", "affect"], "c": [0]}, {"id": "III15", "v": "III", "q": "Choose the correct form. I hope ___ you.", "o": ["to see", "see", "saw", "seeing"], "c": [0]}, {"id": "III16", "v": "III", "q": "Choose the word that best fits. Getting married has had a positive ___ on him.", "o": ["affect", "cause", "result", "effect"], "c": [3]}, {"id": "III17", "v": "III", "q": "Choose the correct form to express purpose. We’re going to the beach ___ in the sun.", "o": ["lie", "lay", "to lie", "lying"], "c": [2]}, {"id": "III18", "v": "III", "q": "Choose the best answer. You ___ tell anyone else your password.", "o": ["can", "must not", "don’t have to", "are allowed to"], "c": [1]}, {"id": "III19", "v": "III", "q": "Choose the correct verb form. They escaped by ___ a tunnel under the wall.", "o": ["to dig", "digging", "dig", "dug"], "c": [1]}, {"id": "III20", "v": "III", "q": "Choose the correct form. After be/get used to, we use a ___ or a noun phrase.", "o": ["gerund", "past simple", "modal verb", "past participle only"], "c": [0]}, {"id": "III21", "v": "III", "q": "Choose the correct adjective. They’re ___ to be late. (= I’m sure they’ll be late.)", "o": ["unlikely", "sure", "possible", "doubtful"], "c": [1]}, {"id": "III22", "v": "III", "q": "Choose the correct form. By the time they get here, we ___.", "o": ["will be finish", "will finishing", "have finishing", "will have finished"], "c": [3]}, {"id": "III23", "v": "III", "q": "Choose the correct passive form. I promise that you ___ as soon as your bags arrive.", "o": ["will be informing", "will inform", "will be informed", "are inform"], "c": [2]}, {"id": "III24", "v": "III", "q": "Choose the best answer. Travelling by train is more ___ than going by plane.", "o": ["fragile", "environmentally friendly", "global warming", "carbon footprint"], "c": [1]}, {"id": "III25", "v": "III", "q": "Choose the best answer. We ___ go out on Friday. (= Perhaps we’ll go.)", "o": ["won’t", "could", "can’t", "mustn’t"], "c": [1]}, {"id": "III26", "v": "III", "q": "Choose the correct travel expression. To go somewhere for a couple of weeks means to go:", "o": ["down", "across", "away", "out"], "c": [2]}, {"id": "III27", "v": "III", "q": "Choose the best adjective. The islands are really ___.", "o": ["unremarkable", "dull", "ordinary", "breathtaking"], "c": [3]}, {"id": "III28", "v": "III", "q": "Choose the best answer. You ___ buy a ticket. Entry is free.", "o": ["are supposed to", "have to", "don’t have to", "mustn’t"], "c": [2]}, {"id": "III29", "v": "III", "q": "Choose the correct form. I watched the people ___.", "o": ["walking around", "to walk around", "walked around", "walk"], "c": [0]}, {"id": "III30", "v": "III", "q": "Choose the correct word. It’s one of the oldest cities in Mexico, with waterfalls on the ___ of the city.", "o": ["setting", "structure", "feature", "outskirts"], "c": [3]}, {"id": "IV1", "v": "IV", "q": "Choose the correct expression. A tourist may visit a famous place as a main:", "o": ["attraction", "obligation", "probability", "permission"], "c": [0]}, {"id": "IV2", "v": "IV", "q": "Choose the correct word. Spending money on experiences usually ___ longer-term happiness.", "o": ["results from", "results in", "causes by", "affects to"], "c": [1]}, {"id": "IV3", "v": "IV", "q": "Choose the correct form. I stopped ___ coffee. (= I stopped because I wanted to drink coffee.)", "o": ["to drink", "drinking", "drank", "drink"], "c": [0]}, {"id": "IV4", "v": "IV", "q": "Choose the best answer. Which sentence expresses certainty?", "o": ["We may go.", "We could go.", "We might go.", "We will go."], "c": [3]}, {"id": "IV5", "v": "IV", "q": "Choose the correct collocation. ___ footprint", "o": ["rough", "carbon", "solar", "fragile"], "c": [1]}, {"id": "IV6", "v": "IV", "q": "Choose the best answer. Which modal expresses a possible future event?", "o": ["had to", "mustn’t", "couldn’t", "might"], "c": [3]}, {"id": "IV7", "v": "IV", "q": "Choose the word that best matches the definition. “Just before the city ends and the countryside begins” means:", "o": ["structure", "setting", "feature", "outskirts"], "c": [3]}, {"id": "IV8", "v": "IV", "q": "Choose the best answer. They ___ me give them my phone.", "o": ["let", "supposed", "allowed", "forced"], "c": [0], "note": "“Let me give” is the only option that is grammatical as printed. If coercion was intended, the sentence needs “forced me to give.”"}, {"id": "IV9", "v": "IV", "q": "Choose the best answer. I ___ go home early yesterday.", "o": ["have to", "am allowed", "must", "could"], "c": [3]}, {"id": "IV10", "v": "IV", "q": "Choose the correct collocation. ___ environment", "o": ["carbon", "global", "fragile", "solar"], "c": [2]}, {"id": "IV11", "v": "IV", "q": "Choose the correct passive form. When we got to the cinema, all the best tickets ___.", "o": ["were selling", "have sold", "had sold", "had been sold"], "c": [3]}, {"id": "IV12", "v": "IV", "q": "Choose the correct form. By the time I arrive, the penguins ___ into pairs.", "o": ["will already have got", "got", "already get", "will be getting"], "c": [0]}, {"id": "IV13", "v": "IV", "q": "Choose the best answer. We ___ remove our helmets. The instructor says so.", "o": ["didn’t have to", "were supposed", "weren’t allowed to", "could"], "c": [1, 3], "note": "The wording is ambiguous: “were supposed to” expresses an expectation, while “could” expresses permission. The tense in the source also shifts; both are accepted."}, {"id": "IV14", "v": "IV", "q": "Choose the correct form. Apparently it ___ in the desert by an Egyptian farmer.", "o": ["discovered", "was discovered", "has discover", "is discovering"], "c": [1]}, {"id": "IV15", "v": "IV", "q": "Choose the correct passive form. These words ___ thousands of years ago.", "o": ["wrote", "were written", "are writing", "have write"], "c": [1]}, {"id": "IV16", "v": "IV", "q": "Choose the correct form. I could smell something ___.", "o": ["to burn", "burn", "burning", "burned"], "c": [2]}, {"id": "IV17", "v": "IV", "q": "Choose the correct position. Choose the correct sentence.", "o": ["Probably it’ll be a nice day always.", "It’ll probably be a nice day.", "It probably’ll be a nice day.", "It’ll be probably a nice day."], "c": [1]}, {"id": "IV18", "v": "IV", "q": "Choose the phrase with a very positive meaning. Which phrase means extremely impressive?", "o": ["out of this world", "a little dull", "ordinary", "uninspiring"], "c": [0]}, {"id": "IV19", "v": "IV", "q": "Choose the best answer. We were ___ to choose our own passwords.", "o": ["must", "allowed", "forced", "supposed"], "c": [1, 2, 3], "note": "“Allowed,” “forced,” and “supposed” are all grammatical; each gives a different meaning. The source gives no context to select only one."}, {"id": "IV20", "v": "IV", "q": "Choose the correct form. After explaining the theory, I’ll go on ___ some examples.", "o": ["describe", "to describe", "described", "describing"], "c": [1]}, {"id": "IV21", "v": "IV", "q": "Choose the correct passive form. The thief ___ yet.", "o": ["has not caught", "is not catching", "was not catch", "has not been caught"], "c": [3]}, {"id": "IV22", "v": "IV", "q": "Choose the passive sentence. Choose the correct passive of “Someone had already built this bridge.”", "o": ["This bridge already built someone.", "This bridge was already building.", "Someone was already built by this bridge.", "This bridge had already been built."], "c": [3]}, {"id": "IV23", "v": "IV", "q": "Choose the grammatically correct sentence. Which sentence correctly uses would for a past habit?", "o": ["We would live in London.", "We would have a dog.", "We would be good friends.", "We would talk for hours every day."], "c": [3]}, {"id": "IV24", "v": "IV", "q": "Choose the correct collocation. The Earth’s ___", "o": ["friendly", "atmosphere", "energy", "footprint"], "c": [1]}, {"id": "IV25", "v": "IV", "q": "Choose the best answer. It ___ to contain at least 20 characters.", "o": ["was allowed", "could", "didn’t have", "had"], "c": [3]}, {"id": "IV26", "v": "IV", "q": "Choose the correct word. The most amazing ___ you can see here is the nearby volcano.", "o": ["setting", "outskirts", "feature", "structure"], "c": [2]}, {"id": "IV27", "v": "IV", "q": "Choose the correct question. ___ you use to live in London?", "o": ["Would", "Were", "Do", "Did"], "c": [3]}, {"id": "IV28", "v": "IV", "q": "Choose the correct passive form. The first email between two organisations ___ in 1971.", "o": ["is sending", "was sent", "has send", "sent"], "c": [1]}, {"id": "IV29", "v": "IV", "q": "Choose the expression that is most cautious. Which is the most cautious?", "o": ["Yes, good idea.", "What a brilliant idea!", "It’s an idea, I suppose.", "That’s a great idea!"], "c": [2]}, {"id": "IV30", "v": "IV", "q": "Choose the correct passive form. Currently, English ___ as an official language in almost 60 countries.", "o": ["uses", "has use", "is used", "was used"], "c": [2]}]</script>
+<script id="bankData" type="application/json">[{"n":1,"q":"Which sentence describes a past state that no longer exists rather than a repeated past action?","o":["On Sundays, we would often visit our cousins.","I used to own a small café before I became a teacher.","Every summer, my grandfather would take us camping.","Each morning, we used to walk to school together."],"c":[1],"e":"Used to — o‘tgan zamondagi, hozir mavjud bo‘lmagan holat; would esa takrorlanuvchi harakat uchun."},{"n":2,"q":"When we were children, our grandmother ___ tell us stories by the fire every winter.","o":["would","is used to","was used to","had been"],"c":[0],"e":"Would — o‘tgan zamondagi takrorlanuvchi harakat (hikoya aytib berish)."},{"n":3,"q":"It took her several months to ___ speaking in front of large audiences, but she now feels confident.","o":["get used to","would","use to","be used"],"c":[0],"e":"Get used to + fe’l-ing — ko‘nikib borish jarayoni."},{"n":4,"q":"When I worked as a paramedic, I ___ working night shifts, so the unusual hours never bothered me.","o":["used to","was used to","would","used"],"c":[1],"e":"Was used to + fe’l-ing — o‘tgan zamonda ko‘nikkan edi."},{"n":5,"q":"Which sentence correctly uses “used to” to describe a past state?","o":["I use to be good at maths.","I was used to be good at maths.","I would be good at maths.","I used to be good at maths."],"c":[3],"e":"Used to + fe’l 1-shakli: I used to be (o‘tgan holat)."},{"n":6,"q":"Which sentence correctly contrasts a former routine with a present difficulty?","o":["I used to drive every day, but I’m not used to driving in heavy traffic.","I was used to drive every day, but I don’t used to traffic.","I use to drive every day, but I’m getting use to traffic.","I would drive every day, but I’m not used to drive in traffic."],"c":[0],"e":"Used to — avvalgi odat; be used to + -ing — hozirgi ko‘nikma (qiyinchilik bilan qarama-qarshi)."},{"n":7,"q":"Although she enjoys coffee now, she ___ like it when she was younger.","o":["didn’t used","wasn’t used to","didn’t use to","wouldn’t used to"],"c":[2],"e":"Didn’t use to + fe’l 1-shakli — o‘tgan zamon inkori."},{"n":8,"q":"Choose the correct form. I’ll never forget the time I ___ my leg.","o":["used to break","would break","was used to breaking","broke"],"c":[3],"e":"Aniq bir o‘tgan voqea — Past Simple: broke."},{"n":9,"q":"Which sentence correctly uses “would” for a repeated past activity, not a state?","o":["Years ago, he would be very tall.","Before the move, we would own a house near the sea.","During school holidays, we would spend hours exploring the forest.","As a child, she would know the answer to every question."],"c":[2],"e":"Would — takrorlanuvchi harakat uchun (explore), holat uchun emas."},{"n":10,"q":"Until recently, he ___ spend his weekends travelling, whereas now he prefers to stay at home.","o":["is used to","gets used to","was used to","used to"],"c":[3],"e":"Used to — avval bo‘lgan, hozir yo‘q odat."},{"n":11,"q":"Despite the noise, she slept well because she ___ living beside a busy road.","o":["had used to","was used to","used to","would"],"c":[1],"e":"Be used to + -ing — ko‘nikkan edi (was used to living)."},{"n":12,"q":"After three weeks in the new job, I’m gradually ___ the unfamiliar routine.","o":["used to","would get","get used","getting used to"],"c":[3],"e":"Get used to + -ing — asta-sekin ko‘nikmoq (getting used to)."},{"n":13,"q":"Choose the correct form. After be/get used to, we use a ___ or a noun phrase.","o":["past participle only","gerund","modal verb","past simple"],"c":[1],"e":"Be/get used to dan keyin gerund (-ing) yoki ot keladi."},{"n":14,"q":"Choose the correct expression. I ___ get up at 6:30 am. This describes a present habit.","o":["used to","no longer","usually","would"],"c":[2],"e":"Usually — hozirgi odatni bildiradi (Present Simple)."},{"n":15,"q":"How long did it take you to ___ working from home?","o":["would","used to","use to","get used to"],"c":[3],"e":"Get used to + -ing: get used to working."},{"n":16,"q":"What does “I’m used to the job now” mean?","o":["I had the job in the past but not now.","The job is normal for me now.","I am planning to leave the job.","I want to start the job."],"c":[1],"e":"Be used to — ko‘nikkan, odatiy bo‘lib qolgan."},{"n":17,"q":"The training rules require every participant to wear a helmet. Which sentence states the requirement?","o":["Participants aren’t supposed wearing helmets.","Participants mustn’t wear helmets.","Participants are allowed not wearing helmets.","Participants are required to wear helmets."],"c":[3],"e":"Majburiyatni bildirish: are required to + fe’l."},{"n":18,"q":"The safety rules strictly prohibit taking your helmet off. You ___ remove your helmet.","o":["should","can","don’t have to","mustn’t"],"c":[3],"e":"Mustn’t — qat’iy taqiq."},{"n":19,"q":"The workshop is optional. You ___ attend, although everyone is welcome.","o":["mustn’t","aren’t allowed to","don’t have to","can’t"],"c":[2],"e":"Don’t have to — shart emas (ixtiyoriy)."},{"n":20,"q":"Which modal expresses advice rather than prohibition or lack of necessity? You ___ give the money back.","o":["can’t","don’t have to","should","mustn’t"],"c":[2],"e":"Should — maslahat (taqiq yoki shart emas)."},{"n":21,"q":"Your teacher has given you permission to leave early. You ___ go home now.","o":["cannot","mustn’t","have to","can"],"c":[3],"e":"Can — ruxsat berilganini bildiradi."},{"n":22,"q":"At yesterday’s session, the instructor forbade this. We ___ remove our helmets.","o":["didn’t have","can","were supposed","weren’t allowed to"],"c":[3],"e":"Weren’t allowed to — o‘tgan zamondagi taqiq."},{"n":23,"q":"Choose the best answer. They won’t ___ you park there.","o":["suppose","let","force","allowing"],"c":[1],"e":"Let + shaxs + fe’l 1-shakli: won’t let you park."},{"n":24,"q":"A secure password should be easy for its owner to remember but difficult for others to guess. Your password ___ be easy to remember, but it shouldn’t be easy to guess.","o":["didn’t have to","cannot","should","mustn’t"],"c":[2],"e":"Should — tavsiya/maslahat."},{"n":25,"q":"Which modal expresses a strict prohibition? You ___ share your password with anyone.","o":["can","don’t have to","are allowed to","must not"],"c":[3],"e":"Must not — qat’iy taqiq."},{"n":26,"q":"The revised safety procedures have ___ a substantial reduction in accidents.","o":["resulted in","resulted from","been caused by","affected on"],"c":[0],"e":"Result in — natijasida ... bo‘lmoq (resulted in)."},{"n":27,"q":"Choose the correct expression. Suddenly having a lot of money can have a positive ___ you.","o":["effect on","affect on","result from","cause to"],"c":[0],"e":"Effect on — ... ga ta’sir (ot)."},{"n":28,"q":"Choose the correct preposition. They measured how happy people are as a result ___ winning the lottery.","o":["from","to","of","on"],"c":[2],"e":"As a result of — ... natijasida."},{"n":29,"q":"A sudden change in income may ___ a family’s spending habits.","o":["affect","cause to","result","effect on"],"c":[0],"e":"Affect — ta’sir qilmoq (fe’l)."},{"n":30,"q":"Choose the word that best fits. Getting married has had a positive ___ on him.","o":["result","effect","affect","cause"],"c":[1],"e":"Effect — ta’sir (ot): a positive effect on him."},{"n":31,"q":"Choose the word that best fits. Having no money can often ___ to problems in a relationship.","o":["affect","lead","result","effect"],"c":[1],"e":"Lead to — ... ga olib kelmoq."},{"n":32,"q":"Choose the word that best fits. I hope it won’t ___ our friendship.","o":["result","lead","affect","effect"],"c":[2],"e":"Affect — fe’l: dostligimizga ta’sir qilmasin."},{"n":33,"q":"Smoking can ___ serious diseases, including lung cancer.","o":["effect","affect","result","cause"],"c":[3],"e":"Cause — sabab bo‘lmoq: cause diseases."},{"n":34,"q":"Choose the word that best fits. Hundreds of villagers’ lives were saved as a ___ of the government’s help.","o":["effect","lead","result","cause"],"c":[2],"e":"As a result of — ... natijasida (result — ot)."},{"n":35,"q":"Choose the word that best fits. Borrowing large amounts of money can ___ in serious financial problems.","o":["result","cause by","effect on","affect"],"c":[0],"e":"Result in — ... bilan yakunlanmoq."},{"n":36,"q":"Which expression means “cause something to happen”?","o":["as a result of","lead to","be caused by","effect on"],"c":[1],"e":"Lead to — biror narsa yuz berishiga sabab bo‘lmoq."},{"n":37,"q":"Which expression means “because something happened”?","o":["cause","affect","as a result of","lead to"],"c":[2],"e":"As a result of — ... tufayli."},{"n":38,"q":"Which word is a verb meaning “to have an influence on something”?","o":["affect","result","cause","effect"],"c":[0],"e":"Affect — fe’l (ta’sir qilmoq); effect — ot."},{"n":39,"q":"Every stage of the course was assessed in detail, and trainees were expected to meet exceptionally high standards. The training was ___.","o":["rigorous","effortless","straightforward","casual"],"c":[0],"e":"Rigorous — qat’iy, puxta, talabchan."},{"n":40,"q":"Which adjective means requiring considerable effort and energy?","o":["arduous","ordinary","gentle","simple"],"c":[0],"e":"Arduous — katta kuch talab qiladigan, mashaqqatli."},{"n":41,"q":"Which adjective describes a task requiring much time and attention?","o":["minor","relaxed","demanding","ordinary"],"c":[2],"e":"Demanding — ko‘p vaqt va e’tibor talab qiladigan."},{"n":42,"q":"Which adjective means extremely tiring?","o":["simple","easy","pleasant","exhausting"],"c":[3],"e":"Exhausting — juda charchatadigan."},{"n":43,"q":"Which adjective describes physically exhausting work?","o":["comfortable","simple","ordinary","backbreaking"],"c":[3],"e":"Backbreaking — jismonan juda og‘ir."},{"n":44,"q":"Which adjective means extremely tiring and demanding?","o":["light","easy","gruelling","ordinary"],"c":[2],"e":"Gruelling — juda charchatuvchi va qiyin."},{"n":45,"q":"Which adjective means difficult and requiring care or skill?","o":["simple","tricky","relaxed","automatic"],"c":[1],"e":"Tricky — qiyin, ehtiyotkorlik talab qiladigan."},{"n":46,"q":"Which adjective means difficult and requiring physical or emotional strength?","o":["ordinary","minor","easy","tough"],"c":[3],"e":"Tough — jismoniy yoki ruhiy kuch talab qiladigan."},{"n":47,"q":"Which phrase means “in my opinion”?","o":["as far as I’m concerned","as a whole","as follows","as far as I know"],"c":[0],"e":"As far as I’m concerned — mening fikrimcha."},{"n":48,"q":"Which phrase means “from what I know”?","o":["as far as I know","as a whole","as a matter of fact","as if"],"c":[0],"e":"As far as I know — bilishimcha."},{"n":49,"q":"The committee hasn’t reached a decision, but there is a good ___ that the event will be postponed.","o":["chance","necessity","certainty","rule"],"c":[0],"e":"A good chance — katta ehtimol."},{"n":50,"q":"Which statement expresses a probable future event without claiming that it is certain?","o":["The committee is certain to approve the proposal.","The committee must approve the proposal under the rules.","The committee is likely to approve the proposal.","The committee will definitely approve the proposal."],"c":[2],"e":"Likely to — ehtimoli yuqori bo‘lgan voqea."},{"n":51,"q":"Choose the modal expressing possibility. We ___ hold a workshop next week, but no decision has been made.","o":["could","mustn’t","won’t","can’t"],"c":[0],"e":"Could — imkoniyat, lekin qaror qabul qilinmagan."},{"n":52,"q":"Choose the best answer. We ___ go out on Friday. (= Perhaps we won’t.)","o":["couldn’t","can’t have","mustn’t","may not"],"c":[3],"e":"May not — «balki bo‘lmas» ma’nosini beradi."},{"n":53,"q":"Which expression refers to being unable to do something in the past?","o":["may not","couldn’t","might not","probably won’t"],"c":[1],"e":"Couldn’t — o‘tgan zamonda uddalay olmaslik."},{"n":54,"q":"Given the limited places and his incomplete application, he is highly ___ to be accepted.","o":["bound","sure","unlikely","certain"],"c":[2],"e":"Unlikely to — ehtimoldan uzoq."},{"n":55,"q":"There is ___ chance of finishing today: most of the equipment has not arrived.","o":["bound","certain","every","little"],"c":[3],"e":"Little chance — imkoniyat juda kam."},{"n":56,"q":"Which expression means something is possible but not certain?","o":["It will certainly …","There’s a good chance that …","It’s certain that …","There’s no chance that …"],"c":[1],"e":"There’s a good chance that ... — mumkin, lekin aniq emas."},{"n":57,"q":"Which sentence expresses a strong prediction while still allowing for uncertainty?","o":["She arrived before noon yesterday.","She is not permitted to arrive before noon.","She must arrive before noon; it is compulsory.","She’ll almost certainly arrive before noon."],"c":[3],"e":"Almost certainly — kuchli bashorat, lekin ozgina shubha qoldiradi."},{"n":58,"q":"The organisers ___ announce a change of venue tomorrow, but nothing has been confirmed.","o":["have to","are required to","may","must"],"c":[2],"e":"May — mumkin, ammo tasdiqlanmagan."},{"n":59,"q":"Choose the correct adjective. He’s ___ to see you. (= It is not probable.)","o":["likely","certain","bound","unlikely"],"c":[3],"e":"Unlikely to — ehtimoli kam."},{"n":60,"q":"Choose the best answer. If the probability is around 50%, which is suitable?","o":["We might go.","We will certainly go.","There’s no chance we’ll go.","We certainly won’t go."],"c":[0],"e":"Might — taxminan 50% ehtimol."},{"n":61,"q":"Which sentence describes an event that is unlikely, though still possible?","o":["We are bound to go.","We will certainly go.","There’s a good chance we’ll go.","We probably won’t go."],"c":[3],"e":"Probably won’t — ehtimoli kam, lekin mumkin."},{"n":62,"q":"By the end of the training programme, each participant ___ four practical assessments.","o":["had completed","will have completed","has been completing","will be completing"],"c":[1],"e":"Future Perfect: By the end of ... will have completed."},{"n":63,"q":"Please don’t call me at 10 a.m. tomorrow. I ___ a job interview at that time.","o":["have conducted","had been conducting","will be conducting","will have conducted"],"c":[2],"e":"Future Continuous: ertaga soat 10 da jarayonda bo‘laman."},{"n":64,"q":"At this time next month, the research team ___ at its new station rather than at headquarters.","o":["had worked","has worked","will be working","will have worked"],"c":[2],"e":"Future Continuous: At this time next month — jarayondagi harakat."},{"n":65,"q":"If the schedule is followed, we ___ the written report by the time the director returns.","o":["have been finishing","are finishing","had been finishing","will have finished"],"c":[3],"e":"Future Perfect: by the time ... will have finished."},{"n":66,"q":"By next Friday, we ___ the project completely.","o":["finished","will have finished","have finished","will finishing"],"c":[1],"e":"By next Friday — Future Perfect: will have finished."},{"n":67,"q":"Don’t phone me at 5 pm. I ___ home from work then.","o":["will still be driving","will have driven","have driven","am drove"],"c":[0],"e":"Future Continuous: soat 5 da hali yo‘lda bo‘laman."},{"n":68,"q":"Choose the correct form. By the time they get here, we ___.","o":["will finishing","will have finished","have finishing","will be finish"],"c":[1],"e":"By the time + Present Simple, ... will have finished (Future Perfect)."},{"n":69,"q":"By the time I arrive, the students ___ into pairs.","o":["will getting","got","will already have got","already get"],"c":[2],"e":"By the time I arrive — Future Perfect: will already have got."},{"n":70,"q":"The meeting begins at 9:00. At 9:30, the delegates ___ the first proposal, as the discussion is expected to last an hour.","o":["will still be discussing","will have already discussed","have still discussed","had still discussed"],"c":[0],"e":"Future Continuous: soat 9:30 da muhokama hali davom etayotgan bo‘ladi."},{"n":71,"q":"“I’ll be getting up at 4 am every day” illustrates which use of the future continuous?","o":["a present fact","a completed future action","a past habit","a future routine"],"c":[3],"e":"Future Continuous — kelajakdagi muntazam odat."},{"n":72,"q":"“I’ll be staying at my grandparents’ house over the holidays” illustrates which use of the future continuous?","o":["a planned future action","a present habit","a past experience","a completed future action"],"c":[0],"e":"Future Continuous — rejalashtirilgan kelajak harakat."},{"n":73,"q":"Despite several setbacks, she remains ___ and expects her project to succeed eventually.","o":["optimistic","disorganised","indifferent","pessimistic"],"c":[0],"e":"Optimistic — optimist, yaxshi natijaga ishonuvchi."},{"n":74,"q":"Which adjective describes someone who sees things as they really are?","o":["reckless","realistic","unrealistic","optimistic"],"c":[1],"e":"Realistic — voqelikni haqiqiy ko‘rinishida ko‘ruvchi."},{"n":75,"q":"Which adjective describes someone whose expectations do not match reality?","o":["realistic","unrealistic","cautious","certain"],"c":[1],"e":"Unrealistic — kutganlari voqelikka mos kelmaydigan."},{"n":76,"q":"Which adjective describes someone who is willing to take risks?","o":["pessimistic","adventurous","uncertain","cautious"],"c":[1],"e":"Adventurous — xavf-xatardan qo‘rqmaydigan."},{"n":77,"q":"Which adjective describes someone who is reluctant to take risks?","o":["optimistic","ambitious","cautious","adventurous"],"c":[2],"e":"Cautious — ehtiyotkor, xavfdan cho‘chiydigan."},{"n":78,"q":"Which adjective describes someone who strongly wants to succeed?","o":["pessimistic","ambitious","ordinary","cautious"],"c":[1],"e":"Ambitious — muvaffaqiyatga intiluvchan."},{"n":79,"q":"The Antarctic ecosystem is easily damaged. It is a ___ environment.","o":["solar","fragile","carbon","globally"],"c":[1],"e":"Fragile — mo‘rt, osongina zararlanadigan."},{"n":80,"q":"Which adverb naturally completes this phrase: “___ friendly”?","o":["environmentally","ecological","climate","fragile"],"c":[0],"e":"Environmentally friendly — atrof-muhitga zarar yetkazmaydigan."},{"n":81,"q":"The university aims to reduce its ___ footprint by replacing diesel generators with renewable energy.","o":["global","carbon","fragile","solar"],"c":[1],"e":"Carbon footprint — uglerod izi."},{"n":82,"q":"Which noun naturally completes this phrase: “___ footprint”?","o":["solar","fragile","rough","carbon"],"c":[3],"e":"Carbon footprint — barqaror birikma."},{"n":83,"q":"Strong winds and storms can produce ___ weather.","o":["environmentally","solar","rough","carbon"],"c":[2],"e":"Rough weather — qo‘pol, noqulay ob-havo."},{"n":84,"q":"Which noun naturally completes this phrase: “___ change”?","o":["fragile","climate","solar","carbon"],"c":[1],"e":"Climate change — iqlim o‘zgarishi."},{"n":85,"q":"The long-term increase in Earth’s average temperature is known as ___ warming.","o":["solar","environmentally","global","rough"],"c":[2],"e":"Global warming — global isish."},{"n":86,"q":"Which noun naturally completes this phrase: “ecological ___”?","o":["energise","weather","friendly","impact"],"c":[3],"e":"Ecological impact — ekologik ta’sir."},{"n":87,"q":"The layer of gases surrounding our planet is called the Earth’s ___.","o":["atmosphere","energy","friendly","footprint"],"c":[0],"e":"Atmosphere — atmosfera (Yerni o‘rab turgan gaz qatlami)."},{"n":88,"q":"Choose the best reply. “That might be ___ a try.”","o":["cautious","worth","bad","possibility"],"c":[1],"e":"Worth a try — sinab ko‘rishga arziydi."},{"n":89,"q":"Choose the best reply. “That’s not a ___ idea.”","o":["risk","worth","bad","chance"],"c":[2],"e":"Not a bad idea — «yomon fikr emas»."},{"n":90,"q":"A: “We could also organise poetry readings.” B: “Yes, that’s a ___.”","o":["cautious","possibility","bad","risk"],"c":[1],"e":"A possibility — mumkin bo‘lgan variant."},{"n":91,"q":"Which is the most enthusiastic?","o":["It’s an idea, I suppose.","Yes, that makes sense.","What a brilliant idea!","Mm, I don’t know about that."],"c":[2],"e":"What a brilliant idea! — eng ishtiyoqli ibora."},{"n":92,"q":"Which response is cautious rather than enthusiastic?","o":["Yes, good idea.","That’s a great idea!","Mm, I don’t know about that.","What a brilliant idea!"],"c":[2],"e":"Mm, I don’t know about that — ishonchsizlik, ehtiyotkor javob."},{"n":93,"q":"He remembers ___ the tickets online last week, even though he can no longer find the confirmation email.","o":["booked","book","booking","to book"],"c":[2],"e":"Remember + -ing — o‘tgan voqeani eslamoq."},{"n":94,"q":"On the way to the hotel, we stopped ___ directions because we had lost our map.","o":["ask for","asked for","asking for","to ask for"],"c":[3],"e":"Stop to + fe’l — maqsad bilan to‘xtamoq (yo‘l so‘rash uchun)."},{"n":95,"q":"The guide asked everyone to stop ___ because the museum was closing and they had to leave.","o":["to take photographs","to taking photographs","taking photographs","take photographs"],"c":[2],"e":"Stop + -ing — harakatni to‘xtatmoq."},{"n":96,"q":"He interrupted his walk ___ a photograph of the old harbour.","o":["take","taken","to take","taking"],"c":[2],"e":"To take — maqsadni bildiruvchi to-infinitive."},{"n":97,"q":"As a possible solution, I tried ___ the application; it restarted successfully, but the error remained.","o":["restarting","restarted","restart","to restarting"],"c":[0],"e":"Try + -ing — tajriba tariqasida sinab ko‘rmoq."},{"n":98,"q":"Choose the correct verb form. Before ___ the house, I checked I had my key.","o":["to leave","left","leaving","leave"],"c":[2],"e":"Before + -ing: Before leaving."},{"n":99,"q":"We are looking forward to ___ the changes to the city centre for ourselves.","o":["seeing","to see","seen","see"],"c":[0],"e":"Look forward to + -ing: seeing."},{"n":100,"q":"After outlining the problem, the speaker went on ___ three practical solutions.","o":["to describe","to describing","describe","described"],"c":[0],"e":"Go on to + fe’l — keyingi bosqichga o‘tmoq."},{"n":101,"q":"Choose the correct verb form. It’s difficult ___ out again.","o":["to get","to getting","get","got"],"c":[0],"e":"It’s difficult + to-infinitive: to get out."},{"n":102,"q":"The decorative marks were made ___ a sharp knife, whereas the table was made ___ an old wooden door.","o":["of / by","with / from","in / of","from / with"],"c":[1],"e":"Made with — asbob bilan; made from — material (yog‘och eshik)dan."},{"n":103,"q":"Choose the correct verb form. She doesn’t expect ___ much money.","o":["earned","to earn","earning","earn"],"c":[1],"e":"Expect + to-infinitive."},{"n":104,"q":"She is accustomed to ___ long distances on foot, but her travelling companions are not.","o":["walk","walking","to walk","walked"],"c":[1],"e":"Be accustomed to + -ing — ko‘nikkan."},{"n":105,"q":"After ___ the travel arrangements, the group began preparing its visa applications.","o":["finalised","finalising","to finalise","finalise"],"c":[1],"e":"After + -ing: After finalising."},{"n":106,"q":"Choose the correct form. I hope ___ you.","o":["see","seeing","saw","to see"],"c":[3],"e":"Hope + to-infinitive."},{"n":107,"q":"Choose the correct form. Please remember ___ some milk.","o":["buy","bought","to buy","buying"],"c":[2],"e":"Remember + to — qilishni unutmaslik (kelajak)."},{"n":108,"q":"Choose the correct form. I’ll never forget ___ that tune for the first time.","o":["hear","hearing","to hear","heard"],"c":[1],"e":"Never forget + -ing — o‘tmishdagi voqeani unutmaslik."},{"n":109,"q":"Choose the correct form. After explaining the theory, I’ll go on ___ some examples.","o":["describe","to describing","described","to describe"],"c":[3],"e":"Go on to + fe’l — keyingi qadamni qilmoq."},{"n":110,"q":"Choose the correct form. The professor went on ___ for over an hour.","o":["talk","talking","talked","to talking"],"c":[1],"e":"Go on + -ing — shu harakatni davom ettirmoq."},{"n":111,"q":"Choose the correct form. I stopped ___ coffee. (= I don’t drink it now.)","o":["to drink","drank","drink","drinking"],"c":[3],"e":"Stop + -ing — odatni to‘xtatmoq."},{"n":112,"q":"Choose the correct form. I stopped ___ coffee. (= I stopped because I wanted to drink coffee.)","o":["drank","drink","to drink","drinking"],"c":[2],"e":"Stop + to-infinitive — maqsad bilan to‘xtamoq."},{"n":113,"q":"The bridge ___ by qualified engineers before it was opened to the public.","o":["had inspected","had been inspected","was inspecting","has inspected"],"c":[1],"e":"Past Perfect Passive: had been inspected."},{"n":114,"q":"Nowadays, English ___ as an official language in many countries.","o":["uses","was used","is used","has use"],"c":[2],"e":"Present Simple Passive: is used."},{"n":115,"q":"By the time the tourists arrive next Monday, the damaged road ___ completely.","o":["will have repaired","will have been repaired","had been repair","has being repaired"],"c":[1],"e":"Future Perfect Passive: will have been repaired."},{"n":116,"q":"Choose the correct passive form. The thief ___ yet.","o":["is not catching","has not caught","has not been caught","was not catch"],"c":[2],"e":"Present Perfect Passive: has not been caught."},{"n":117,"q":"Choose the correct passive form. When we got to the cinema, all the best tickets ___.","o":["have sold","had been sold","had sold","were selling"],"c":[1],"e":"Past Perfect Passive: had been sold."},{"n":118,"q":"Choose the correct passive version of “I wrote that report.”","o":["That report was written by me.","I was written by that report.","That report wrote me.","That report is writing by me."],"c":[0],"e":"Past Simple Passive: That report was written by me."},{"n":119,"q":"Choose the correct passive version of “My sister told us about this restaurant.”","o":["We told my sister about this restaurant.","My sister was told by us.","This restaurant told us my sister.","We were told about this restaurant by my sister."],"c":[3],"e":"Passive: We were told about this restaurant by my sister."},{"n":120,"q":"Choose the correct passive version of “Someone had already built this bridge.”","o":["Someone was already built by this bridge.","This bridge already built someone.","This bridge had already been built.","This bridge was already building."],"c":[2],"e":"Past Perfect Passive: had already been built."},{"n":121,"q":"Choose the correct passive form. The local people are angry because these old trees ___ next week.","o":["have cut down","are going to be cut down","are going to cut down","will cut down"],"c":[1],"e":"Be going to + passive: are going to be cut down."},{"n":122,"q":"Complete the sentence: The passive voice is useful when ___.","o":["we do not know who did something or that person is unimportant","we always want to name the person","we describe personal opinions","we talk only about the future"],"c":[0],"e":"Passive — ijrochi noma’lum yoki muhim bo‘lmaganda ishlatiladi."},{"n":123,"q":"Choose the correct form. This small pot ___ to me by my great-grandfather.","o":["has give","was giving","gave","was given"],"c":[3],"e":"Past Simple Passive: was given."},{"n":124,"q":"The hotel has a spectacular coastal ___, but its position on the ___ of the city makes sightseeing inconvenient.","o":["setting / outskirts","structures / atmosphere","attraction / accommodation","outskirts / setting"],"c":[0],"e":"Setting — joylashuv; outskirts — shahar chekkasi."},{"n":125,"q":"What do we call a noticeable or important characteristic of something?","o":["structure","outskirts","setting","feature"],"c":[3],"e":"Feature — muhim yoki ko‘zga tashlanadigan xususiyat."},{"n":126,"q":"What do we call things that people have built, such as bridges and towers?","o":["settings","features","structures","outskirts"],"c":[2],"e":"Structures — inshootlar (ko‘priklar, minoralar)."},{"n":127,"q":"The surroundings and location of a building are known as its ___.","o":["structure","setting","outskirts","feature"],"c":[1],"e":"Setting — binoning atrofi va joylashuvi."},{"n":128,"q":"If you leave home to spend two weeks in another place, you go ___.","o":["out","away","across","down"],"c":[1],"e":"Go away — boshqa joyga ketmoq (dam olish uchun)."},{"n":129,"q":"Choose the correct travel expression. If a train is ___ on time, it arrives at the expected time.","o":["going","making","taking","running"],"c":[3],"e":"Running on time — jadval bo‘yicha ishlamoq."},{"n":130,"q":"Which phrasal verb means “arrive at a place”?","o":["turn up","head up","put up","stop over"],"c":[0],"e":"Turn up — yetib kelmoq."},{"n":131,"q":"Which travel expression describes stopping in another city briefly during a longer journey?","o":["head up","put up","turn up","stop over"],"c":[3],"e":"Stop over — uzoq safar paytida qisqa to‘xtamoq."},{"n":132,"q":"Choose the correct word. They were exhausted by the time they got there and not in the mood for ___.","o":["feature","structure","trekking","setting"],"c":[2],"e":"Trekking — piyoda uzoq sayohat."},{"n":133,"q":"What is the general term for places where travellers stay?","o":["accommodation","outskirts","feature","atmosphere"],"c":[0],"e":"Accommodation — turar joy (umumiy atama)."},{"n":134,"q":"A famous sight or place that attracts visitors is a tourist ___.","o":["obligation","probability","attraction","permission"],"c":[2],"e":"Tourist attraction — turistlarni jalb qiladigan joy."},{"n":135,"q":"What do we call a person who travels for pleasure?","o":["tourist","manager","researcher","volunteer"],"c":[0],"e":"Tourist — sayyoh."},{"n":136,"q":"Which adjective has a positive meaning?","o":["awesome","dull","ordinary","disappointing"],"c":[0],"e":"Awesome — ijobiy ma’noli sifat."},{"n":137,"q":"Which adjective has a negative meaning?","o":["fabulous","unforgettable","mind-blowing","disappointing"],"c":[3],"e":"Disappointing — umidsizlantiruvchi (salbiy)."},{"n":138,"q":"Which adjective means “not special or unusual”?","o":["awe-inspiring","fabulous","ordinary","mind-blowing"],"c":[2],"e":"Ordinary — oddiy, alohida emas."},{"n":139,"q":"Although Maria ___ her article for several weeks, she still has not finished the final section.","o":["wrote","has been writing","had written","is written"],"c":[1],"e":"Present Perfect Continuous: has been writing (bir necha haftadan beri)."},{"n":140,"q":"By the time the television crew arrived, the producer ___ all the interview questions, so filming could begin immediately.","o":["was already preparing","had already prepared","is preparing","has already prepared"],"c":[1],"e":"Past Perfect: had already prepared (guruh kelgunga qadar)."},{"n":141,"q":"She normally ___ documentaries, but this month she ___ on an educational series.","o":["is producing / works","has produced / was working","produces / is working","produced / has worked"],"c":[2],"e":"Present Simple (odat) + Present Continuous (hozirgi vaqtinchalik)."},{"n":142,"q":"The researcher ___ three detailed reports this week, and all three are ready for publication.","o":["had been completing","has completed","was completing","has been completing"],"c":[1],"e":"Present Perfect: has completed — natija ko‘rinib turibdi."},{"n":143,"q":"Choose the correct verb form to complete the sentence. I decided to walk home because I ___ my bus pass.","o":["had forgotten","have forgotten","forget","was forgetting"],"c":[0],"e":"Past Perfect: had forgotten — avval yuz bergan harakat."},{"n":144,"q":"She ___ in Cambridge at the moment, but normally she works in Milan.","o":["studied","has studied","study","is studying"],"c":[3],"e":"Present Continuous: hozirgi paytdagi harakat."},{"n":145,"q":"The two scientists ___ each other since they first ___ at university.","o":["have known / met","are knowing / met","knew / have met","have been knowing / met"],"c":[0],"e":"Present Perfect + Past Simple: have known / met."},{"n":146,"q":"When I arrived, most people ___ already ___ the party.","o":["was / leaving","did / leave","had / left","have / left"],"c":[2],"e":"Past Perfect: had already left."},{"n":147,"q":"When I entered, she ___ a blue dress and ___ with a group of people on the balcony.","o":["wear / chat","was wearing / was chatting","has worn / chatted","had worn / has chatted"],"c":[1],"e":"Past Continuous: was wearing / was chatting."},{"n":148,"q":"At that moment, we ___ as if we had known each other all our lives.","o":["was feeling","have felt","felt","feel"],"c":[2],"e":"Past Simple: felt."},{"n":149,"q":"Which sentence describes a temporary situation around the present?","o":["I works in Milan this summer.","I have studied English in Cambridge yesterday.","I am studying English in Cambridge this summer.","I studied English in Cambridge every summer."],"c":[2],"e":"Present Continuous — hozir atrofidagi vaqtinchalik holat."},{"n":150,"q":"Which sentence uses the past perfect correctly?","o":["I had forgotten my bus pass before I decided to walk home.","I forget my bus pass before I walked home.","I was forget my bus pass before walking.","I have forgotten my bus pass last week."],"c":[0],"e":"Past Perfect — avval tugagan harakat."},{"n":151,"q":"Someone discovered the error yesterday. Which neutral question correctly asks about the person who discovered it?","o":["Who did the error discover yesterday?","Who did discover the error yesterday?","Who was discovered the error yesterday?","Who discovered the error yesterday?"],"c":[3],"e":"Subject question — yordamchi fe’lsiz: Who discovered...?"},{"n":152,"q":"Which question uses the correct word order in an embedded question?","o":["Could you tell me where did the interview take place?","Could you tell me where took place the interview?","Could you tell me where was the interview take place?","Could you tell me where the interview took place?"],"c":[3],"e":"Embedded question — to‘g‘ri gap tartibi: where the interview took place."},{"n":153,"q":"A scientist interviewed the journalist. Which question asks about the object of the verb?","o":["Who interviewed the journalist?","Who did the scientist interview?","Who was the scientist interview?","Who the scientist interviewed?"],"c":[1],"e":"Object question — Who did the scientist interview?"},{"n":154,"q":"Which sentence correctly expresses surprise that the report is still unfinished?","o":["Haven’t you finish the report yet?","Haven’t you finished the report yet?","Didn’t you have finished the report yet?","Aren’t you finished the report yet?"],"c":[1],"e":"Haven’t you ... yet? — hayratni ifodalaydi."},{"n":155,"q":"Which is the correct indirect form of “Why did she change careers?”","o":["Can you explain why changed she careers?","Can you explain why did she change careers?","Can you explain why she did changed careers?","Can you explain why she changed careers?"],"c":[3],"e":"Indirect question — to‘g‘ri gap tartibi, Past Simple: why she changed."},{"n":156,"q":"Which sentence correctly embeds the question “What inspired the researcher?”","o":["Do you know what inspired the researcher?","Do you know what the researcher inspired?","Do you know what did inspire the researcher?","Do you know what was inspired the researcher?"],"c":[0],"e":"Embedded question: Do you know what inspired the researcher?"},{"n":157,"q":"Which sentence uses correct indirect-question word order?","o":["I’m not sure if is this answer correct.","I’m not sure if this answer is correct.","I’m not sure if does this answer correct.","I’m not sure this answer is correct if."],"c":[1],"e":"Indirect question: if + to‘g‘ri gap tartibi."},{"n":158,"q":"The interview panel has shortlisted exactly three candidates. ___ of the three would you appoint?","o":["Which","How","What","Whose"],"c":[0],"e":"Which — cheklangan tanlovdan (uch nomzoddan)."},{"n":159,"q":"No times have been suggested yet. ___ time do you want to meet?","o":["When","What","Whose","Who"],"c":[1],"e":"What time — cheklanmagan tanlov."},{"n":160,"q":"Which question correctly expresses surprise?","o":["Haven’t they finished yet?","Aren’t they finished yet did?","Didn’t they have finished yet?","Have they not finished did?"],"c":[0],"e":"Haven’t they finished yet? — hayratni ifodalaydi."},{"n":161,"q":"The manager dismisses everyone else’s ideas as worthless and insists that only her judgement matters. She sounds ___.","o":["sensitive","arrogant","naive","loyal"],"c":[1],"e":"Arrogant — o‘zini baland tutuvchi, mag‘rur."},{"n":162,"q":"Choose the word that best matches the definition. She believes strongly in herself and her abilities. She is ___.","o":["self-confident","arrogant","pessimistic","naive"],"c":[0],"e":"Self-confident — o‘ziga ishongan."},{"n":163,"q":"Choose the word that best matches the definition. He loves his work and has strong feelings about it. He is ___.","o":["stubborn","passionate","ambitious","sensitive"],"c":[1],"e":"Passionate — ishiga ehtirosli."},{"n":164,"q":"Choose the word that best matches the definition. Someone who easily gets upset by what people say about them is ___.","o":["optimistic","arrogant","determined","sensitive"],"c":[3],"e":"Sensitive — tez ranjiydigan."},{"n":165,"q":"Choose the word that best matches the definition. Someone who doesn’t have much experience of the world and believes things too easily is ___.","o":["loyal","passionate","determined","naive"],"c":[3],"e":"Naive — tajribasiz, tez ishonuvchan."},{"n":166,"q":"Choose the word that best matches the definition. Someone who always supports a person or cause is ___.","o":["arrogant","sensitive","loyal","stubborn"],"c":[2],"e":"Loyal — sodiq."},{"n":167,"q":"After two failed attempts, she decided to ___ the difficult task once more rather than abandon it.","o":["drop out of","make up for","give up on","have a go at"],"c":[3],"e":"Have a go at — urinib ko‘rmoq."},{"n":168,"q":"Choose the phrase that best completes the sentence. If you want to succeed, you must ___ to complete your goal.","o":["drop out","make an effort","fall out","give up"],"c":[1],"e":"Make an effort — harakat qilmoq."},{"n":169,"q":"I can’t ___ what you’re saying. Your explanation is confusing.","o":["make friends","make up for","make sense of","make the best of"],"c":[2],"e":"Make sense of — ma’nosini tushunmoq."},{"n":170,"q":"Choose the word or phrase that best completes the sentence. We need to hurry because we have to ___ lost time.","o":["make up your mind","make over","make up for","make up lost"],"c":[2],"e":"Make up for lost time — yo‘qotilgan vaqtni qoplamoq."},{"n":171,"q":"Choose the word or phrase that best completes the sentence. If you have to stay somewhere unpleasant, you should try to ___.","o":["make the best of it","make friends","make sense","make up your mind"],"c":[0],"e":"Make the best of it — mavjud sharoitdan eng yaxshisini olmoq."},{"n":172,"q":"Choose the word or phrase that best completes the sentence. It didn’t ___ to me, so I still didn’t understand the explanation.","o":["make sense","make an effort","make up","make friends"],"c":[0],"e":"Make sense — ma’noga ega bo‘lmoq, tushunarli bo‘lmoq."},{"n":173,"q":"Choose the word or phrase that best completes the sentence. When you meet new people, you may want to ___ with them.","o":["make up for","make friends","make sense","make the best"],"c":[1],"e":"Make friends — do‘st orttirmoq."},{"n":174,"q":"Choose the word or phrase that best completes the sentence. If you upset a friend, you may need to ___ it.","o":["make friends","make sense of","make up for","make lost time"],"c":[2],"e":"Make up for — xatoni to‘g‘rilamoq, o‘rnini qoplamoq."},{"n":175,"q":"When the rescue helicopter arrived, the crew discovered that the climbers ___ in a shelter since the previous evening.","o":["have been waiting","had been waiting","are waiting","will have waited"],"c":[1],"e":"Past Perfect Continuous: had been waiting."},{"n":176,"q":"While the group ___ through the forest, the storm suddenly ___, forcing them to seek shelter.","o":["have walked / was breaking out","were walking / broke out","walk / has broken out","had walked / has broken out"],"c":[1],"e":"Past Continuous + Past Simple: were walking / broke out."},{"n":177,"q":"By the time the guide returned, the hikers ___ their bags and were waiting at the entrance.","o":["have already packed","were already packing","had already packed","are already packing"],"c":[2],"e":"Past Perfect: had already packed."},{"n":178,"q":"The survivor was exhausted: he ___ against the current for hours before the boat reached him.","o":["had been swimming","is swimming","will have been swimming","has been swimming"],"c":[0],"e":"Past Perfect Continuous: had been swimming."},{"n":179,"q":"Unless the weather ___ worse overnight, the rescue team ___ at dawn.","o":["will get / sets off","gets / will set off","got / had set off","will get / will set off"],"c":[1],"e":"First conditional: unless + Present Simple, ... will + fe’l."},{"n":180,"q":"We won’t leave the training centre until everyone ___ the safety briefing.","o":["has completed","will have completed","will complete","had completed"],"c":[0],"e":"Until + Present Perfect: has completed."},{"n":181,"q":"Pack an extra torch in case the electricity ___ off during the night.","o":["would go","goes","going","will go"],"c":[1],"e":"In case + Present Simple: goes (will emas)."},{"n":182,"q":"The storm ___ by the time the search party finally reached the coast; the skies were already clear.","o":["has passed","had passed","passes","will have passed"],"c":[1],"e":"Past Perfect: had passed — oldin tugagan harakat."},{"n":183,"q":"Which sentence is correct?","o":["We’ll leave when I finish my work.","We’ll leave when I finished my work.","We’ll leave when I’ll finish my work.","We leave when I will finish my work."],"c":[0],"e":"When + Present Simple (kelajak ma’nosida): We’ll leave when I finish."},{"n":184,"q":"Which instruction gives a precaution against a possible problem rather than a condition for taking action?","o":["Take extra water only after you have returned.","Take extra water in case the walk lasts longer than expected.","Take extra water because you have just drunk it.","Take extra water if the walk has already ended."],"c":[1],"e":"In case — ehtiyot chorasi, shart emas."},{"n":185,"q":"What do “as long as” and “provided that” introduce in conditional sentences?","o":["a contrast","a time relation","a cause","a condition"],"c":[3],"e":"As long as / provided that — shartni bildiradi."},{"n":186,"q":"Which sentence correctly refers to a future action without using “will” in the time clause?","o":["I’ll contact the coastguard as soon as we reached the shore.","I’ll contact the coastguard as soon as we reach the shore.","I contact the coastguard as soon as we will reach the shore.","I’ll contact the coastguard as soon as we will reach the shore."],"c":[1],"e":"As soon as + Present Simple."},{"n":187,"q":"Choose the correct verb form. I don’t know if ___ any wild animals when I’m on holiday.","o":["I saw","I seeing","I’ll see","I’m seeing yesterday"],"c":[2],"e":"If (= whether) dan keyin will ishlatiladi: if I’ll see."},{"n":188,"q":"Choose the correct word or verb form to complete the conditional sentence. You can go out tonight as long as you ___ back by 10.","o":["are","has been","were","will be"],"c":[0],"e":"As long as + Present Simple: are."},{"n":189,"q":"Choose the correct word or verb form to complete the conditional sentence. Take your keys in case we ___ out when you get home.","o":["are","will be","have been","were"],"c":[0],"e":"In case + Present Simple: are."},{"n":190,"q":"Choose the correct word or verb form to complete the conditional sentence. You won’t see any animals unless you ___ quiet.","o":["stayed","have staying","will stay","stay"],"c":[3],"e":"Unless + Present Simple: stay."},{"n":191,"q":"Choose the correct word or verb form to complete the conditional sentence. We’ll be safe provided we ___ here.","o":["stay","has stayed","will stay","stayed"],"c":[0],"e":"Provided + Present Simple: stay."},{"n":192,"q":"After a month of constant work, the volunteers were pleased to ___ for a few days and enjoy a change of scenery.","o":["get into","get over","get hold of","get away"],"c":[3],"e":"Get away — dam olishga ketmoq."},{"n":193,"q":"Which sentence uses “get over” to mean recover emotionally from an upsetting experience?","o":["It took her months to get over the frightening accident.","They managed to get over the gate by climbing it.","We got over the hill before sunset.","He got over the fence with a ladder."],"c":[0],"e":"Get over — (ruhan) tuzalmoq."},{"n":194,"q":"If you break the rules, you may ___ trouble.","o":["get over","get into","get to","get hold"],"c":[1],"e":"Get into trouble — muammoga duch kelmoq."},{"n":195,"q":"Despite several attempts, the rescuers could not ___ the rope buried beneath the snow.","o":["get hold of","get over","get through to","get away with"],"c":[0],"e":"Get hold of — qo‘lga kiritmoq."},{"n":196,"q":"Choose the option closest in meaning to the word or phrase. If something is swept away by a wave, it is ___.","o":["moved away by the water","made more successful","repaired","understood clearly"],"c":[0],"e":"Swept away — suv tomonidan olib ketilmoq."},{"n":197,"q":"Choose the option closest in meaning to the word or phrase. If you aren’t making any progress, you aren’t ___.","o":["getting anywhere","getting involved","getting over it","getting away"],"c":[0],"e":"Not getting anywhere — hech qayerga yetmayapti."},{"n":198,"q":"Choose the option closest in meaning to the word or phrase. If you wave to make someone notice you, you wave to ___.","o":["get over something","get into trouble","get someone’s attention","get away"],"c":[2],"e":"Get someone’s attention — e’tiborini jalb qilmoq."},{"n":199,"q":"Choose the option closest in meaning to the word or phrase. After a bad experience, to recover from it means to ___.","o":["get into it","get to it","get hold of it","get over it"],"c":[3],"e":"Get over it — undan qutulmoq."},{"n":200,"q":"Choose the correct word or term for the definition. A species that may disappear completely is ___.","o":["protected","extinct","endangered","rare"],"c":[2],"e":"Endangered — yo‘qolib ketish xavfi ostidagi."},{"n":201,"q":"Choose the correct word or term for the definition. A place where animals naturally live is called a ___.","o":["hunt","species","creature","habitat"],"c":[3],"e":"Habitat — yashash muhiti."},{"n":202,"q":"Which adjective means “officially kept safe from harm or hunting”?","o":["endangered","protected","extinct","nocturnal"],"c":[1],"e":"Protected — himoyalangan."},{"n":203,"q":"Choose the correct word or term for the definition. If a species no longer exists, it is ___.","o":["extinct","at risk","endangered","protected"],"c":[0],"e":"Extinct — butunlay yo‘qolgan."},{"n":204,"q":"Choose the correct word or term for the definition. To look for and kill animals is to ___.","o":["survive","inhabit","protect","hunt"],"c":[3],"e":"Hunt — ov qilmoq."},{"n":205,"q":"A living animal, such as a bird, fish, or insect, can be called a ___.","o":["habitat","creature","species","environment"],"c":[1],"e":"Creature — jonzot."},{"n":206,"q":"Choose the best response. A: That’s a lovely picture! B: ___","o":["I don’t know why.","What for?","No, I hate pictures.","Thanks, I’m glad you like it."],"c":[3],"e":"Maqtovga javob: Thanks, I’m glad you like it."},{"n":207,"q":"A positive statement normally takes a ___ question tag when asking for confirmation.","o":["positive","negative","past","future"],"c":[1],"e":"Ijobiy gap — inkor tag; inkor gap — ijobiy tag."},{"n":208,"q":"Choose the best response or question tag to complete the exchange. A: Their instructions weren’t very clear. B: No, they weren’t helpful, ___?","o":["are they","were they","weren’t they","did they"],"c":[1],"e":"Inkor gap — ijobiy tag: were they?"},{"n":209,"q":"Choose the best response or question tag to complete the exchange. A: He looks a bit anxious. B: Yes, he does look worried, ___?","o":["isn’t he","doesn’t he","does he","wasn’t he"],"c":[1],"e":"Does look — doesn’t he?"},{"n":210,"q":"After rejecting several suggestions, the team finally ___ a workable solution.","o":["came up with","ran out of","looked down on","fell out with"],"c":[0],"e":"Come up with — o‘ylab topmoq."},{"n":211,"q":"The organisers agreed to ___ the cause of the equipment failure before making any changes.","o":["look forward to","look after","look into","look up to"],"c":[2],"e":"Look into — tekshirmoq."},{"n":212,"q":"Which sentence correctly places the pronoun with the separable verb “try out”?","o":["We tried it before out buying it.","We tried out it before buying it.","We tried out before buying it it.","We tried it out before buying it."],"c":[3],"e":"Separable verb: olmosh o‘rtada turadi (tried it out)."},{"n":213,"q":"He admitted that he had ___ the entire story rather than telling the truth.","o":["made up","made into","made for","made out"],"c":[0],"e":"Make up — to‘qib chiqarmoq."},{"n":214,"q":"Choose the correct multi-word verb or particle. Those shoes are really old. Please throw ___!","o":["away them","out them","them out of","them away"],"c":[3],"e":"Throw them away — olmosh o‘rtada turadi."},{"n":215,"q":"She was frustrated because her colleague kept ___ the same minor mistake long after it had been corrected.","o":["getting away with","going on about","running out of","looking into"],"c":[1],"e":"Go on about — bir narsa haqida to‘xtamay gapirmoq."},{"n":216,"q":"Which sentence correctly replaces “disappointed my teammate” with “let down”?","o":["I let down my teammate it.","I let my teammate to down.","I let down to my teammate.","I let my teammate down."],"c":[3],"e":"Let down — umidini so‘ndirmoq: I let my teammate down."},{"n":217,"q":"The bus ___ halfway through the journey, so the passengers had to wait for a replacement.","o":["broke out","broke into","broke down","broke up with"],"c":[2],"e":"Break down — buzilib qolmoq."},{"n":218,"q":"Choose the correct multi-word verb or particle. I know I was wrong. Stop going ___ it!","o":["up with","on about","down on","out of"],"c":[1],"e":"Go on about — bir narsa haqida to‘xtovsiz gapirmoq."},{"n":219,"q":"How did you think of a name for your shop?","o":["How did you come with up a name for your shop?","How did you come down a name for your shop?","How did you come into a name for your shop?","How did you come up with a name for your shop?"],"c":[3],"e":"Come up with — o‘ylab topmoq."},{"n":220,"q":"Which sentence correctly uses “run out of” to indicate that a supply is exhausted?","o":["We’ve run of out petrol and can’t continue.","We’ve run out of petrol and can’t continue.","We’ve run out petrol and can’t continue.","Our petrol has run out of and we can’t continue."],"c":[1],"e":"Run out of — tugab qolmoq."},{"n":221,"q":"The instructions seemed impossible at first, but after reading them again I finally ___.","o":["figured them out","figured them about","figured out them","figured to them out"],"c":[0],"e":"Figure out — tushunib yetmoq."},{"n":222,"q":"I hope we still have enough food at the end of the week. Choose the closest equivalent.","o":["I hope we don’t come up this food.","I hope we don’t run out of food.","I hope we don’t look into this food.","I hope we don’t run into this food."],"c":[1],"e":"Run out of — tugab qolmoq."},{"n":223,"q":"Choose the sentence that correctly rewrites the original sentence using a multi-word verb. I hate to disappoint you.","o":["I hate to let you down.","I hate to look you down.","I hate to come you up.","I hate to run you out."],"c":[0],"e":"Let down — umidini so‘ndirmoq."},{"n":224,"q":"Choose the sentence that correctly rewrites the original sentence using a multi-word verb. I can’t understand it.","o":["I can’t look after it.","I can’t figure it out.","I can’t make it up.","I can’t come up with it."],"c":[1],"e":"Figure out — tushunmoq, yechimini topmoq."},{"n":225,"q":"Which sentence focuses on the exact number of completed tasks rather than the duration of the activity?","o":["I’ve been replying to emails all morning.","I’ve been working on the report since breakfast.","I’ve written six emails today.","I’ve been answering messages for hours."],"c":[2],"e":"Present Perfect Simple — tugallangan ishlar soni."},{"n":226,"q":"Which option completes the sentence by describing an ongoing recent activity? I’ve been exhausted lately because ___","o":["I built a wall tomorrow.","I’ve build a wall in my garden.","I’m build a wall.","I’ve been building a wall in my garden."],"c":[3],"e":"Present Perfect Continuous — yaqinda davom etgan faoliyat sababni tushuntiradi."},{"n":227,"q":"Which sentence emphasises the duration of an activity rather than a completed quantity?","o":["I’ve won three competitions this year.","I’ve already finished the training programme.","I’ve completed five training sessions this week.","I’ve been training for the competition since January."],"c":[3],"e":"Present Perfect Continuous — davomiylik (since January)."},{"n":228,"q":"Choose the sentence ending that best completes the sentence. They’ve been going on holiday ___.","o":["to the same place for 20 years","three times this year","yesterday","last summer only"],"c":[0],"e":"Present Perfect Continuous — davom etayotgan takrorlanuvchi faoliyat."},{"n":229,"q":"Choose the ending that emphasises a completed quantity: I’ve written ___.","o":["six emails tomorrow","emails when I was a child","emails since all morning","six emails already"],"c":[3],"e":"Present Perfect Simple — tugallangan miqdor."},{"n":230,"q":"Choose the ending that emphasises an activity continuing over a period: I’ve been writing ___.","o":["six emails last week","six emails yesterday","an email yesterday","emails all morning"],"c":[3],"e":"Present Perfect Continuous — davomiylik (all morning)."},{"n":231,"q":"Choose the ending that emphasises a completed number of occasions: She’s played tennis ___.","o":["twice this week","since three hours","all yesterday","a lot of tennis recently"],"c":[0],"e":"Present Perfect Simple — tugallangan marta."},{"n":232,"q":"Choose the ending that emphasises repeated recent activity: She’s been playing tennis ___.","o":["in 2019","yesterday","twice yesterday","a lot recently"],"c":[3],"e":"Present Perfect Continuous — yaqindagi takroriy faoliyat."},{"n":233,"q":"You mentioned that you are still a referee. How long ___ in that role?","o":["have you been working","were you working","are you worked","have you been work"],"c":[0],"e":"How long + Present Perfect Continuous: have you been working."},{"n":234,"q":"Choose the correct verb form to complete the sentence. Please don’t come in — we ___.","o":["didn’t finish yet","haven’t been finishing yet","don’t finished yet","haven’t finished yet"],"c":[3],"e":"Present Perfect: we haven’t finished yet."},{"n":235,"q":"Choose the correct verb form to complete the sentence. ___ you ever been sailing?","o":["Had","Are","Have","Did"],"c":[2],"e":"Have you ever been ...? — tajriba haqida savol."},{"n":236,"q":"Choose the correct verb form to complete the sentence. This room ___ empty since our son left home.","o":["is being","has been","has being","was being"],"c":[1],"e":"Present Perfect: has been empty since."},{"n":237,"q":"Choose the correct verb form to complete the sentence. I’ve been watching a lot of films ___.","o":["last year","yesterday","in 2018","lately"],"c":[3],"e":"Lately — Present Perfect Continuous bilan ishlatiladi."},{"n":238,"q":"Choose the correct verb form to complete the sentence. I haven’t heard that old song ___ I was a child.","o":["already","yet","since","for"],"c":[2],"e":"Since + o‘tgan vaqt nuqtasi (I was a child)."},{"n":239,"q":"Choose the correct verb form to complete the sentence. ___ you cleaned the car yet, or is it still dirty?","o":["Did","Are","Have","Had"],"c":[2],"e":"Have you ... yet? — Present Perfect savol."},{"n":240,"q":"Choose the option that best describes the use of the tense. The present perfect is used to talk about experiences ___.","o":["only in the future","with a specific finished time only","without saying when they happened","only with yesterday"],"c":[2],"e":"Present Perfect — qachon bo‘lgani aytilmagan tajriba."},{"n":241,"q":"Choose the option that best describes the use of the tense. The present perfect continuous can describe ___.","o":["a general fact only","an activity that started in the past and is still continuing","a future timetable","only a finished action at a specific past time"],"c":[1],"e":"Present Perfect Continuous — o‘tmishda boshlangan va davom etayotgan faoliyat."},{"n":242,"q":"Although the young goalkeeper is not yet ready for an international team, the coach believes she has enormous ___.","o":["championship","referee","potential","qualification"],"c":[2],"e":"Potential — kelajakdagi muvaffaqiyat imkoniyati."},{"n":243,"q":"Choose the word that best matches the definition. Someone with the possibility of becoming successful in the future has ___.","o":["habitat","trouble","potential","failure"],"c":[2],"e":"Potential — kelajakdagi imkoniyat."},{"n":244,"q":"Choose the word that best matches the definition. Someone who is extremely good at something can be described as ___.","o":["neutral","endangered","grateful","brilliant"],"c":[3],"e":"Brilliant — juda a’lo darajada."},{"n":245,"q":"Choose the word that best matches the definition. Someone who has a natural ability or talent for something is ___.","o":["anxious","talented","exhausted","protected"],"c":[1],"e":"Talented — tabiiy iqtidorli."},{"n":246,"q":"Choose the word that best matches the definition. ‘Outstanding’ describes someone or something that is ___.","o":["difficult to understand","very impressive or exceptionally good","ordinary and unsuccessful","endangered"],"c":[1],"e":"Outstanding — juda ta’sirli, a’lo darajadagi."},{"n":247,"q":"Which expression asks the listener to agree with a proposed idea?","o":["Another idea might be to …","You must …","Don’t you think it’s a good idea to …?","I think maybe we should …"],"c":[2],"e":"Don’t you think ... ? — tinglovchidan rozilik so‘rash."},{"n":248,"q":"Which expression introduces a suggestion cautiously?","o":["I thought maybe we could …","You definitely have to …","You must …","Do it now."],"c":[0],"e":"I thought maybe we could ... — taklifni ehtiyotkorlik bilan aytish."},{"n":249,"q":"Which sentence is a grammatically correct cautious suggestion?","o":["Another idea be might booking a DJ.","Another idea might to be booking a DJ.","Another idea might booking be a DJ.","Another idea might be to book a DJ."],"c":[3],"e":"Another idea might be to ... — to‘g‘ri va ehtiyotkor taklif."},{"n":250,"q":"Which expression brings a discussion back to the previous subject?","o":["What a great shot!","As I was saying …","Get over it!","Give up!"],"c":[1],"e":"As I was saying ... — oldingi mavzuga qaytish."}]</script>
 <script>
 const PRISTINE='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const LET=['A','B','C','D'];
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const LET=['A','B','C','D'],VARS=['I','II','III','IV'];
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const exBox=e=>'<div class="ex"><b>'+t('expl')+':</b> '+fmt(e)+'</div>';
+const fmt=s=>esc(s).replace(/&lt;u&gt;(.*?)&lt;\/u&gt;/g,'<u>$1</u>').replace(/\.{3,}|…|_{2,}/g,m=>m);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
 
 /* ---------- Question bank (original data + local edits) ---------- */
-const RAW=$('bankData').textContent;
-const ORIG=JSON.parse(RAW).map(x=>({id:x.id,v:x.v,q:x.q,o:x.o.slice(),c:x.c.slice(),note:x.note||''}));
+const RAW=document.getElementById('bankData').textContent;
+const ORIG=JSON.parse(RAW).map(x=>({id:String(x.n),q:x.q,o:x.o.slice(),c:x.c.slice(),e:x.e||''}));
 const BASE=new Map(ORIG.map(x=>[x.id,x]));
 function sig(s){let h=5381;for(let k=0;k<s.length;k++)h=((h<<5)+h+s.charCodeAt(k))|0;return h+':'+s.length}
 const SIG=sig(RAW);
 let BANK=[];
-function renum(){const cnt={};BANK.forEach((x,k)=>{x.num=k+1;cnt[x.v]=(cnt[x.v]||0)+1;x.vn=cnt[x.v]})}
-function loadBank(){let items=null;try{const r=JSON.parse(store.get('pal-bank')||'null');if(r&&r.sig===SIG&&Array.isArray(r.items)&&r.items.length)items=r.items}catch(e){}
- BANK=(items||ORIG).map(x=>({id:x.id,v:x.v,q:x.q,o:x.o.slice(),c:x.c.slice(),note:x.note||''}));renum()}
-const saveBank=()=>store.set('pal-bank',JSON.stringify({sig:SIG,items:BANK.map(({id,v,q,o,c,note})=>({id,v,q,o,c,note}))}));
+function loadBank(){let items=null;try{const r=JSON.parse(store.get('taa-bank')||'null');if(r&&r.sig===SIG&&Array.isArray(r.items)&&r.items.length)items=r.items}catch(e){}
+ BANK=(items||ORIG).map((x,k)=>({id:x.id,n:k+1,q:x.q,o:x.o.slice(),c:x.c.slice(),e:x.e||''}))}
+const saveBank=()=>store.set('taa-bank',JSON.stringify({sig:SIG,items:BANK.map(({id,q,o,c,e})=>({id,q,o,c,e}))}));
+const renum=()=>BANK.forEach((x,k)=>x.n=k+1);
 loadBank();
 
+/* ---------- Translations ---------- */
+const I18N={
+en:{title:'Final Test',subtitle:'TAA · Final test · {0} questions',expl:'Explanation',lblExp:'Explanation (optional)',
+modeA:'Mode A: Full test',modeAd:'All questions in the original order.',goFull:'Start full test',
+modeB:'Mode B: Custom random test',modeBd:'Pick how many questions you want. They are chosen randomly and shuffled.',range:'questions (1–{0})',goRand:'Start random test',
+instant:'Show correct answer immediately after each question',errCount:'Enter a whole number from 1 to {0}.',
+back:'Back',next:'Next',finish:'Finish',quit:'Quit to menu',quitQ:'Quit this test? Progress will be lost.',pos:'Question {0} / {1}',
+unans:'{0} question(s) unanswered. Finish anyway?',
+yourResult:'Your result',correct:'correct',wrong:'wrong',skipped:'skipped',newTest:'New test',retry:'Retry mistakes',
+fAll:'All',fWrong:'Wrong / skipped',fCorrect:'Correct',saved:'Result saved to your profile history.',
+outOf:'{0} out of {1}',p1:'Excellent!',p2:'Good job!',p3:'Not bad, keep practising.',p4:'Keep practising, you can do it!',
+yourAns:'Your answer',corrAns:'Correct answer',corrAnsP:'Correct answers',skip:'Skipped',nothing:'Nothing to show here.',
+mode_full:'Full test',mode_random:'Random test',mode_retry:'Retry mistakes',
+sPh:'Search in all questions and options',sRes:'{0} result(s)',sNone:'No results',sEmpty:'Nothing found. Try a shorter word.',tNum:'Number',tQ:'Question',tOpt:'Option {0}',
+welcome:'Welcome',editT:'Edit profile',newT:'New profile',setupSub:'Enter your details once. Your results will be saved on this device.',
+fName:'Full name',fGroup:'Academic group',eName:'Enter your full name.',eGroup:'Enter your academic group.',save:'Save and continue',cancel:'Cancel',
+editProfile:'Edit profile',group:'Group: {0}',attempts:'Attempts',average:'Average',best:'Best score',history:'Test history',
+hDate:'Date',hMode:'Mode',hTotal:'Total',hCorrect:'Correct',hWrong:'Wrong',hSkipped:'Skipped',hScore:'Score',noTests:'No completed tests yet.',
+clearH:'Clear history',clearQ:'Clear all test history for this profile?',profiles:'Profiles',addProfile:'Add new profile',active:'Active',sw:'Switch',
+delQ:'Delete profile "{0}" and all of its history?',att1:'{0} attempt',attN:'{0} attempts',
+admTitle:'Admin panel',admSub:'{0} questions · {1} modified · {2} new · {3} deleted',admNote:'Changes are saved on this device only. To update the site for students, download the updated site and use it as index.html.',admBack:'Exit admin',
+addQ:'Add question',dlSite:'Download updated site',expJson:'Export JSON',impJson:'Import JSON',resetAll:'Restore original',resetAllQ:'Discard all edits and restore the original questions?',
+impQ:'Replace all questions with the file contents ({0} questions)?',impErr:'Invalid file format.',
+pinLbl:'PIN',pinEnter:'Enter',pinWrong:'Wrong PIN.',pinPh:'New PIN (4+ characters)',pinSet:'Set PIN',pinOff:'Remove PIN',pinShort:'PIN must be at least 4 characters.',pinSaved:'PIN saved.',pinRemoved:'PIN removed.',
+aSqPh:'Search questions and options to edit',fMod:'Modified',fFlag:'To check',tagMod:'Modified',tagNew:'New',ansLbl:'Answer: {0}',aFlag:'Mark for check',
+editQ:'Edit question {0}',newQ:'New question',lblQ:'Question text',lblOpt:'Option {0}',lblCorr:'Correct',eSave:'Save',eSaveNext:'Save and next',eBack:'Back to list',eDel:'Delete question',eReset:'Restore original',eFlagT:'Mark for check',
+errQ:'Question text cannot be empty.',errOpt:'Fill in all four options.',errCorr:'Select at least one correct answer.',aSaved:'Saved.',aDeleted:'Question deleted.',aRestored:'Original restored.',aImported:'Imported {0} questions.',aAdded:'Question added.',delQ2:'Delete question {0}? This cannot be undone.',
+noteTitle:'Update',finishHere:'Finish here',fhQ:'Finish here? Results will be based on the first {0} of {1} questions (up to your last answered question). Unanswered questions in this range count as skipped.',fhNone:'Answer at least one question first.',partialNote:'Finished early: results are based on the first {0} of {1} questions.',partialTag:'partial',aProfile:'Student profile',aExit:'Exit profile',aSearch:'Search all questions',aFMinus:'Decrease font size',aFPlus:'Increase font size',aTheme:'Toggle theme',aDel:'Delete profile'},
+uz:{title:'Yakuniy test',subtitle:'TAA · Final test · {0} ta savol',expl:'Izoh',lblExp:'Izoh (ixtiyoriy)',
+modeA:'A rejim: To‘liq test',modeAd:'Barcha savollar asl tartibda.',goFull:'To‘liq testni boshlash',
+modeB:'B rejim: Tasodifiy test',modeBd:'Savollar sonini tanlang. Ular tasodifiy tanlanadi va aralashtiriladi.',range:'ta savol (1–{0})',goRand:'Tasodifiy testni boshlash',
+instant:'Har bir savoldan keyin to‘g‘ri javobni darhol ko‘rsatish',errCount:'1 dan {0} gacha butun son kiriting.',
+back:'Orqaga',next:'Keyingi',finish:'Yakunlash',quit:'Menyuga chiqish',quitQ:'Testdan chiqasizmi? Natijalar saqlanmaydi.',pos:'Savol {0} / {1}',
+unans:'{0} ta savolga javob berilmagan. Baribir yakunlaysizmi?',
+yourResult:'Natijangiz',correct:'to‘g‘ri',wrong:'noto‘g‘ri',skipped:'o‘tkazib yuborilgan',newTest:'Yangi test',retry:'Xatolar ustida ishlash',
+fAll:'Hammasi',fWrong:'Xato va o‘tkazilganlar',fCorrect:'To‘g‘ri',saved:'Natija profil tarixiga saqlandi.',
+outOf:'{1} tadan {0} ta',p1:'A’lo!',p2:'Yaxshi!',p3:'Yomon emas, mashq qilishda davom eting.',p4:'Mashq qilishda davom eting, albatta uddalaysiz!',
+yourAns:'Sizning javobingiz',corrAns:'To‘g‘ri javob',corrAnsP:'To‘g‘ri javoblar',skip:'O‘tkazib yuborilgan',nothing:'Bu yerda hozircha hech narsa yo‘q.',
+mode_full:'To‘liq test',mode_random:'Tasodifiy test',mode_retry:'Xatolar ustida ishlash',
+sPh:'Barcha savol va variantlardan qidirish',sRes:'{0} ta natija',sNone:'Hech narsa topilmadi',sEmpty:'Hech narsa topilmadi. Qisqaroq so‘z bilan urinib ko‘ring.',tNum:'Raqam',tQ:'Savol',tOpt:'{0} variant',
+welcome:'Xush kelibsiz',editT:'Profilni tahrirlash',newT:'Yangi profil',setupSub:'Ma’lumotlaringizni bir marta kiriting. Natijalaringiz shu qurilmada saqlanadi.',
+fName:'Familiya va ism',fGroup:'Akademik guruh',eName:'Familiya va ismingizni kiriting.',eGroup:'Akademik guruhingizni kiriting.',save:'Saqlash va davom etish',cancel:'Bekor qilish',
+editProfile:'Profilni tahrirlash',group:'Guruh: {0}',attempts:'Urinishlar',average:'O‘rtacha',best:'Eng yaxshi natija',history:'Testlar tarixi',
+hDate:'Sana',hMode:'Rejim',hTotal:'Jami',hCorrect:'To‘g‘ri',hWrong:'Noto‘g‘ri',hSkipped:'O‘tkazilgan',hScore:'Natija',noTests:'Hali yakunlangan testlar yo‘q.',
+clearH:'Tarixni tozalash',clearQ:'Ushbu profilning butun test tarixi o‘chirilsinmi?',profiles:'Profillar',addProfile:'Yangi profil qo‘shish',active:'Faol',sw:'Tanlash',
+delQ:'"{0}" profili va uning butun tarixi o‘chirilsinmi?',att1:'{0} ta urinish',attN:'{0} ta urinish',
+admTitle:'Admin panel',admSub:'{0} ta savol · {1} ta o‘zgartirilgan · {2} ta yangi · {3} ta o‘chirilgan',admNote:'O‘zgarishlar faqat shu qurilmada saqlanadi. Talabalar uchun saytni yangilash uchun yangilangan saytni yuklab oling va uni index.html sifatida ishlating.',admBack:'Admin paneldan chiqish',
+addQ:'Savol qo‘shish',dlSite:'Yangilangan saytni yuklab olish',expJson:'JSON eksport',impJson:'JSON import',resetAll:'Asl holiga qaytarish',resetAllQ:'Barcha o‘zgarishlar bekor qilinib, asl savollar qaytarilsinmi?',
+impQ:'Barcha savollar fayldagilar bilan almashtirilsinmi ({0} ta savol)?',impErr:'Fayl formati noto‘g‘ri.',
+pinLbl:'PIN-kod',pinEnter:'Kirish',pinWrong:'PIN-kod noto‘g‘ri.',pinPh:'Yangi PIN-kod (kamida 4 belgi)',pinSet:'PIN o‘rnatish',pinOff:'PIN-ni olib tashlash',pinShort:'PIN-kod kamida 4 belgidan iborat bo‘lishi kerak.',pinSaved:'PIN-kod saqlandi.',pinRemoved:'PIN-kod olib tashlandi.',
+aSqPh:'Tahrirlash uchun savol va variantlarni qidirish',fMod:'O‘zgartirilganlar',fFlag:'Tekshirish uchun',tagMod:'O‘zgartirilgan',tagNew:'Yangi',ansLbl:'Javob: {0}',aFlag:'Tekshirish uchun belgilash',
+editQ:'{0}-savolni tahrirlash',newQ:'Yangi savol',lblQ:'Savol matni',lblOpt:'{0} variant',lblCorr:'To‘g‘ri',eSave:'Saqlash',eSaveNext:'Saqlash va keyingisi',eBack:'Ro‘yxatga qaytish',eDel:'Savolni o‘chirish',eReset:'Asl holiga qaytarish',eFlagT:'Tekshirish uchun belgilash',
+errQ:'Savol matni bo‘sh bo‘lishi mumkin emas.',errOpt:'To‘rtala variantni to‘ldiring.',errCorr:'Kamida bitta to‘g‘ri javobni belgilang.',aSaved:'Saqlandi.',aDeleted:'Savol o‘chirildi.',aRestored:'Asl holi tiklandi.',aImported:'{0} ta savol import qilindi.',aAdded:'Savol qo‘shildi.',delQ2:'{0}-savol o‘chirilsinmi? Bu amalni ortga qaytarib bo‘lmaydi.',
+noteTitle:'Yangilanish',finishHere:'Shu yerda yakunlash',fhQ:'Shu yerda yakunlaysizmi? Natija {1} ta savoldan birinchi {0} tasi bo‘yicha hisoblanadi (oxirgi javob bergan savolingizgacha). Bu oraliqdagi javobsiz savollar o‘tkazib yuborilgan hisoblanadi.',fhNone:'Avval kamida bitta savolga javob bering.',partialNote:'Test oldinroq yakunlandi: natija {1} ta savoldan birinchi {0} tasi bo‘yicha hisoblangan.',partialTag:'qisman',aProfile:'Talaba profili',aExit:'Profildan chiqish',aSearch:'Barcha savollardan qidirish',aFMinus:'Shriftni kichraytirish',aFPlus:'Shriftni kattalashtirish',aTheme:'Mavzuni almashtirish',aDel:'Profilni o‘chirish'}
+};
+let lang=store.get('taa-lang');
+if(lang!=='en'&&lang!=='uz')lang='uz';
+const t=(k,...a)=>(I18N[lang][k]||I18N.en[k]||k).replace(/\{(\d)\}/g,(m,i)=>a[i]);
+function plAttempts(n){return t(n===1?'att1':'attN',n)}
+
 /* ---------- State ---------- */
-let Q=[],ans=[],revealed=[],activeMode='',submitted=false,instant=false,curQ=0,cur='start',beforeSearch='start',beforeProfile='start',filterAdm='all';
+let set=[],ans=[],i=0,label='full',instant=true,filter='all',cur='start',beforeSearch='start',beforeProfile='start',lastRes=null;
 const isOk=(x,a)=>a!==null&&x.c.includes(a);
-function modeName(m){return m.startsWith('variant:')?'Variant '+m.slice(8):({mix:'Mix / Shuffle',random:'Random test',retry:'Retry mistakes'}[m]||m)}
 
 /* ---------- Theme and font ---------- */
-$('bTheme').onclick=()=>{const v=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',v);store.set('pal-theme',v)};
-const SIZES=[.85,1,1.15,1.3,1.5];let si=SIZES.indexOf(parseFloat(store.get('pal-fs')));if(si<0)si=1;
-function applyFs(){document.documentElement.style.setProperty('--fs',SIZES[si]);$('fMinus').disabled=si===0;$('fPlus').disabled=si===SIZES.length-1;store.set('pal-fs',SIZES[si])}
+$('bTheme').onclick=()=>{const v=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',v);store.set('taa-theme',v)};
+const SIZES=[.85,1,1.15,1.3,1.5];let si=SIZES.indexOf(parseFloat(store.get('taa-fs')));if(si<0)si=1;
+function applyFs(){document.documentElement.style.setProperty('--fs',SIZES[si]);$('fMinus').disabled=si===0;$('fPlus').disabled=si===SIZES.length-1;store.set('taa-fs',SIZES[si])}
 $('fMinus').onclick=()=>{if(si>0){si--;applyFs()}};$('fPlus').onclick=()=>{if(si<SIZES.length-1){si++;applyFs()}};applyFs();
 
 /* ---------- Navigation ---------- */
-const SECTIONS=['start','quiz','search','setup','profile','admin','aedit'];
-function show(id){if(!me()&&id!=='setup'){openSetup(null);return}
- SECTIONS.forEach(s=>$(s).hidden=s!==id);cur=id;
+const show=id=>{if(!me()&&id!=='setup'){openSetup(null);return}
+ ['start','quiz','result','search','setup','profile','admin','aedit'].forEach(s=>$(s).hidden=s!==id);cur=id;
  $('bSearch').classList.toggle('on',id==='search');$('bProfile').classList.toggle('on',id==='profile');
- $('bProfile').setAttribute('aria-label',id==='profile'?'Exit profile':'Student profile');
- const lock=['quiz','setup','admin','aedit'].includes(id);$('bSearch').hidden=lock;$('bProfile').hidden=lock;
- if(id==='start')updateWho();if(id==='profile')renderProfile();if(id==='admin')renderAdmin();
- window.scrollTo(0,0)}
+ $('bProfile').setAttribute('aria-label',t(id==='profile'?'aExit':'aProfile'));
+ const lock=id==='quiz'||id==='setup'||id==='admin'||id==='aedit';$('bSearch').hidden=lock;$('bProfile').hidden=lock;
+ if(id==='start')updateWho();if(id==='profile')renderProfile();if(id==='admin')renderAdmin()};
+function shuffle(a){a=a.slice();for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+
+/* ---------- Language ---------- */
+function applyLang(){
+ document.documentElement.lang=lang;document.title=t('title');$('lgTxt').textContent=lang.toUpperCase();
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+ document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
+ document.querySelectorAll('[data-al]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.al)));
+ $('bLang').setAttribute('aria-label',lang==='uz'?'Language: Oʻzbekcha':'Language: English');
+ buildStart();
+ $('bProfile').setAttribute('aria-label',t(cur==='profile'?'aExit':'aProfile'));
+ if(cur==='start')updateWho();
+ if(cur==='quiz')render();
+ if(cur==='result'){resultText();review()}
+ if(cur==='profile')renderProfile();
+ if(cur==='search')runSearch();
+ if(cur==='setup')setupTexts();
+ if(cur==='admin')renderAdmin();
+ if(cur==='aedit')editTexts();
+ renderNote();
+}
+$('bLang').onclick=()=>{lang=lang==='uz'?'en':'uz';store.set('taa-lang',lang);applyLang()};
 
 /* ---------- Start screen ---------- */
-function buildStart(){
- VARS.forEach(v=>{const n=BANK.filter(x=>x.v===v).length;$('vc'+v).textContent=n+' question'+(n===1?'':'s');$('vb'+v).disabled=!n});
- $('mixc').textContent='All '+BANK.length+' questions in a random order';
- $('cnt').max=BANK.length;$('rng').textContent='of '+BANK.length;
- $('chips').innerHTML='';[10,20,30,50,100].filter(n=>n<BANK.length).forEach(n=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.onclick=()=>$('cnt').value=n;$('chips').appendChild(b)})}
-document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{const m=b.dataset.mode;
- if(m==='mix')begin(shuffle(BANK),'mix');else begin(BANK.filter(x=>x.v===m),'variant:'+m)});
+function buildStart(){$('cnt').max=BANK.length;$('chips').innerHTML='';
+ [10,20,30,50,100].filter(n=>n<=BANK.length).forEach(n=>{const b=document.createElement('button');b.className='chip';b.textContent=n;b.onclick=()=>$('cnt').value=n;$('chips').appendChild(b)});
+ $('sub').textContent=t('subtitle',BANK.length);$('rng').textContent=t('range',BANK.length)}
+$('goFull').onclick=()=>begin(BANK.slice(),'full');
 $('goRand').onclick=()=>{const n=parseInt($('cnt').value,10);
- if(!Number.isInteger(n)||n<1||n>BANK.length){$('err').textContent='Enter a whole number from 1 to '+BANK.length+'.';return}
+ if(!Number.isInteger(n)||n<1||n>BANK.length){$('err').textContent=t('errCount',BANK.length);return}
  $('err').textContent='';begin(shuffle(BANK).slice(0,n),'random')};
 
-/* ---------- Quiz (all questions on one page) ---------- */
-function cardHTML(x,i){
- const origin=activeMode.startsWith('variant:')?'':`<span class="q-origin">Variant ${x.v} · question ${x.vn}</span>`;
- return `<article class="question" id="question-${i}" data-i="${i}"><div class="q-top"><span class="q-number">${i+1}</span><div style="flex:1"><p class="q-prompt">${esc(x.q)}${origin}</p></div></div>
- <div class="options">${x.ord.map((k,p)=>`<label class="option"><input type="radio" name="answer-${i}" value="${k}"><span class="letter">${LET[p]})</span><span class="opt-text">${esc(x.o[k])}</span></label>`).join('')}</div></article>`}
-function begin(list,mode){
- if(!list.length)return;
- activeMode=mode;submitted=false;instant=$('instant').checked;
- Q=list.map(x=>({...x,ord:shuffle([0,1,2,3])}));ans=Q.map(()=>null);revealed=Q.map(()=>false);curQ=0;
- $('modeLabel').textContent=mode.startsWith('variant:')?'Quiz':modeName(mode);
- $('quizHeading').textContent=mode.startsWith('variant:')?modeName(mode):mode==='mix'?'All variants · shuffled':mode==='random'?'Random test · '+Q.length+' questions':'Retry mistakes · '+Q.length+' questions';
- $('questionList').innerHTML=Q.map(cardHTML).join('');
- $('dots').innerHTML='';Q.forEach((_,k)=>{const d=document.createElement('button');d.className='dot';d.type='button';d.textContent=k+1;d.onclick=()=>setCur(k,true);$('dots').appendChild(d)});
- $('resultBanner').hidden=true;$('submitButton').disabled=false;$('submitButton').textContent='Submit answers';$('footerHelper').textContent='Choose one answer for each question.';
- show('quiz');updateProgress();setCur(0,false)}
-function setCur(i,scroll){curQ=i;document.querySelectorAll('.question.current').forEach(e=>e.classList.remove('current'));
- const c=$('question-'+i);if(c){c.classList.add('current');if(scroll)c.scrollIntoView({behavior:'smooth',block:'center'})}paintDots()}
-function paintDots(){$('dots').querySelectorAll('.dot').forEach((d,k)=>{d.className='dot'+(revealed[k]?(isOk(Q[k],ans[k])?' ok':' no'):ans[k]!==null?' a':'')+(k===curQ?' c':'')})}
-function updateProgress(){const n=ans.filter(v=>v!==null).length;
- $('answeredCount').textContent=submitted?Q.length+' of '+Q.length+' reviewed':n+' of '+Q.length+' answered';
- $('progressBar').style.width=(Q.length?(submitted?100:n/Q.length*100):0)+'%';paintDots()}
-function reveal(i){if(revealed[i])return;revealed[i]=true;
- const x=Q[i],card=$('question-'+i),picked=ans[i],ok=isOk(x,picked);
- card.classList.add(ok?'result-correct':'result-wrong');
- card.querySelectorAll('input[type=radio]').forEach(inp=>{const k=+inp.value,lab=inp.closest('.option');inp.disabled=true;if(x.c.includes(k))lab.classList.add('correct');if(k===picked&&!ok)lab.classList.add('incorrect')});
- const acc=x.c.map(k=>({p:x.ord.indexOf(k),k})).sort((a,b)=>a.p-b.p).map(({p,k})=>LET[p]+') '+x.o[k]).join(' / '),pl=x.c.length>1?'s':'';
- const f=document.createElement('p');f.className='feedback '+(ok?'good':'bad');
- f.textContent=ok?'Correct. Accepted answer'+pl+': '+acc+'.':picked===null?'No answer selected. Accepted answer'+pl+': '+acc+'.':'Your answer: '+LET[x.ord.indexOf(picked)]+') '+x.o[picked]+'. Accepted answer'+pl+': '+acc+'.';
- card.appendChild(f);
- if(x.note){const n=document.createElement('p');n.className='note';n.textContent='Answer note: '+x.note;card.appendChild(n)}}
-$('questionList').addEventListener('change',e=>{const r=e.target;if(r.type!=='radio')return;
- const i=+r.name.split('-')[1];ans[i]=+r.value;if(instant&&!submitted)reveal(i);setCur(i,false);updateProgress()});
-$('questionList').addEventListener('click',e=>{const c=e.target.closest('.question');if(c)setCur(+c.dataset.i,false)});
-function submit(){if(submitted)return;
- const left=ans.filter(v=>v===null).length;if(left&&!confirm(left+' question(s) unanswered. Submit anyway?'))return;
- submitted=true;let c=0,w=0,s=0;Q.forEach((x,i)=>{if(ans[i]===null)s++;else if(isOk(x,ans[i]))c++;else w++;reveal(i)});
- const p=Math.round(c/Q.length*100),pr=me();
- if(pr){pr.history.push({t:Date.now(),mode:activeMode,total:Q.length,c,w,s,p});saveDB()}
- const b=$('resultBanner');b.hidden=false;
- b.innerHTML=`<div><div class="result-score">${c} / ${Q.length}</div><div class="result-caption">${p}% correct · ${w} wrong · ${s} skipped${pr?' · saved to your profile history':''}</div></div><div class="rb-actions"></div>`;
- const act=b.querySelector('.rb-actions');
- if(w+s>0){const r=document.createElement('button');r.className='secondary';r.type='button';r.textContent='Retry mistakes';r.onclick=()=>begin(Q.filter((x,i)=>!isOk(x,ans[i])),'retry');act.appendChild(r)}
- const a=document.createElement('button');a.className='primary';a.type='button';a.textContent='Practice again';
- a.onclick=()=>{const m=activeMode;if(m==='mix')begin(shuffle(BANK),'mix');else if(m==='random')begin(shuffle(BANK).slice(0,Q.length),'random');else if(m==='retry')begin(shuffle(Q),'retry');else begin(BANK.filter(x=>x.v===m.slice(8)),m)};act.appendChild(a);
- $('submitButton').disabled=true;$('submitButton').textContent='Submitted';$('footerHelper').textContent='Final score: '+c+' of '+Q.length+'.';
- updateProgress();window.scrollTo({top:0,behavior:'smooth'})}
-$('submitButton').onclick=submit;
-$('homeButton').onclick=()=>{if(!submitted&&ans.some(v=>v!==null)&&!confirm('Leave this test? Your answers will be lost.'))return;show('start')};
+/* ---------- Quiz ---------- */
+/* ans[i] = original option index (0-3); the displayed letter is its position in x.ord */
+function begin(list,name){set=list.map(x=>({...x,ord:shuffle([0,1,2,3])}));ans=new Array(set.length).fill(null);i=0;label=name;instant=$('instant').checked;show('quiz');
+ $('dots').innerHTML='';set.forEach((_,k)=>{const d=document.createElement('button');d.className='dot';d.textContent=k+1;d.onclick=()=>{i=k;render()};$('dots').appendChild(d)});render();window.scrollTo(0,0)}
+function render(){const x=set[i],a=ans[i],locked=instant&&a!==null;
+ $('mode').textContent=t('mode_'+label);$('pos').textContent=t('pos',i+1,set.length);
+ $('pb').style.width=(ans.filter(v=>v!==null).length/set.length*100)+'%';
+ $('qt').innerHTML=fmt(x.q);
+ $('opts').innerHTML=x.ord.map((k,p)=>{let c='o';if(locked){if(x.c.includes(k))c+=' ok';else if(k===a)c+=' no'}else if(k===a)c+=' sel';
+  return `<button class="${c}" data-k="${k}" ${locked?'disabled':''}><b>${LET[p]})</b><span>${fmt(x.o[k])}</span></button>`}).join('')+(locked&&x.e?exBox(x.e):'');
+ $('opts').querySelectorAll('.o').forEach(b=>b.onclick=()=>{ans[i]=+b.dataset.k;render()});
+ $('finishHere').disabled=ans.every(v=>v===null);$('prev').disabled=i===0;$('next').textContent=t(i===set.length-1?'finish':'next');
+ $('dots').querySelectorAll('.dot').forEach((d,k)=>{d.className='dot'+(ans[k]===null?'':instant?(isOk(set[k],ans[k])?' ok':' no'):' a')+(k===i?' c':'')})}
+function goNext(){if(i<set.length-1){i++;render();return}
+ const left=ans.filter(v=>v===null).length;
+ if(left&&!confirm(t('unans',left)))return;finish()}
+$('prev').onclick=()=>{if(i>0){i--;render()}};
+$('next').onclick=goNext;
+$('finishHere').onclick=finishHere;
+$('quit').onclick=()=>{if(confirm(t('quitQ')))show('start')};
+
+/* ---------- Result ---------- */
+function resultText(){if(!lastRes)return;const{c,w,s,p,n,saved,partial,of}=lastRes;
+ $('pct').textContent=p+'%';$('nc').textContent=c;$('nw').textContent=w;$('ns').textContent=s;
+ $('msg').textContent=t('outOf',c,n)+' · '+t(p>=86?'p1':p>=71?'p2':p>=56?'p3':'p4');
+ $('saved').textContent=saved?t('saved'):'';$('partial').textContent=partial?t('partialNote',n,of):'';$('retryW').hidden=(w+s)===0}
+let resN=0;
+function finish(limit){const n=limit||set.length;let c=0,w=0,s=0;
+ for(let k=0;k<n;k++){const a=ans[k];if(a===null)s++;else if(isOk(set[k],a))c++;else w++}
+ const p=Math.round(c/n*100),pr=me(),partial=n<set.length;let saved=false;
+ if(pr){const rec={t:Date.now(),mode:label,total:n,c,w,s,p};if(partial){rec.partial=true;rec.of=set.length}pr.history.push(rec);saveDB();saved=true}
+ resN=n;lastRes={c,w,s,p,n,of:set.length,partial,saved};resultText();filter='all';review();show('result');window.scrollTo(0,0)}
+function finishHere(){let last=-1;ans.forEach((a,k)=>{if(a!==null)last=k});
+ if(last<0){alert(t('fhNone'));return}
+ const n=last+1;if(!confirm(t('fhQ',n,set.length)))return;finish(n>=set.length?0:n)}
+function uniq(a){return a.filter((v,k)=>a.indexOf(v)===k)}
+function review(){$('review').innerHTML=set.slice(0,resN).map((x,k)=>{const a=ans[k],ok=isOk(x,a);if(filter==='w'&&ok)return'';if(filter==='c'&&!ok)return'';
+ const corr=uniq(x.c.map(j=>x.o[j]));
+ return `<div class="rv ${ok?'c':'w'}"><p>${k+1}. ${fmt(x.q)}</p>
+ <div>${t('yourAns')}: <b class="${ok?'g':'r'}">${a!==null?fmt(x.o[a]):t('skip')}</b></div>
+ ${ok?'':`<div>${t(corr.length>1?'corrAnsP':'corrAns')}: <b class="g">${corr.map(fmt).join(' / ')}</b></div>`}${x.e?exBox(x.e):''}</div>`}).join('')||`<div class="empty">${t('nothing')}</div>`}
+document.querySelectorAll('.tabs .chip').forEach(b=>b.onclick=()=>{filter=b.dataset.f;review()});
+$('again').onclick=()=>show('start');
+$('retryW').onclick=()=>begin(set.filter((x,k)=>k<resN&&!isOk(x,ans[k])),'retry');
 
 /* ---------- Keyboard ---------- */
 document.addEventListener('keydown',e=>{
  if(cur!=='quiz'||e.ctrlKey||e.metaKey||e.altKey)return;
- const tg=e.target;if(tg&&(tg.tagName==='TEXTAREA'||(tg.tagName==='INPUT'&&['text','search','number','password'].includes(tg.type))))return;
+ const tg=e.target;if(tg&&(tg.tagName==='INPUT'||tg.tagName==='TEXTAREA'))return;
  const k=e.key;
- if(k==='ArrowRight'){e.preventDefault();if(curQ<Q.length-1)setCur(curQ+1,true)}
- else if(k==='ArrowLeft'){e.preventDefault();if(curQ>0)setCur(curQ-1,true)}
- else if(/^[1-4]$/.test(k)){e.preventDefault();if(revealed[curQ])return;const kk=Q[curQ].ord[+k-1];ans[curQ]=kk;
-  const r=document.querySelector(`#question-${curQ} input[value="${kk}"]`);if(r)r.checked=true;if(instant&&!submitted)reveal(curQ);updateProgress()}
- else if(k==='Enter'&&curQ===Q.length-1&&!submitted){e.preventDefault();if(document.activeElement)document.activeElement.blur();submit()}
+ if(k==='ArrowRight'){e.preventDefault();if(i<set.length-1){i++;render()}}
+ else if(k==='ArrowLeft'){e.preventDefault();if(i>0){i--;render()}}
+ else if(/^[1-4]$/.test(k)){e.preventDefault();if(instant&&ans[i]!==null)return;ans[i]=set[i].ord[+k-1];render()}
+ else if(k==='Enter'&&i===set.length-1){e.preventDefault();if(document.activeElement)document.activeElement.blur();goNext()}
 });
 
 /* ---------- Profiles (localStorage) ---------- */
 let DB={profiles:[],active:null};
-try{const r=JSON.parse(store.get('pal-db')||'null');if(r&&Array.isArray(r.profiles))DB=r}catch(e){}
+try{const r=JSON.parse(store.get('taa-db')||'null');if(r&&Array.isArray(r.profiles))DB=r}catch(e){}
 DB.profiles.forEach(p=>{if(!Array.isArray(p.history))p.history=[]});
-const saveDB=()=>store.set('pal-db',JSON.stringify(DB));
+const saveDB=()=>store.set('taa-db',JSON.stringify(DB));
 const me=()=>DB.profiles.find(p=>p.id===DB.active)||null;
-const ICO='style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"';
-const ICON_TRASH=`<svg viewBox="0 0 24 24" ${ICO}><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg>`;
-const ICON_USER=`<svg viewBox="0 0 24 24" ${ICO}><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>`;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const ICON_TRASH='<svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg>';
+const ICON_USER='<svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
 let setupEdit=null,setupFirst=false;
 function updateWho(){const p=me();$('who').innerHTML=p?ICON_USER+'<span>'+esc(p.name)+' · '+esc(p.group)+'</span>':''}
+function setupTexts(){$('setupTitle').textContent=t(setupEdit?'editT':(setupFirst?'welcome':'newT'));$('setupSub').textContent=setupFirst?t('setupSub'):''}
 function openSetup(editId){setupEdit=editId;setupFirst=DB.profiles.length===0;
  const p=editId?DB.profiles.find(x=>x.id===editId):null;
- $('setupTitle').textContent=p?'Edit profile':(setupFirst?'Welcome':'New profile');
- $('setupSub').textContent=setupFirst?'Enter your details once. Your results will be saved on this device.':'';
- $('pName').value=p?p.name:'';$('pGroup').value=p?p.group:'';$('pErr').textContent='';$('pCancel').hidden=!DB.profiles.length;
- show('setup');$('pName').focus()}
+ $('pName').value=p?p.name:'';$('pGroup').value=p?p.group:'';$('pErr').textContent='';
+ $('pCancel').hidden=!DB.profiles.length;
+ show('setup');setupTexts();$('pName').focus()}
 function saveSetup(){const n=$('pName').value.trim().replace(/\s+/g,' '),g=$('pGroup').value.trim();
- if(n.length<2){$('pErr').textContent='Enter your full name.';return}
- if(!g){$('pErr').textContent='Enter your academic group.';return}
+ if(n.length<2){$('pErr').textContent=t('eName');return}
+ if(!g){$('pErr').textContent=t('eGroup');return}
  if(setupEdit){const p=DB.profiles.find(x=>x.id===setupEdit);p.name=n;p.group=g}
  else{const p={id:uid(),name:n,group:g,history:[]};DB.profiles.push(p);DB.active=p.id}
  saveDB();show(setupFirst?'start':'profile')}
-$('pSave').onclick=saveSetup;$('pCancel').onclick=()=>show(me()?'profile':'start');
+$('pSave').onclick=saveSetup;
+$('pCancel').onclick=()=>show(me()?'profile':'start');
 [$('pName'),$('pGroup')].forEach(e=>e.addEventListener('keydown',k=>{if(k.key==='Enter'){k.preventDefault();saveSetup()}}));
 $('bProfile').onclick=()=>{if(cur==='profile'){show(beforeProfile);return}beforeProfile=cur;show('profile')};
-$('pEdit').onclick=()=>openSetup(DB.active);$('pNew').onclick=()=>openSetup(null);
+$('pEdit').onclick=()=>openSetup(DB.active);
+$('pNew').onclick=()=>openSetup(null);
 function fmtDate(ts){const d=new Date(ts),z=n=>String(n).padStart(2,'0');return z(d.getDate())+'.'+z(d.getMonth()+1)+'.'+d.getFullYear()+' '+z(d.getHours())+':'+z(d.getMinutes())}
+function modeName(m){return I18N.en['mode_'+m]?t('mode_'+m):m}
 function renderProfile(){const p=me();if(!p)return;
- $('pAv').textContent=p.name.split(' ').filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
- $('pTitle').textContent=p.name;$('pGrp').textContent='Group: '+p.group;
+ const ini=p.name.split(' ').filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
+ $('pAv').textContent=ini;$('pTitle').textContent=p.name;$('pGrp').textContent=t('group',p.group);
  const H=p.history,n=H.length;
  $('kA').textContent=n;$('kAvg').textContent=n?Math.round(H.reduce((a,r)=>a+r.p,0)/n)+'%':'-';$('kBest').textContent=n?Math.max(...H.map(r=>r.p))+'%':'-';
  $('hClear').hidden=!n;
- $('hist').innerHTML=n?'<div class="sc"><table><thead><tr><th>Date</th><th>Mode</th><th>Total</th><th>Correct</th><th>Wrong</th><th>Skipped</th><th>Score</th></tr></thead><tbody>'+
-  H.slice().reverse().map(r=>`<tr><td>${fmtDate(r.t)}</td><td>${esc(modeName(r.mode))}</td><td>${r.total}</td><td>${r.c}</td><td>${r.w}</td><td>${r.s}</td><td><span class="sp ${r.p>=71?'ok':r.p>=56?'mid':'no'}">${r.p}%</span></td></tr>`).join('')+'</tbody></table></div>'
-  :'<div class="panel empty">No completed tests yet.</div>';
- $('plist').innerHTML=DB.profiles.map(q=>`<div class="prow"><div><b>${esc(q.name)}</b><span class="mu">${esc(q.group)} · ${q.history.length} attempt${q.history.length===1?'':'s'}</span></div>
-  ${q.id===DB.active?'<span class="tag">Active</span>':`<button class="secondary sm" data-act="sw" data-id="${q.id}">Switch</button>`}
-  <button class="ib fl2" data-act="del" data-id="${q.id}" aria-label="Delete profile">${ICON_TRASH}</button></div>`).join('')}
+ $('hist').innerHTML=n?'<div class="sc"><table><thead><tr>'+['hDate','hMode','hTotal','hCorrect','hWrong','hSkipped','hScore'].map(k=>'<th>'+t(k)+'</th>').join('')+'</tr></thead><tbody>'+
+  H.slice().reverse().map(r=>`<tr><td>${fmtDate(r.t)}</td><td>${esc(modeName(r.mode))}${r.partial?' · '+t('partialTag'):''}</td><td>${r.partial?r.total+' / '+r.of:r.total}</td><td>${r.c}</td><td>${r.w}</td><td>${r.s}</td><td><span class="pill ${r.p>=71?'ok':r.p>=56?'mid':'no'}">${r.p}%</span></td></tr>`).join('')+'</tbody></table></div>'
+  :`<div class="card empty">${t('noTests')}</div>`;
+ $('plist').innerHTML=DB.profiles.map(q=>`<div class="prow"><div><b>${esc(q.name)}</b><span class="mu">${esc(q.group)} · ${plAttempts(q.history.length)}</span></div>
+  ${q.id===DB.active?`<span class="tag">${t('active')}</span>`:`<button class="btn sec sm" data-act="sw" data-id="${q.id}">${t('sw')}</button>`}
+  <button class="ib" style="width:36px;height:36px" data-act="del" data-id="${q.id}" aria-label="${t('aDel')}">${ICON_TRASH}</button></div>`).join('')}
 $('plist').onclick=e=>{const b=e.target.closest('button[data-act]');if(!b)return;const id=b.dataset.id;
  if(b.dataset.act==='sw'){DB.active=id;saveDB();renderProfile()}
- else{const q=DB.profiles.find(x=>x.id===id);if(!confirm('Delete profile "'+q.name+'" and all of its history?'))return;
+ else{const q=DB.profiles.find(x=>x.id===id);if(!confirm(t('delQ',q.name)))return;
   DB.profiles=DB.profiles.filter(x=>x.id!==id);if(DB.active===id)DB.active=DB.profiles.length?DB.profiles[0].id:null;saveDB();
-  if(!DB.profiles.length)openSetup(null);else renderProfile()}};
-$('hClear').onclick=()=>{if(confirm('Clear all test history for this profile?')){me().history=[];saveDB();renderProfile()}};
+  if(!DB.profiles.length){openSetup(null)}else renderProfile()}};
+$('hClear').onclick=()=>{if(confirm(t('clearQ'))){me().history=[];saveDB();renderProfile()}};
 
 /* ---------- Global search ---------- */
-const norm=s=>s.toLowerCase().replace(/[\u2018\u2019\u02bb\u02bc\u02b9`\u00b4]/g,"'");
-function hl(text,terms){if(!terms.length)return esc(text);const n=norm(text),r=[];
+const norm=s=>s.toLowerCase().replace(/ё/g,'е').replace(/[\u2018\u2019\u02bb\u02bc\u02b9`\u00b4]/g,"'");
+function hl(text,terms){text=plain(text);if(!terms.length)return fmt(text);const n=norm(text),r=[];
  terms.forEach(tm=>{let p=0;while((p=n.indexOf(tm,p))>-1){r.push([p,p+tm.length]);p+=tm.length}});
- if(!r.length)return esc(text);r.sort((a,b)=>a[0]-b[0]);const m=[r[0].slice()];
+ if(!r.length)return fmt(text);r.sort((a,b)=>a[0]-b[0]);const m=[r[0].slice()];
  for(const q of r.slice(1)){const l=m[m.length-1];if(q[0]<=l[1])l[1]=Math.max(l[1],q[1]);else m.push(q.slice())}
  let o='',p=0;m.forEach(([s,e])=>{o+=esc(text.slice(p,s))+'<mark>'+esc(text.slice(s,e))+'</mark>';p=e});return o+esc(text.slice(p))}
 $('bSearch').onclick=()=>{if(cur==='search'){show(beforeSearch);return}beforeSearch=cur;show('search');$('sq').focus();runSearch()};
@@ -399,101 +503,104 @@ let tmr;$('sq').addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(r
 function runSearch(){const raw=$('sq').value.trim();
  if(!raw){$('sinfo').textContent='';$('slist').innerHTML='';return}
  const terms=norm(raw).split(/\s+/).filter(Boolean),found=[];
- BANK.forEach(x=>{const f=[['q',norm(x.q)],...x.o.map((o,k)=>[k,norm(o)])],all=f.map(v=>v[1]).join(' | ');
-  if(!terms.every(tm=>all.includes(tm)))return;
+ BANK.forEach(x=>{const f=[['q',norm(plain(x.q))],...x.o.map((o,k)=>[k,norm(plain(o))])];
+  const all=f.map(v=>v[1]).join(' | ');
+  const num=terms.length===1&&/^\d+$/.test(terms[0])&&+terms[0]===x.n;
+  if(!num&&!terms.every(tm=>all.includes(tm)))return;
   const hits=new Set(),where=[];f.forEach(([k,s])=>{if(terms.some(tm=>s.includes(tm)))hits.add(k)});
-  if(hits.has('q'))where.push('Question');[0,1,2,3].forEach(k=>{if(hits.has(k))where.push('Option '+LET[k])});
+  if(num)where.push(t('tNum'));if(hits.has('q'))where.push(t('tQ'));[0,1,2,3].forEach(k=>{if(hits.has(k))where.push(t('tOpt',LET[k]))});
   found.push({x,hits,where})});
- $('sinfo').textContent=found.length?found.length+' result'+(found.length>1?'s':''):'No results';
- $('slist').innerHTML=found.length?found.map(({x,hits,where})=>`<div class="panel pad" style="margin-bottom:10px;padding:14px 16px;border-radius:16px">
-  <div class="q-prompt" style="margin:0 0 8px"><span class="num">${x.v}-${x.vn}</span> ${hl(x.q,terms)}</div>
-  ${x.o.map((o,k)=>`<div class="so${x.c.includes(k)?' ok':''}${hits.has(k)?' hit':''}"><b>${LET[k]})</b> ${hl(o,terms)}</div>`).join('')}
-  <div class="mu" style="margin-top:10px"><span class="tag">Variant ${x.v}</span>${where.map(w=>'<span class="tag">'+w+'</span>').join('')}</div></div>`).join(''):'<div class="empty">Nothing found. Try a shorter word.</div>'}
+ $('sinfo').textContent=found.length?t('sRes',found.length):t('sNone');
+ $('slist').innerHTML=found.length?found.map(({x,hits,where})=>`<div class="card" style="margin-bottom:10px;padding:14px 16px">
+  <div class="q" style="font-size:1.05rem">${x.n}. ${hl(x.q,terms)}</div>
+  ${x.o.map((o,k)=>`<div class="so${x.c.includes(k)?' ok':''}${hits.has(k)?' hit':''}"><b>${LET[k]})</b> ${hl(o,terms)}</div>`).join('')}${x.e?exBox(x.e):''}
+  <div class="mu" style="margin-top:10px">${where.map(w=>'<span class="tag">'+w+'</span>').join('')}</div></div>`).join(''):`<div class="empty">${t('sEmpty')}</div>`}
 
 /* ---------- Admin panel ---------- */
-let admUnlocked=false,admEdit=-1,admFlags=[];
-try{admFlags=JSON.parse(store.get('pal-flags')||'[]')}catch(e){}
-const saveFlags=()=>store.set('pal-flags',JSON.stringify(admFlags));
+const plain=s=>s.replace(/<\/?u>/g,'');
+let admUnlocked=false,admFilter='all',admEdit=-1,admFlags=[];
+try{admFlags=JSON.parse(store.get('taa-flags')||'[]')}catch(e){}
+const saveFlags=()=>store.set('taa-flags',JSON.stringify(admFlags));
 const BMARK='<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>';
 let tapN=0,tapT=0;
-$('mainTitle').addEventListener('click',()=>{const now=Date.now();tapN=now-tapT<1500?tapN+1:1;tapT=now;if(tapN>=5){tapN=0;if(cur==='start')show('admin')}});
+$('title1').addEventListener('click',()=>{const now=Date.now();tapN=now-tapT<1500?tapN+1:1;tapT=now;if(tapN>=5){tapN=0;if(cur==='start')show('admin')}});
 function leaveAdmin(){admUnlocked=false;try{if(location.hash==='#admin')history.replaceState(null,'',location.pathname+location.search)}catch(e){}show('start')}
 $('aExit').onclick=leaveAdmin;$('gExit').onclick=leaveAdmin;
 const pinHash=s=>sig('pin:'+s);
-function tryPin(){if(pinHash($('gIn').value)===store.get('pal-pin')){admUnlocked=true;$('gIn').value='';renderAdmin()}else $('gErr').textContent='Wrong PIN.'}
+function tryPin(){if(pinHash($('gIn').value)===store.get('taa-pin')){admUnlocked=true;$('gIn').value='';renderAdmin()}else $('gErr').textContent=t('pinWrong')}
 $('gGo').onclick=tryPin;$('gIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryPin()}});
-$('pinSet').onclick=()=>{const v=$('pinIn').value;if(v.length<4){$('aMsg').textContent='PIN must be at least 4 characters.';return}store.set('pal-pin',pinHash(v));$('pinIn').value='';admUnlocked=true;renderAdmin();$('aMsg').textContent='PIN saved.'};
-$('pinOff').onclick=()=>{store.set('pal-pin','');renderAdmin();$('aMsg').textContent='PIN removed.'};
-function modState(x){const b=BASE.get(x.id);if(!b)return'new';return(b.v===x.v&&b.q===x.q&&b.o.join('\u0001')===x.o.join('\u0001')&&b.c.join()===x.c.join()&&(b.note||'')===(x.note||''))?'':'mod'}
-function renderAdmin(){const pin=store.get('pal-pin'),gated=!!pin&&!admUnlocked;
+$('pinSet').onclick=()=>{const v=$('pinIn').value;if(v.length<4){$('aMsg').textContent=t('pinShort');return}store.set('taa-pin',pinHash(v));$('pinIn').value='';admUnlocked=true;renderAdmin();$('aMsg').textContent=t('pinSaved')};
+$('pinOff').onclick=()=>{store.set('taa-pin','');renderAdmin();$('aMsg').textContent=t('pinRemoved')};
+function modState(x){const b=BASE.get(x.id);if(!b)return'new';return(b.q===x.q&&b.o.join('\u0001')===x.o.join('\u0001')&&b.c.join()===x.c.join()&&(b.e||'')===(x.e||''))?'':'mod'}
+function renderAdmin(){const pin=store.get('taa-pin'),gated=!!pin&&!admUnlocked;
  $('aGate').hidden=!gated;$('aPanel').hidden=gated;if(gated){$('gErr').textContent='';return}
  const mod=BANK.filter(x=>modState(x)==='mod').length,nw=BANK.filter(x=>modState(x)==='new').length;
  const present=new Set(BANK.map(x=>x.id)),del=ORIG.filter(o=>!present.has(o.id)).length;
- $('aSum').textContent=BANK.length+' questions · '+mod+' modified · '+nw+' new · '+del+' deleted';$('pinOff').hidden=!pin;
- document.querySelectorAll('[data-af]').forEach(b=>b.classList.toggle('on',b.dataset.af===filterAdm));renderAList()}
-document.querySelectorAll('[data-af]').forEach(b=>b.onclick=()=>{filterAdm=b.dataset.af;renderAdmin()});
+ $('aSum').textContent=t('admSub',BANK.length,mod,nw,del);$('pinOff').hidden=!pin;
+ document.querySelectorAll('[data-af]').forEach(b=>b.classList.toggle('on',b.dataset.af===admFilter));
+ renderAList()}
+document.querySelectorAll('[data-af]').forEach(b=>b.onclick=()=>{admFilter=b.dataset.af;renderAdmin()});
 let atm;$('aSq').addEventListener('input',()=>{clearTimeout(atm);atm=setTimeout(renderAList,120)});
-function renderAList(){const raw=$('aSq').value.trim(),terms=raw?norm(raw).split(/\s+/).filter(Boolean):[],out=[];
+function renderAList(){const raw=$('aSq').value.trim(),terms=raw?norm(plain(raw)).split(/\s+/).filter(Boolean):[];const out=[];
  BANK.forEach((x,k)=>{const st=modState(x),fl=admFlags.includes(x.id);
-  if(filterAdm==='mod'&&!st)return;if(filterAdm==='flag'&&!fl)return;
-  if(terms.length){const all=norm(x.q+' | '+x.o.join(' | ')+' | '+x.v+'-'+x.vn);if(!terms.every(tm=>all.includes(tm)))return}
-  out.push(`<div class="arow" data-k="${k}"><span class="num">${x.v}-${x.vn}</span><div class="at"><div class="aq">${esc(x.q)}</div>
-  <div class="mu">Answer: ${x.c.map(j=>LET[j]).join(', ')}${st==='mod'?' <span class="tag mod">Modified</span>':st==='new'?' <span class="tag nw">New</span>':''}</div></div>
-  <button class="ib fl2${fl?' on':''}" data-flag="${k}" aria-label="Mark for check">${BMARK}</button></div>`)});
- $('aList').innerHTML=out.join('')||'<div class="empty">No results</div>'}
+  if(admFilter==='mod'&&!st)return;if(admFilter==='flag'&&!fl)return;
+  if(terms.length){const all=norm(plain(x.q+' | '+x.o.join(' | ')));if(!terms.every(tm=>all.includes(tm))&&!(terms.length===1&&terms[0]===String(x.n)))return}
+  out.push(`<div class="arow" data-k="${k}"><span class="num">${x.n}</span><div class="at"><div class="aq">${esc(plain(x.q))}</div>
+  <div class="mu">${t('ansLbl',x.c.map(j=>LET[j]).join(', '))}${st==='mod'?' <span class="tag mod">'+t('tagMod')+'</span>':st==='new'?' <span class="tag nw">'+t('tagNew')+'</span>':''}</div></div>
+  <button class="ib fl${fl?' on':''}" data-flag="${k}" aria-label="${t('aFlag')}">${BMARK}</button></div>`)});
+ $('aList').innerHTML=out.join('')||`<div class="empty">${t('sNone')}</div>`}
 $('aList').onclick=e=>{const f=e.target.closest('[data-flag]');
- if(f){const x=BANK[+f.dataset.flag],p=admFlags.indexOf(x.id);if(p<0)admFlags.push(x.id);else admFlags.splice(p,1);saveFlags();renderAdmin();return}
+ if(f){const x=BANK[+f.dataset.flag];const p=admFlags.indexOf(x.id);if(p<0)admFlags.push(x.id);else admFlags.splice(p,1);saveFlags();renderAdmin();return}
  const r=e.target.closest('.arow');if(r)openEditor(+r.dataset.k)};
-function openEditor(k){admEdit=k;const x=k<0?{id:null,v:'I',q:'',o:['','','',''],c:[],note:''}:BANK[k];
- $('eTitle').textContent=k<0?'New question':'Edit question '+x.v+'-'+x.vn;
- $('eV').value=x.v;$('eQ').value=x.q;$('eN').value=x.note||'';
- for(let j=0;j<4;j++){$('eO'+j).value=x.o[j];$('eC'+j).checked=x.c.includes(j)}
+function editTexts(){$('eTitle').textContent=admEdit<0?t('newQ'):t('editQ',BANK[admEdit].n);for(let j=0;j<4;j++)$('eL'+j).textContent=t('lblOpt',LET[j])}
+function openEditor(k){admEdit=k;const x=k<0?{id:null,q:'',o:['','','',''],c:[],e:''}:BANK[k];
+ $('eQ').value=x.q;$('eE').value=x.e||'';for(let j=0;j<4;j++){$('eO'+j).value=x.o[j];$('eC'+j).checked=x.c.includes(j)}
  $('eErr').textContent='';$('eDel').hidden=k<0;$('eFlag').hidden=k<0;$('eSaveNext').hidden=k<0;
- $('eReset').hidden=k<0||!BASE.has(x.id)||!modState(x);$('eFlag').classList.toggle('on',k>=0&&admFlags.includes(x.id));
- show('aedit')}
-function flash(m){$('aMsg').textContent=m}
-function saveEditor(next){const v=$('eV').value,q=$('eQ').value.trim(),note=$('eN').value.trim(),o=[0,1,2,3].map(j=>$('eO'+j).value.trim()),c=[0,1,2,3].filter(j=>$('eC'+j).checked);
- if(!q){$('eErr').textContent='Question text cannot be empty.';return}if(o.some(s=>!s)){$('eErr').textContent='Fill in all four options.';return}if(!c.length){$('eErr').textContent='Select at least one correct answer.';return}
+ $('eReset').hidden=k<0||!BASE.has(x.id)||!modState(x);
+ $('eFlag').classList.toggle('on',k>=0&&admFlags.includes(x.id));
+ show('aedit');editTexts();window.scrollTo(0,0)}
+function flash(msg){$('aMsg').textContent=msg}
+function saveEditor(next){const q=$('eQ').value.trim(),o=[0,1,2,3].map(j=>$('eO'+j).value.trim()),c=[0,1,2,3].filter(j=>$('eC'+j).checked),e=$('eE').value.trim();
+ if(!q){$('eErr').textContent=t('errQ');return}if(o.some(v=>!v)){$('eErr').textContent=t('errOpt');return}if(!c.length){$('eErr').textContent=t('errCorr');return}
  let k=admEdit,added=false;
- if(k<0){let at=-1;BANK.forEach((x,i)=>{if(x.v===v)at=i});at=at<0?BANK.length:at+1;BANK.splice(at,0,{id:'u'+uid(),v,q,o,c,note});k=at;added=true}
- else{const x=BANK[k],moved=x.v!==v;Object.assign(x,{v,q,o,c,note});if(moved){BANK.splice(k,1);let at=-1;BANK.forEach((y,i)=>{if(y.v===v)at=i});at=at<0?BANK.length:at+1;BANK.splice(at,0,x);k=at}}
+ if(k<0){BANK.push({id:'u'+uid(),n:0,q,o,c,e});k=BANK.length-1;added=true}else Object.assign(BANK[k],{q,o,c,e});
  renum();saveBank();buildStart();
  if(next&&!added&&k<BANK.length-1){openEditor(k+1);return}
- show('admin');flash(added?'Question added.':'Saved.')}
-$('eSave').onclick=()=>saveEditor(false);$('eSaveNext').onclick=()=>saveEditor(true);$('eBack').onclick=()=>{show('admin');flash('')};
+ show('admin');flash(t(added?'aAdded':'aSaved'))}
+$('eSave').onclick=()=>saveEditor(false);$('eSaveNext').onclick=()=>saveEditor(true);
+$('eBack').onclick=()=>{show('admin');flash('')};
 $('eFlag').onclick=()=>{if(admEdit<0)return;const id=BANK[admEdit].id,p=admFlags.indexOf(id);if(p<0)admFlags.push(id);else admFlags.splice(p,1);saveFlags();$('eFlag').classList.toggle('on',p<0)};
-$('eReset').onclick=()=>{const x=BANK[admEdit],b=BASE.get(x.id);Object.assign(x,{v:b.v,q:b.q,o:b.o.slice(),c:b.c.slice(),note:b.note||''});renum();saveBank();buildStart();show('admin');flash('Original restored.')};
-$('eDel').onclick=()=>{const x=BANK[admEdit];if(!confirm('Delete question '+x.v+'-'+x.vn+'? This cannot be undone.'))return;BANK.splice(admEdit,1);renum();saveBank();buildStart();show('admin');flash('Question deleted.')};
+$('eReset').onclick=()=>{const x=BANK[admEdit],b=BASE.get(x.id);Object.assign(x,{q:b.q,o:b.o.slice(),c:b.c.slice(),e:b.e||''});saveBank();show('admin');flash(t('aRestored'))};
+$('eDel').onclick=()=>{if(!confirm(t('delQ2',BANK[admEdit].n)))return;BANK.splice(admEdit,1);renum();saveBank();buildStart();show('admin');flash(t('aDeleted'))};
 $('aAdd').onclick=()=>openEditor(-1);
 function download(name,text,type){const b=new Blob([text],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
-function buildSite(){const json=JSON.stringify(BANK.map(({id,v,q,o,c,note})=>({id,v,q,o,c,note}))).replace(/</g,'\\u003c');
+function buildSite(){const json=JSON.stringify(BANK.map(({n,q,o,c,e})=>({n,q,o,c,e}))).replace(/</g,'\\u003c');
  return PRISTINE.replace(/(<script id="bankData" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+json+b).replace(/(<html[^>]*?)data-theme="[^"]*"/,'$1data-theme="light"')}
 $('aSite').onclick=()=>download('index.html',buildSite(),'text/html');
-$('aExp').onclick=()=>download('questions.json',JSON.stringify(BANK.map(({id,v,q,o,c,note})=>({id,v,q,o,c,note})),null,1),'application/json');
+$('aExp').onclick=()=>download('questions.json',JSON.stringify(BANK.map(({id,q,o,c,e})=>({id,q,o,c,e})),null,1),'application/json');
 $('aImp').onclick=()=>$('aFile').click();
 $('aFile').addEventListener('change',()=>{const f=$('aFile').files&&$('aFile').files[0];if(!f)return;const rd=new FileReader();
  rd.onload=()=>{try{const a=JSON.parse(rd.result);if(!Array.isArray(a)||!a.length)throw 0;const seen=new Set();
-  const nb=a.map(x=>{if(!x||typeof x.q!=='string'||!x.q.trim()||!Array.isArray(x.o)||x.o.length!==4||x.o.some(s=>typeof s!=='string'||!s.trim()))throw 0;
+  const nb=a.map((x,k)=>{if(!x||typeof x.q!=='string'||!x.q.trim()||!Array.isArray(x.o)||x.o.length!==4||x.o.some(v=>typeof v!=='string'||!v.trim()))throw 0;
    let c=(Array.isArray(x.c)?x.c:[x.c]).map(Number).filter(j=>j>=0&&j<4);c=[...new Set(c)].sort();if(!c.length)throw 0;
    let id=x.id!=null?String(x.id):'u'+uid();if(seen.has(id))id='u'+uid();seen.add(id);
-   return{id,v:VARS.includes(x.v)?x.v:'I',q:x.q.trim(),o:x.o.map(s=>s.trim()),c,note:(x.note||'').trim()}});
-  if(!confirm('Replace all questions with the file contents ('+nb.length+' questions)?'))return;BANK=nb;renum();saveBank();buildStart();renderAdmin();flash('Imported '+nb.length+' questions.')}catch(e){flash('Invalid file format.')}
+   return{id,n:k+1,q:x.q.trim(),o:x.o.map(v=>v.trim()),c,e:typeof x.e==='string'?x.e.trim():''}});
+  if(!confirm(t('impQ',nb.length)))return;BANK=nb;saveBank();buildStart();renderAdmin();flash(t('aImported',nb.length))}catch(e){flash(t('impErr'))}
   $('aFile').value=''};rd.readAsText(f)});
-$('aRst').onclick=()=>{if(!confirm('Discard all edits and restore the original questions?'))return;store.set('pal-bank','');loadBank();buildStart();renderAdmin();flash('Original restored.')};
+$('aRst').onclick=()=>{if(!confirm(t('resetAllQ')))return;store.set('taa-bank','');loadBank();buildStart();renderAdmin();flash(t('aRestored'))};
 window.addEventListener('hashchange',()=>{if(location.hash==='#admin'&&cur==='start')show('admin')});
 
 /* ---------- Update note ---------- */
 let NOTE={show:false};
 try{NOTE=JSON.parse($('noteData').textContent)}catch(e){}
 const noteKey=()=>sig(JSON.stringify(NOTE));
-function renderNote(){const el=$('siteNote'),txt=String(NOTE.text||'').trim();
- el.hidden=!(NOTE.show&&txt)||store.get('pal-note-seen')===noteKey();if(el.hidden)return;
- $('noteDate').textContent=NOTE.date||'';$('noteText').textContent=txt}
-$('noteClose').onclick=()=>{store.set('pal-note-seen',noteKey());renderNote()};
+function renderNote(){const el=$('siteNote'),txt=String(NOTE[lang]||NOTE.uz||NOTE.en||'').trim();
+ el.hidden=!(NOTE.show&&txt);if(el.hidden)return;
+ $('noteTitle').textContent=t('noteTitle');$('noteDate').textContent=NOTE.date||'';$('noteText').textContent=txt}
 
 /* ---------- Init ---------- */
-buildStart();renderNote();
 if(!me()&&DB.profiles.length)DB.active=DB.profiles[0].id;
 if(me())show('start');else openSetup(null);
+applyLang();
 if(location.hash==='#admin'&&cur==='start')show('admin');
 </script></body></html>
