@@ -120,6 +120,7 @@ textarea{resize:vertical;min-height:80px}input[type=password]:focus,textarea:foc
 @media(max-width:600px){.mkg{grid-template-columns:repeat(5,1fr)}}
 .mk{display:flex;flex-direction:column;align-items:center;gap:1px;border:1px solid var(--ln);background:var(--bg);color:var(--mu);border-radius:10px;padding:8px 2px;line-height:1.15;min-width:0}
 .mk b{font-size:1rem}.mk span{font-size:.62rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mk .lk{width:.85rem;height:.85rem;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
 .mk.d{background:var(--oks);border-color:var(--ok);color:var(--ok)}
 .mk.n{background:var(--ac);border-color:var(--ac);color:#fff}:root[data-theme="dark"] .mk.n{color:#0f1220}
 .mk:disabled{cursor:default;opacity:.8}.mk:not(:disabled):hover{border-color:var(--ac)}
@@ -436,12 +437,13 @@ function getMocks(){const key=BANK.map(x=>x.id).join('|');if(key===MKK&&MK)retur
   for(let k=pick.length-1;k>0;k--){const j=Math.floor(rnd()*(k+1));[pick[k],pick[j]]=[pick[j],pick[k]]}
   out.push(pick)}
  return MK=out}
+const LOCK='<svg class="lk" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 function renderMocks(){const p=me(),best=(p&&p.mk)||{},N=MOCKS_N;let next=0,done=0;
  for(let k=1;k<=N;k++){if(best[k]!=null)done++;else if(!next)next=k}
  const pc=Math.round(done/N*100);
  $('mkTxt').textContent=t('mkDone',done,N);$('mkPct').textContent=pc+'%';$('mkBar').style.width=pc+'%';
  let html='';for(let n=1;n<=N;n++){const d=best[n]!=null,nx=n===next;
-  html+=`<button class="mk${d?' d':nx?' n':''}" data-mk="${n}" ${d||nx?'':'disabled'}><b>${pad(n)}</b><span>${d?'✓ '+best[n]+'%':t(nx?'mkNext':'mkUp')}</span></button>`}
+  html+=`<button class="mk${d?' d':nx?' n':''}" data-mk="${n}" ${d||nx?'':`disabled aria-label="${pad(n)} · ${t('mkUp')}"`}><b>${pad(n)}</b>${d||nx?`<span>${d?'✓ '+best[n]+'%':t('mkNext')}</span>`:LOCK}</button>`}
  $('mkGrid').innerHTML=html;
  $('goMock').hidden=!next;if(next){$('goMock').textContent=t('mkStart',pad(next));$('goMock').dataset.mk=next}}
 function startMock(n){const byId=new Map(BANK.map(x=>[x.id,x]));mockNo=n;begin(getMocks()[n-1].map(id=>byId.get(id)).filter(Boolean),'mock')}
