@@ -63,6 +63,7 @@ input[type=search]{width:100%;padding:12px 14px;outline:none}input[type=search]:
 .so b{display:inline-block;min-width:1.5em}
 .so.ok{background:var(--oks);border-color:var(--ok);color:var(--ok);font-weight:600}
 .so.hit{outline:2px solid var(--ac)}
+.bn{display:inline-block;font-size:.8rem;font-weight:700;background:var(--acs);color:var(--ac);border-radius:7px;padding:1px 8px;margin-right:8px;vertical-align:2px;white-space:nowrap}
 .tag{font-size:.75rem;background:var(--acs);color:var(--ac);border-radius:6px;padding:1px 7px;margin-right:4px;white-space:nowrap}
 mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 label.t{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:.92rem}
@@ -300,7 +301,7 @@ loadBank();
 
 /* ---------- Translations ---------- */
 const I18N={
-en:{title:'Final Test',modeC:'Mode C: Exam mocks',mkDone:'{0} / {1} mocks completed',mkNext:'Next',mkUp:'Locked',mkStart:'Start Mock {0}',mkRetakeQ:'Retake Mock {0}? Your best score will be kept.',mockN:'Mock {0}',mode_mock:'Mock',timeUp:'Time is up! Your test has been submitted.',pdfDl:'Download the answer bank as PDF',subtitle:'TAA · Final test · {0} questions',expl:'Explanation',lblExp:'Explanation (optional)',
+en:{title:'Final Test',bankNo:'Question {0} in the bank',modeC:'Mode C: Exam mocks',mkDone:'{0} / {1} mocks completed',mkNext:'Next',mkUp:'Locked',mkStart:'Start Mock {0}',mkRetakeQ:'Retake Mock {0}? Your best score will be kept.',mockN:'Mock {0}',mode_mock:'Mock',timeUp:'Time is up! Your test has been submitted.',pdfDl:'Download the answer bank as PDF',subtitle:'TAA · Final test · {0} questions',expl:'Explanation',lblExp:'Explanation (optional)',
 modeA:'Mode A: Full test',modeAd:'All questions in the original order.',goFull:'Start full test',
 modeB:'Mode B: Custom random test',modeBd:'Pick how many questions you want. Smart selection: questions you have not seen yet or got wrong come up more often, and questions from your last tests come up less.',range:'questions (1–{0})',goRand:'Start random test',
 instant:'Show correct answer immediately after each question',errCount:'Enter a whole number from 1 to {0}.',
@@ -326,7 +327,7 @@ aSqPh:'Search questions and options to edit',fMod:'Modified',fFlag:'To check',ta
 editQ:'Edit question {0}',newQ:'New question',lblQ:'Question text',lblOpt:'Option {0}',lblCorr:'Correct',eSave:'Save',eSaveNext:'Save and next',eBack:'Back to list',eDel:'Delete question',eReset:'Restore original',eFlagT:'Mark for check',
 errQ:'Question text cannot be empty.',errOpt:'Fill in all four options.',errCorr:'Select at least one correct answer.',aSaved:'Saved.',aDeleted:'Question deleted.',aRestored:'Original restored.',aImported:'Imported {0} questions.',aAdded:'Question added.',delQ2:'Delete question {0}? This cannot be undone.',
 noteTitle:'Update',finishHere:'Finish here',fhQ:'Finish here? Results will be based on the first {0} of {1} questions (up to your last answered question). Unanswered questions in this range count as skipped.',fhNone:'Answer at least one question first.',partialNote:'Finished early: results are based on the first {0} of {1} questions.',partialTag:'partial',aProfile:'Student profile',aExit:'Exit profile',aSearch:'Search all questions',aFMinus:'Decrease font size',aFPlus:'Increase font size',aTheme:'Toggle theme',aDel:'Delete profile'},
-uz:{title:'Yakuniy test',modeC:'C rejim: Mock imtihonlar',mkDone:'{0} / {1} ta mock yakunlandi',mkNext:'Keyingi',mkUp:'Yopiq',mkStart:'Mock {0} ni boshlash',mkRetakeQ:'Mock {0} ni qayta ishlaysizmi? Eng yaxshi natijangiz saqlanib qoladi.',mockN:'Mock {0}',mode_mock:'Mock',timeUp:'Vaqt tugadi! Test avtomatik yakunlandi.',pdfDl:'Javoblar bankini PDF formatda yuklab olish',subtitle:'TAA · Final test · {0} ta savol',expl:'Izoh',lblExp:'Izoh (ixtiyoriy)',
+uz:{title:'Yakuniy test',bankNo:'Bankdagi {0}-savol',modeC:'C rejim: Mock imtihonlar',mkDone:'{0} / {1} ta mock yakunlandi',mkNext:'Keyingi',mkUp:'Yopiq',mkStart:'Mock {0} ni boshlash',mkRetakeQ:'Mock {0} ni qayta ishlaysizmi? Eng yaxshi natijangiz saqlanib qoladi.',mockN:'Mock {0}',mode_mock:'Mock',timeUp:'Vaqt tugadi! Test avtomatik yakunlandi.',pdfDl:'Javoblar bankini PDF formatda yuklab olish',subtitle:'TAA · Final test · {0} ta savol',expl:'Izoh',lblExp:'Izoh (ixtiyoriy)',
 modeA:'A rejim: To‘liq test',modeAd:'Barcha savollar asl tartibda.',goFull:'To‘liq testni boshlash',
 modeB:'B rejim: Tasodifiy test',modeBd:'Savollar sonini tanlang. Aqlli tanlov: hali ishlamagan va xato qilgan savollaringiz ko‘proq, oxirgi testlaringizdagi savollar esa kamroq tushadi.',range:'ta savol (1–{0})',goRand:'Tasodifiy testni boshlash',
 instant:'Har bir savoldan keyin to‘g‘ri javobni darhol ko‘rsatish',errCount:'1 dan {0} gacha butun son kiriting.',
@@ -466,7 +467,7 @@ function begin(list,name){set=list.map(x=>({...x,ord:shuffle([0,1,2,3])}));ans=n
 function render(){const x=set[i],a=ans[i],locked=instant&&a!==null;
  $('mode').textContent=label==='mock'?t('mockN',pad(mockNo)):t('mode_'+label);$('pos').textContent=t('pos',i+1,set.length);
  $('pb').style.width=(ans.filter(v=>v!==null).length/set.length*100)+'%';
- $('qt').innerHTML=fmt(x.q);
+ $('qt').innerHTML=bnTag(x)+fmt(x.q);
  $('opts').innerHTML=x.ord.map((k,p)=>{let c='o';if(locked){if(x.c.includes(k))c+=' ok';else if(k===a)c+=' no'}else if(k===a)c+=' sel';
   return `<button class="${c}" data-k="${k}" ${locked?'disabled':''}><b>${LET[p]})</b><span>${fmt(x.o[k])}</span></button>`}).join('')+(locked&&x.e?exBox(x.e):'');
  $('opts').querySelectorAll('.o').forEach(b=>b.onclick=()=>{ans[i]=+b.dataset.k;render()});
@@ -494,10 +495,12 @@ function finish(limit){const n=limit||set.length;let c=0,w=0,s=0;
 function finishHere(){let last=-1;ans.forEach((a,k)=>{if(a!==null)last=k});
  if(last<0){alert(t('fhNone'));return}
  const n=last+1;if(!confirm(t('fhQ',n,set.length)))return;finish(n>=set.length?0:n)}
+/* original bank number badge: shown when the order differs from the bank (random / mock / retry) */
+const bnTag=x=>label==='full'?'':`<span class="bn" title="${t('bankNo',x.n)}">№ ${x.n}</span>`;
 function uniq(a){return a.filter((v,k)=>a.indexOf(v)===k)}
 function review(){$('review').innerHTML=set.slice(0,resN).map((x,k)=>{const a=ans[k],ok=isOk(x,a);if(filter==='w'&&ok)return'';if(filter==='c'&&!ok)return'';
  const corr=uniq(x.c.map(j=>x.o[j]));
- return `<div class="rv ${ok?'c':'w'}"><p>${k+1}. ${fmt(x.q)}</p>
+ return `<div class="rv ${ok?'c':'w'}"><p>${k+1}. ${bnTag(x)}${fmt(x.q)}</p>
  <div>${t('yourAns')}: <b class="${ok?'g':'r'}">${a!==null?fmt(x.o[a]):t('skip')}</b></div>
  ${ok?'':`<div>${t(corr.length>1?'corrAnsP':'corrAns')}: <b class="g">${corr.map(fmt).join(' / ')}</b></div>`}${x.e?exBox(x.e):''}</div>`}).join('')||`<div class="empty">${t('nothing')}</div>`}
 document.querySelectorAll('.tabs .chip').forEach(b=>b.onclick=()=>{filter=b.dataset.f;review()});
