@@ -89,6 +89,30 @@ th{color:var(--mu);font-weight:600;font-size:.8rem;background:var(--bg)}tr:last-
 .sm{padding:7px 12px;font-size:.9rem}
 h2.sec{margin:22px 0 10px}
 [hidden]{display:none!important}
+/* ---------- Desktop layout ---------- */
+@media (min-width:1000px){
+ .w{max-width:1180px;padding:0 28px 60px}
+ #start{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;padding:28px}
+ #start>*{grid-column:1/-1}
+ #start>.mode{grid-column:auto;display:flex;flex-direction:column}
+ #start>.mode.wide{grid-column:1/-1}
+ #start>.mode .btn.full{margin-top:auto}#start>.mode>.mu{margin-bottom:12px}
+ #start h1{font-size:1.7rem}
+ #quiz:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 22px;align-items:start}
+ #quiz>.top,#quiz>.bar{grid-column:1/-1}
+ #quiz>.card{padding:28px 30px}
+ .q{font-size:1.3rem}
+ .qside{position:sticky;top:72px;background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:14px}
+ .qside .dots{margin-top:0;max-height:calc(100vh - 260px);overflow-y:auto;padding:3px}
+ #result .score{max-width:760px;margin:0 auto}
+ #result .tabs{justify-content:center}
+ #review,#slist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+ #review .rv,#slist .card{margin-bottom:0!important}
+ #review>.empty,#slist>.empty{grid-column:1/-1}
+ #search>input,#sinfo{max-width:760px;margin-left:auto;margin-right:auto;display:block}
+ #setup,#aedit{max-width:760px;margin:0 auto}
+ #profile,#admin{max-width:960px;margin:0 auto}
+}
 
 input[type=password],textarea{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx);outline:none;margin-top:6px}
 textarea{resize:vertical;min-height:80px}input[type=password]:focus,textarea:focus{border-color:var(--ac)}
@@ -156,7 +180,7 @@ textarea{resize:vertical;min-height:80px}input[type=password]:focus,textarea:foc
 <div class="chips" id="chips"></div><div class="err" id="err"></div>
 <button class="btn full" id="goRand" data-i="goRand"></button></div>
 <label class="t"><input type="checkbox" id="instant" checked=""> <span data-i="instant"></span></label>
-<div class="mode"><h2 data-i="modeC"></h2>
+<div class="mode wide"><h2 data-i="modeC"></h2>
 <div class="mkh"><span id="mkTxt"></span><span id="mkPct"></span></div>
 <div class="bar mkbar"><i id="mkBar"></i></div>
 <div class="mkg" id="mkGrid"></div>
@@ -171,9 +195,11 @@ textarea{resize:vertical;min-height:80px}input[type=password]:focus,textarea:foc
 <div class="bar"><i id="pb"></i></div>
 <div class="card"><div class="q" id="qt"></div><div id="opts"></div>
 <div class="nav"><button class="btn sec" id="prev" data-i="back"></button><button class="btn" id="next"></button></div></div>
+<aside class="qside">
 <div class="dots" id="dots"></div>
 <button class="btn sec full" id="finishHere" data-i="finishHere"></button>
 <button class="btn sec full" id="quit" data-i="quit"></button>
+</aside>
 </section>
 
 <section id="result" hidden="">
@@ -472,7 +498,9 @@ function render(){const x=set[i],a=ans[i],locked=instant&&a!==null;
   return `<button class="${c}" data-k="${k}" ${locked?'disabled':''}><b>${LET[p]})</b><span>${fmt(x.o[k])}</span></button>`}).join('')+(locked&&x.e?exBox(x.e):'');
  $('opts').querySelectorAll('.o').forEach(b=>b.onclick=()=>{ans[i]=+b.dataset.k;render()});
  $('finishHere').disabled=ans.every(v=>v===null);$('prev').disabled=i===0;$('next').textContent=t(i===set.length-1?'finish':'next');
- $('dots').querySelectorAll('.dot').forEach((d,k)=>{d.className='dot'+(ans[k]===null?'':instant?(isOk(set[k],ans[k])?' ok':' no'):' a')+(k===i?' c':'')})}
+ $('dots').querySelectorAll('.dot').forEach((d,k)=>{d.className='dot'+(ans[k]===null?'':instant?(isOk(set[k],ans[k])?' ok':' no'):' a')+(k===i?' c':'')});
+ /* desktop: keep the current question's button visible in the scrollable side panel */
+ const D=$('dots'),cd=D.children[i];if(cd&&D.scrollHeight>D.clientHeight+2){const top=cd.offsetTop-D.offsetTop;if(top<D.scrollTop)D.scrollTop=top-4;else if(top+cd.offsetHeight>D.scrollTop+D.clientHeight)D.scrollTop=top+cd.offsetHeight-D.clientHeight+4}}
 function goNext(){if(i<set.length-1){i++;render();return}
  const left=ans.filter(v=>v===null).length;
  if(left&&!confirm(t('unans',left)))return;finish()}
