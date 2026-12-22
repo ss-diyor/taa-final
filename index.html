@@ -110,7 +110,7 @@ h2.sec{margin:22px 0 10px}
  #start>*{grid-column:1/-1}
  #start>.mode{grid-column:auto;display:flex;flex-direction:column}
  #start>.mode.wide{grid-column:1/-1}
- #start>.mode .btn.full{margin-top:auto}#start>.mode>.mu{margin-bottom:12px}
+ #start .mkg{margin-bottom:14px} #start>.mode .btn.full{margin-top:auto}#start>.mode>.mu{margin-bottom:12px}
  #start h1{font-size:1.7rem}
  #quiz:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0 22px;align-items:start}
  #quiz>.top,#quiz>.bar{grid-column:1/-1}
@@ -165,7 +165,30 @@ textarea{resize:vertical;min-height:80px}input[type=password]:focus,textarea:foc
 .mk.n{background:var(--ac);border-color:var(--ac);color:#fff}:root[data-theme="dark"] .mk.n{color:#0f1220}
 .mk:disabled{cursor:default;opacity:.8}.mk:not(:disabled):hover{border-color:var(--ac)}
 #timer{font-weight:700;color:var(--ac);font-variant-numeric:tabular-nums}#timer.low{color:var(--no)}
-.dl:hover{border-color:var(--ac);text-decoration:underline}.dl svg{width:24px;height:22px;flex:none}
+.dl:hover{border-color:var(--ac)}.dl svg{width:24px;height:22px;flex:none}
+/* ---------- Smooth buttons: lift on hover, springy press, ripple (see "Button effects" in the script) ---------- */
+:root{--g1:#5b78ff;--g2:#3a53d8;--gs:rgba(67,97,238,.28);--gh:rgba(67,97,238,.4);--spring:cubic-bezier(.3,1.6,.5,1)}
+:root[data-theme="dark"]{--g1:#96aaff;--g2:#6f88f5;--gs:rgba(0,0,0,.3);--gh:rgba(127,151,255,.28)}
+.btn,.chip,.ib,.o,.dot,.mk,.dl{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .35s var(--spring),box-shadow .25s,background-color .25s,border-color .25s,color .25s}
+.btn{border-radius:13px;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 3px 12px var(--gs)}
+.btn.sec{background:var(--acs);box-shadow:none}
+a.btn{text-decoration:none}
+.btn:disabled{box-shadow:none}
+@media (hover:hover){
+ .btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 20px var(--gh)}
+ .btn.sec:hover:not(:disabled){box-shadow:0 5px 14px var(--gs)}
+ .chip:hover,.ib:hover:not(:disabled),.dot:hover,.mk:hover:not(:disabled){transform:translateY(-2px)}
+ .dl:hover{transform:translateY(-2px);box-shadow:0 5px 14px var(--gs)}
+ .o:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 5px 16px rgba(20,30,60,.1)}
+}
+.btn:active:not(:disabled),.chip:active:not(:disabled),.ib:active:not(:disabled),.o:active:not(:disabled),.dot:active:not(:disabled),.mk:active:not(:disabled){transform:scale(.95);transition-duration:.1s}
+.btn.full:active:not(:disabled),.dl:active,.o:active:not(:disabled){transform:scale(.98)}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.2;transform:scale(0);pointer-events:none;animation:rip .6s ease-out forwards}
+.o.pop{animation:pop .4s var(--spring)}.o.shake{animation:shake .35s ease-out}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+@keyframes pop{0%{transform:scale(.97)}100%{transform:none}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}55%{transform:translateX(4px)}80%{transform:translateX(-2px)}}
+@media (prefers-reduced-motion:reduce){.btn,.chip,.ib,.o,.dot,.mk,.dl,.bar i{transition:none!important}.btn,.chip,.ib,.o,.dot,.mk,.dl{transform:none!important;animation:none!important}.rip{display:none}}
 </style></head><body><div class="w">
 
 <div class="tb">
@@ -510,6 +533,7 @@ function begin(list,name){set=list.map(x=>({...x,ord:shuffle([0,1,2,3])}));ans=n
    and never past the last question. Any re-render (Back, Next, dots, keys) cancels the pending move. */
 const AUTO_MS=800,AUTO_EX_MS=2000;/* longer when an explanation is shown */let autoT=null;
 function answer(k){ans[i]=k;render();
+ {const b=$('opts').querySelector('.o[data-k="'+k+'"]');if(b)b.classList.add(instant&&!isOk(set[i],k)?'shake':'pop')}
  if(instant&&isOk(set[i],k)&&i<set.length-1)autoT=setTimeout(()=>{if(cur==='quiz'){i++;render()}},set[i].e?AUTO_EX_MS:AUTO_MS)}
 function render(){clearTimeout(autoT);const x=set[i],a=ans[i],locked=instant&&a!==null;
  $('mode').textContent=label==='mock'?t('mockN',pad(mockNo)):t('mode_'+label);$('pos').textContent=t('pos',i+1,set.length);
@@ -559,6 +583,14 @@ function review(){const list=set.slice(0,resN),nOk=list.filter((x,k)=>isOk(x,ans
 document.querySelectorAll('.tabs .chip').forEach(b=>b.onclick=()=>{filter=b.dataset.f;review()});
 $('again').onclick=()=>show('start');
 $('retryW').onclick=()=>begin(set.filter((x,k)=>k<resN&&!isOk(x,ans[k])),'retry');
+
+/* ---------- Button effects: ripple from the touched point ---------- */
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.btn,.chip,.ib,.o,.dot,.mk,.dl');
+ if(!b||b.disabled||e.button)return;
+ const r=b.getBoundingClientRect(),d=Math.hypot(r.width,r.height)*2,s=document.createElement('i');s.className='rip';
+ s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-b.clientLeft-d/2}px;top:${e.clientY-r.top-b.clientTop-d/2}px`;
+ b.appendChild(s);setTimeout(()=>s.remove(),650)});
+document.addEventListener('touchstart',()=>{},{passive:true}); /* lets :active work in iOS Safari */
 
 /* ---------- Keyboard ---------- */
 document.addEventListener('keydown',e=>{
