@@ -490,13 +490,19 @@ function tick(){const ms=tEnd-Date.now();
 /* ans[i] = original option index (0-3); the displayed letter is its position in x.ord */
 function begin(list,name){set=list.map(x=>({...x,ord:shuffle([0,1,2,3])}));ans=new Array(set.length).fill(null);i=0;label=name;instant=name==='mock'?false:$('instant').checked;show('quiz');if(name==='mock')startTimer(MOCK_MIN);
  $('dots').innerHTML='';set.forEach((_,k)=>{const d=document.createElement('button');d.className='dot';d.textContent=k+1;d.onclick=()=>{i=k;render()};$('dots').appendChild(d)});render();window.scrollTo(0,0)}
-function render(){const x=set[i],a=ans[i],locked=instant&&a!==null;
+/* Auto-advance: after a correct answer show it briefly, then open the next question.
+   Only when answers are shown immediately (otherwise moving on would reveal that the answer was right),
+   and never past the last question. Any re-render (Back, Next, dots, keys) cancels the pending move. */
+const AUTO_MS=800,AUTO_EX_MS=2000;/* longer when an explanation is shown */let autoT=null;
+function answer(k){ans[i]=k;render();
+ if(instant&&isOk(set[i],k)&&i<set.length-1)autoT=setTimeout(()=>{if(cur==='quiz'){i++;render()}},set[i].e?AUTO_EX_MS:AUTO_MS)}
+function render(){clearTimeout(autoT);const x=set[i],a=ans[i],locked=instant&&a!==null;
  $('mode').textContent=label==='mock'?t('mockN',pad(mockNo)):t('mode_'+label);$('pos').textContent=t('pos',i+1,set.length);
  $('pb').style.width=(ans.filter(v=>v!==null).length/set.length*100)+'%';
  $('qt').innerHTML=bnTag(x)+fmt(x.q);
  $('opts').innerHTML=x.ord.map((k,p)=>{let c='o';if(locked){if(x.c.includes(k))c+=' ok';else if(k===a)c+=' no'}else if(k===a)c+=' sel';
   return `<button class="${c}" data-k="${k}" ${locked?'disabled':''}><b>${LET[p]})</b><span>${fmt(x.o[k])}</span></button>`}).join('')+(locked&&x.e?exBox(x.e):'');
- $('opts').querySelectorAll('.o').forEach(b=>b.onclick=()=>{ans[i]=+b.dataset.k;render()});
+ $('opts').querySelectorAll('.o').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
  $('finishHere').disabled=ans.every(v=>v===null);$('prev').disabled=i===0;$('next').textContent=t(i===set.length-1?'finish':'next');
  $('dots').querySelectorAll('.dot').forEach((d,k)=>{d.className='dot'+(ans[k]===null?'':instant?(isOk(set[k],ans[k])?' ok':' no'):' a')+(k===i?' c':'')});
  /* desktop: keep the current question's button visible in the scrollable side panel */
@@ -542,7 +548,7 @@ document.addEventListener('keydown',e=>{
  const k=e.key;
  if(k==='ArrowRight'){e.preventDefault();if(i<set.length-1){i++;render()}}
  else if(k==='ArrowLeft'){e.preventDefault();if(i>0){i--;render()}}
- else if(/^[1-4]$/.test(k)){e.preventDefault();if(instant&&ans[i]!==null)return;ans[i]=set[i].ord[+k-1];render()}
+ else if(/^[1-4]$/.test(k)){e.preventDefault();if(instant&&ans[i]!==null)return;answer(set[i].ord[+k-1])}
  else if(k==='Enter'&&i===set.length-1){e.preventDefault();if(document.activeElement)document.activeElement.blur();goNext()}
 });
 
