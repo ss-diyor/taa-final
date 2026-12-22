@@ -56,9 +56,23 @@ input[type=search]{width:100%;padding:12px 14px;outline:none}input[type=search]:
 .stats{display:flex;justify-content:center;gap:22px;margin:10px 0 14px;flex-wrap:wrap}
 .stats div{font-weight:600}.g{color:var(--ok)}.r{color:var(--no)}
 .tabs{display:flex;gap:8px;margin:18px 0 10px;flex-wrap:wrap}
-.rv{border:1px solid var(--ln);border-left:6px solid var(--ln);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:var(--card)}
-.rv.c{border-left-color:var(--ok)}.rv.w{border-left-color:var(--no)}
-.rv p{margin:2px 0 6px;font-weight:600}.rv div{font-size:.95rem}
+/* result cards (own class names: a bare "w" class would clash with the .w page container) */
+.rc{display:flex;flex-direction:column;background:var(--card);border-radius:16px;padding:16px 18px 18px;margin-bottom:12px;box-shadow:0 1px 2px rgba(20,30,60,.05),0 6px 20px rgba(20,30,60,.06)}
+:root[data-theme="dark"] .rc{box-shadow:none}
+.rc-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.rc-h .bn,.rc-h .tag{margin:0;vertical-align:0}
+.rc-n{font-size:.85rem;font-weight:700;color:var(--mu)}
+.rc-s{display:inline-flex;align-items:center;gap:5px;margin-left:auto;border-radius:999px;padding:3px 11px 3px 8px;font-size:.78rem;font-weight:700;background:var(--bg);color:var(--mu)}
+.rc-s span{display:inline-block}.rc-s span::first-letter{text-transform:uppercase}
+.rc-s svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rc-s.ok{background:var(--oks);color:var(--ok)}.rc-s.no{background:var(--nos);color:var(--no)}
+.rc-q{margin:12px 0 14px;font-size:1.02rem;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.rc-a{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px}
+.rc-r{border-radius:11px;padding:8px 13px 9px;background:var(--bg);overflow-wrap:anywhere}
+.rc-r small{display:block;font-size:.75rem;color:var(--mu)}.rc-r b{font-weight:600}
+.rc-r.ok{background:var(--oks)}.rc-r.ok b{color:var(--ok)}.rc-r.no{background:var(--nos)}.rc-r.no b{color:var(--no)}
+#result .tabs .chip{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:7px 15px;background:var(--card);color:var(--mu);font-size:.92rem}
+#result .tabs .chip i{font-style:normal;font-size:.78rem;opacity:.75}
+#result .tabs .chip.on{background:var(--ac);color:#fff}:root[data-theme="dark"] #result .tabs .chip.on{color:#0f1220}
 .so{padding:7px 12px;border:1px solid var(--ln);border-radius:8px;margin-top:6px;font-size:.95rem}
 .so b{display:inline-block;min-width:1.5em}
 .so.ok{background:var(--oks);border-color:var(--ok);color:var(--ok);font-weight:600}
@@ -107,7 +121,8 @@ h2.sec{margin:22px 0 10px}
  #result .score{max-width:760px;margin:0 auto}
  #result .tabs{justify-content:center}
  #review,#slist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
- #review .rv,#slist .card{margin-bottom:0!important}
+ #review{gap:16px;align-items:stretch}
+ #review .rc,#slist .card{margin-bottom:0!important}
  #review>.empty,#slist>.empty{grid-column:1/-1}
  #search>input,#sinfo{max-width:760px;margin-left:auto;margin-right:auto;display:block}
  #setup,#aedit{max-width:760px;margin:0 auto}
@@ -136,7 +151,7 @@ textarea{resize:vertical;min-height:80px}input[type=password]:focus,textarea:foc
 .upd-top{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.upd-top b{color:var(--ac)}.upd-top span{color:var(--mu);font-size:.8rem}
 .upd-text{margin-top:2px;white-space:pre-line;overflow-wrap:anywhere}
 .ex{margin-top:12px;padding:10px 14px;border-left:4px solid var(--ac);background:var(--acs);border-radius:10px;font-size:.95rem}.ex b{color:var(--ac)}
-.rv .ex{margin-top:8px}.so+.ex{margin-top:10px}
+.rc .ex{margin-top:8px;border:0;border-radius:11px}.so+.ex{margin-top:10px}
 .dl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;padding:14px 18px;background:var(--card);border:1px solid var(--ln);border-radius:14px;color:var(--ac);font-weight:600;text-decoration:none;text-align:center}
 .mkh{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-size:.9rem;color:var(--mu);font-weight:600}
 #mkTxt{color:var(--tx);font-weight:700;font-size:.95rem}
@@ -532,11 +547,15 @@ function finishHere(){let last=-1;ans.forEach((a,k)=>{if(a!==null)last=k});
 /* original bank number badge: shown when the order differs from the bank (random / mock / retry) */
 const bnTag=x=>label==='full'?'':`<span class="bn" title="${t('bankNo',x.n)}">№ ${x.n}</span>`;
 function uniq(a){return a.filter((v,k)=>a.indexOf(v)===k)}
-function review(){$('review').innerHTML=set.slice(0,resN).map((x,k)=>{const a=ans[k],ok=isOk(x,a);if(filter==='w'&&ok)return'';if(filter==='c'&&!ok)return'';
- const corr=uniq(x.c.map(j=>x.o[j]));
- return `<div class="rv ${ok?'c':'w'}"><p>${k+1}. ${bnTag(x)}${fmt(x.q)}</p>
- <div>${t('yourAns')}: <b class="${ok?'g':'r'}">${a!==null?fmt(x.o[a]):t('skip')}</b></div>
- ${ok?'':`<div>${t(corr.length>1?'corrAnsP':'corrAns')}: <b class="g">${corr.map(fmt).join(' / ')}</b></div>`}${x.e?exBox(x.e):''}</div>`}).join('')||`<div class="empty">${t('nothing')}</div>`}
+const RC_IC={ok:'<path d="m5 12 5 5L20 7"/>',no:'<path d="M6 6l12 12M18 6 6 18"/>',skip:'<path d="M5 12h14"/>'};
+function review(){const list=set.slice(0,resN),nOk=list.filter((x,k)=>isOk(x,ans[k])).length,cnt={all:resN,w:resN-nOk,c:nOk};
+ document.querySelectorAll('.tabs .chip').forEach(b=>{const f=b.dataset.f;b.classList.toggle('on',f===filter);b.setAttribute('aria-pressed',f===filter);b.innerHTML=esc(t(b.dataset.i))+'<i>'+cnt[f]+'</i>'});
+ $('review').innerHTML=list.map((x,k)=>{const a=ans[k],ok=isOk(x,a);if(filter==='w'&&ok)return'';if(filter==='c'&&!ok)return'';
+ const corr=uniq(x.c.map(j=>x.o[j])),good='ok',st=ok?'ok':a===null?'skip':'no';
+ const row=(cls,lbl,val)=>`<div class="rc-r ${cls}"><small>${t(lbl)}</small><b>${val}</b></div>`;
+ return `<article class="rc"><div class="rc-h"><span class="rc-n">${k+1}.</span>${bnTag(x)}<span class="rc-s ${ok?good:st}"><svg viewBox="0 0 24 24" aria-hidden="true">${RC_IC[st]}</svg><span>${t(ok?'correct':a===null?'skipped':'wrong')}</span></span></div>
+ <p class="rc-q">${fmt(x.q)}</p>
+ <div class="rc-a">${a===null?'':row(ok?good:'no','yourAns',fmt(x.o[a]))}${ok?'':row(good,corr.length>1?'corrAnsP':'corrAns',corr.map(fmt).join(' / '))}</div>${x.e?exBox(x.e):''}</article>`}).join('')||`<div class="empty">${t('nothing')}</div>`}
 document.querySelectorAll('.tabs .chip').forEach(b=>b.onclick=()=>{filter=b.dataset.f;review()});
 $('again').onclick=()=>show('start');
 $('retryW').onclick=()=>begin(set.filter((x,k)=>k<resN&&!isOk(x,ans[k])),'retry');
