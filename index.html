@@ -145,8 +145,16 @@ textarea{resize:vertical;min-height:80px}input[type=password]:focus,textarea:foc
 .tag.mod{background:var(--nos);color:var(--no)}.tag.nw{background:var(--oks);color:var(--ok)}
 
 .ib.lg{width:auto;padding:0 12px;gap:6px;font-weight:700;font-size:.8rem}.ib.lg svg{width:18px;height:18px}
-.home{margin-right:auto;text-decoration:none}
-@media(max-width:620px){.ib.lg.home{width:42px;padding:0}.home span{display:none}}
+/* Back to the shared home page: arrow, emblem, label (label hidden on phones) */
+.home{flex:none;margin-right:auto;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding-right:8px;color:var(--tx);font-weight:600;font-size:.95rem;text-decoration:none;border-radius:10px;-webkit-tap-highlight-color:transparent;transition:color .2s,opacity .2s}
+.home svg{width:18px;height:18px;margin-left:-4px;fill:none;stroke:var(--mu);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease,stroke .2s}
+.home img{display:block;width:36px;height:36px}
+@media(hover:hover){.home:hover{color:var(--ac)}.home:hover svg{stroke:var(--ac);transform:translateX(-3px)}}
+.home:active{opacity:.65}
+.home:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.home,.home svg{transition:none}}
+@media(max-width:620px){.home{gap:3px;padding-right:0}.home span{display:none}}
+@media(max-width:340px){.home svg{display:none}}
 @media(max-width:400px){.tb{gap:5px}#bLang{width:42px;padding:0}#bLang svg{display:none}}
 .upd{display:flex;gap:12px;align-items:flex-start;background:var(--acs);border:0;border-radius:12px;padding:12px 14px;margin-bottom:14px}
 .upd-ic{flex:none;display:inline-flex;align-self:center;color:var(--ac)}.upd-ic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -207,7 +215,7 @@ a.btn{text-decoration:none}
 </style></head><body><div class="w">
 
 <div class="tb">
-<a class="ib lg home" id="bHome" href="https://ss-diyor.github.io/finals/" data-al="allSubj"><svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M10 21v-6h4v6"/></svg><span data-i="allSubj"></span></a>
+<a class="home" id="bHome" href="https://ss-diyor.github.io/finals/" data-al="allSubj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><img src="favicon.png" alt="" width="36" height="36"><span data-i="allSubj"></span></a>
 <button class="ib lg" id="bLang" aria-label="Language"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><span id="lgTxt"></span></button>
 <button class="ib" id="bProfile" data-al="aProfile"><svg id="pUser" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><svg id="pExit" viewBox="0 0 24 24"><path d="M15 21h4a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4"></path><path d="m8 17-5-5 5-5"></path><path d="M3 12h12"></path></svg></button>
 <button class="ib" id="bSearch" data-al="aSearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
