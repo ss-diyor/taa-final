@@ -36,7 +36,7 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;b
 .ib:disabled{opacity:.4;cursor:default}
 .ib svg,.ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ic{display:inline-flex;vertical-align:-4px;margin-right:4px}.ic svg{width:1.1em;height:1.1em}
-#pExit{display:none}.ib.on #pUser{display:none}.ib.on #pExit{display:block}#sun{display:none}:root[data-theme="dark"] #sun{display:block}:root[data-theme="dark"] #moon{display:none}
+#pExit{display:none}.ib.on #pUser{display:none}.ib.on #pExit{display:block}
 .card{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:20px}
 h1{font-size:1.4rem;margin:0 0 4px}h2{font-size:1.1rem;margin:0 0 10px}
 .mu{color:var(--mu);font-size:.9rem}
@@ -229,6 +229,12 @@ a.btn{text-decoration:none}
 @media(hover:hover){#quiz #quit:hover{background:color-mix(in srgb,var(--no) 7%,var(--card));box-shadow:inset 0 0 0 1.5px var(--no)}}
 #dlg.danger .dlg-i{background:var(--nos);color:var(--no)}#dlg.danger #dlgYes{background:var(--no);box-shadow:none}
 @media (prefers-reduced-motion:reduce){#dlg[open],#dlg[open]::backdrop{animation:none}}
+/* ---------- Theme switch: icons turn into each other, the new theme opens as a circle from the button ---------- */
+#bTheme{display:inline-grid;place-items:center}#bTheme svg{grid-area:1/1;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .25s}
+:root:not([data-theme="dark"]) #sun,:root[data-theme="dark"] #moon{opacity:0;transform:rotate(-60deg) scale(.5)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition{pointer-events:none}
+.flip :not(#bTheme svg){transition:none!important}
+@media (prefers-reduced-motion:reduce){#bTheme svg{transition:none}}
 </style></head><body><div class="w">
 
 <div class="tb">
@@ -480,7 +486,13 @@ let mockNo=0,set=[],ans=[],i=0,label='full',instant=true,filter='all',cur='start
 const isOk=(x,a)=>a!==null&&x.c.includes(a);
 
 /* ---------- Theme and font ---------- */
-$('bTheme').onclick=()=>{const v=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',v);store.set('taa-theme',v)};
+let flipVT=null;
+$('bTheme').onclick=()=>{const root=document.documentElement,flip=()=>{const v=root.getAttribute('data-theme')==='dark'?'light':'dark';root.setAttribute('data-theme',v);store.set('taa-theme',v)};
+ if(!document.startViewTransition||document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches)return flip();
+ const b=$('bTheme').getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+ root.classList.add('flip');const vt=flipVT=document.startViewTransition(flip);
+ vt.ready.then(()=>root.animate({clipPath:[`circle(0 at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},{duration:600,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});
+ vt.finished.finally(()=>{if(flipVT===vt)root.classList.remove('flip')})};
 const SIZES=[.85,1,1.15,1.3,1.5];let si=SIZES.indexOf(parseFloat(store.get('taa-fs')));if(si<0)si=1;
 function applyFs(){document.documentElement.style.setProperty('--fs',SIZES[si]);$('fMinus').disabled=si===0;$('fPlus').disabled=si===SIZES.length-1;store.set('taa-fs',SIZES[si])}
 $('fMinus').onclick=()=>{if(si>0){si--;applyFs()}};$('fPlus').onclick=()=>{if(si<SIZES.length-1){si++;applyFs()}};applyFs();
