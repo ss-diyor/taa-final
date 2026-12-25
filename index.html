@@ -224,6 +224,9 @@ a.btn{text-decoration:none}
 .dlg-i svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 #dlg h2{font-size:1.15rem;margin:0;line-height:1.4;overflow-wrap:anywhere}#dlg p{margin:8px 0 0;color:var(--mu);font-size:.95rem;overflow-wrap:anywhere}
 .dlg-a{display:flex;gap:10px;margin-top:22px}.dlg-a .btn{flex:1;min-width:0;padding:12px 10px}
+/* quitting loses the test: red outline, so it is not mistaken for Finish */
+#quiz #quit{background:var(--card);color:var(--no);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--no) 45%,transparent)}
+@media(hover:hover){#quiz #quit:hover{background:color-mix(in srgb,var(--no) 7%,var(--card));box-shadow:inset 0 0 0 1.5px var(--no)}}
 #dlg.danger .dlg-i{background:var(--nos);color:var(--no)}#dlg.danger #dlgYes{background:var(--no);box-shadow:none}
 @media (prefers-reduced-motion:reduce){#dlg[open],#dlg[open]::backdrop{animation:none}}
 </style></head><body><div class="w">
