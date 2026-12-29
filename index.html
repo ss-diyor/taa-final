@@ -16,8 +16,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Til aspektlari amaliyoti: yakuniy nazorat testi">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="favicon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="icon-96.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+/* New Year icons from 20 December to 25 January, every year; the plain ones otherwise */
+(function(){var n=new Date(),k=(n.getMonth()+1)*100+n.getDate();if(k>=1220||k<=125)document.querySelectorAll('link[rel=icon]').forEach(function(l){l.setAttribute('href',l.getAttribute('href').replace('icon-','bayram-'))})})();
+</script>
 <script>
 (function(){var t=null;try{t=localStorage.getItem('taa-theme')}catch(e){}
 if(!t)t=window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';
