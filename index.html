@@ -16,12 +16,13 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Til aspektlari amaliyoti: yakuniy nazorat testi">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
-<link rel="icon" type="image/png" sizes="96x96" href="icon-96.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="icons/icon-96.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-title" content="TAA">
 <script>
-/* New Year icons from 20 December to 25 January, every year; the plain ones otherwise */
-(function(){var n=new Date(),k=(n.getMonth()+1)*100+n.getDate();if(k>=1220||k<=125)document.querySelectorAll('link[rel=icon]').forEach(function(l){l.setAttribute('href',l.getAttribute('href').replace('icon-','bayram-'))})})();
+/* New Year icons from 20 December to 25 January, every year; the plain ones otherwise. The manifest link is added here because Chrome keeps the first one it sees */
+(function(){var n=new Date(),k=(n.getMonth()+1)*100+n.getDate(),b=k>=1220||k<=125,m=document.createElement('link');m.rel='manifest';m.href=b?'bayram.webmanifest':'app.webmanifest';document.head.appendChild(m);if(b)document.querySelectorAll('link[rel=icon],link[rel=apple-touch-icon]').forEach(function(l){l.setAttribute('href',l.getAttribute('href').replace('/icon-','/bayram-'))})})();
 </script>
 <script>
 (function(){var t=null;try{t=localStorage.getItem('taa-theme')}catch(e){}
