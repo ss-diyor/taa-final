@@ -245,6 +245,13 @@ a.btn{text-decoration:none}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition{pointer-events:none}
 .flip :not(#bTheme svg){transition:none!important}
 @media (prefers-reduced-motion:reduce){#bTheme svg{transition:none}}
+/* install notification */
+.inz{position:fixed;z-index:60;top:max(10px,env(safe-area-inset-top));left:50%;width:min(420px,100vw - 20px);transform:translateX(-50%);pointer-events:none}
+.int{pointer-events:auto;position:relative;display:grid;grid-template-columns:42px minmax(0,1fr) auto 30px;align-items:center;gap:0 8px;padding:11px 4px 14px 11px;background:color-mix(in srgb,var(--card) 88%,var(--ac));color:var(--tx);border-radius:18px;box-shadow:0 12px 34px rgb(16 22 50/.28),inset 0 0 0 1px color-mix(in srgb,var(--ac) 28%,transparent);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;text-align:left}
+.int img{width:42px;height:42px;border-radius:11px;display:block;pointer-events:none}.int b{display:block;font-size:.92em;line-height:1.25;letter-spacing:-.01em}.int span{display:block;color:var(--mu);font-size:.84em;line-height:1.3;margin-top:1px}
+.int button{border:0;box-shadow:none;margin:0}.int-go{background:color-mix(in srgb,var(--ac) 24%,var(--card));color:var(--ac);font-weight:600;font-size:.92em;border-radius:11px;min-height:42px;min-width:58px;padding:0 12px}
+.int-x{background:none;color:var(--mu);width:30px;min-height:42px;padding:0;display:grid;place-items:center;border-radius:9px}.int-x svg{width:17px;height:17px;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;fill:none}
+.int-p{position:absolute;inset:auto 0 0;height:3px;background:color-mix(in srgb,var(--ac) 16%,transparent)}.int-p i{display:block;height:100%;background:var(--ac);transform-origin:left}
 </style></head><body>
 <div class="tb">
 <a class="home" id="bHome" href="https://ss-diyor.github.io/finals/" data-al="allSubj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><img src="favicon.png" alt="" width="36" height="36"><span data-i="allSubj"></span></a>
@@ -885,4 +892,53 @@ if(me())show('start');else openSetup(null);
 applyLang();
 if(location.hash==='#admin'&&cur==='start')show('admin');
 statFlush();
-</script></body></html>
+</script><script>
+/* Install notification: only when the browser reports that the site can be installed (Chrome, Edge), only on the start screen */
+(function(){var D=document,E=null,K='taa-no-install',SEC=5,WEEK=6048e5,shown=0,cur=null,
+T={uz:['Ilovani o‘rnatasizmi?','Bir bosishda ochiladi','Ha','Yopish','Ilovani o‘rnatish','Bildirishnoma','Ha, o‘rnatish'],en:['Install the app?','Opens with one tap','Yes','Close','Install the app','Notification','Yes, install']},
+t=function(){return T[D.documentElement.lang]||T.uz},m=function(){return t()},calm=matchMedia('(prefers-reduced-motion:reduce)'),
+zone=D.createElement('div'),pb=D.createElement('button');
+zone.className='inz';zone.setAttribute('role','region');zone.setAttribute('aria-live','polite');D.body.appendChild(zone);
+pb.type='button';pb.className='btn sec full';pb.hidden=true;pb.style.cssText='width:100%;margin-top:10px';
+function text(){pb.textContent=t()[4];zone.setAttribute('aria-label',t()[5]);if(cur){var s=m();cur.querySelector('b').textContent=s[0];cur.querySelector('span').textContent=s[1];var g=cur.querySelector('.int-go');g.textContent=s[2];g.setAttribute('aria-label',s[6]);cur.querySelector('.int-x').setAttribute('aria-label',s[3])}}
+function later(){try{return Date.now()-(+localStorage.getItem(K)||0)<WEEK}catch(e){return false}}
+function snooze(){try{localStorage.setItem(K,Date.now())}catch(e){}}
+function once(set){try{if(set)sessionStorage.setItem(K,1);return sessionStorage.getItem(K)}catch(e){return shown}}
+function ask(){if(!E)return;var e=E;E=null;pb.hidden=true;e.prompt()}
+pb.onclick=ask;
+var SPR=(function(){var k=260,c=19,w=Math.sqrt(k),z=c/2/w,d=w*Math.sqrt(1-z*z),L=6.5/z/w,p=[],i,x;for(i=0;i<=48;i++){x=L*i/48;p.push((1-Math.exp(-z*w*x)*(Math.cos(d*x)+z*w/d*Math.sin(d*x))).toFixed(4))}p[48]='1';return{e:'linear('+p.join()+')',ms:L*1000}})();
+function an(el,k,ms,e){var o={duration:ms,easing:e||'ease',fill:'both'};try{return el.animate(k,o)}catch(x){o.easing='cubic-bezier(.34,1.4,.64,1)';return el.animate(k,o)}}
+function pop(){
+ if(shown||!E||later()||once()||D.hidden||D.querySelector('dialog[open]')||!(!D.getElementById('start').hidden))return;
+ shown=1;once(1);
+ var n=D.createElement('div'),bar,timer=null,dead=false,hold={},p=null,hist=[];
+ n.className='int';n.innerHTML='<img alt="" src="'+D.querySelector('link[rel=icon][sizes="96x96"]').getAttribute('href')+'"><div><b></b><span></span></div><button type="button" class="int-go"></button><button type="button" class="int-x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="int-p"><i></i></div>';
+ cur=n;text();zone.appendChild(n);bar=n.querySelector('.int-p i');
+ function keep(k,on){if(on)hold[k]=1;else delete hold[k];if(timer&&!dead){if(Object.keys(hold).length)timer.pause();else if(timer.playState==='paused')timer.play()}}
+ function out(fx){if(dead)return;dead=true;if(timer)timer.pause();var a=fx?fx():calm.matches?an(n,[{opacity:1},{opacity:0}],200):(an(n,[{opacity:1},{opacity:0}],220,'ease-in'),an(n,[{transform:'none'},{transform:'scale(1.03)',offset:.3},{transform:'translateY(-30%) scale(.7)'}],240,'ease-in'));a.onfinish=function(){n.remove();cur=null}}
+ pop.out=out;
+ n.querySelector('.int-go').onclick=function(){out();ask()};
+ n.querySelector('.int-x').onclick=function(){snooze();out()};
+ n.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')keep('over',1)});n.addEventListener('pointerleave',function(){keep('over',0)});
+ n.addEventListener('focusin',function(e){if(e.target.matches(':focus-visible'))keep('focus',1)});n.addEventListener('focusout',function(){keep('focus',0)});
+ /* follows the finger; a quick flick left, right or up throws it away */
+ n.addEventListener('pointerdown',function(e){if(dead||e.button||e.target.closest('button'))return;p={x:e.clientX,y:e.clientY,id:e.pointerId,dx:0,dy:0};hist=[[e.timeStamp,e.clientX,e.clientY]];n.setPointerCapture(e.pointerId);keep('drag',1)});
+ n.addEventListener('pointermove',function(e){if(!p||dead||e.pointerId!==p.id)return;var x=e.clientX-p.x,y=e.clientY-p.y;p.up=Math.abs(y)>Math.abs(x)&&y<0;p.dx=p.up?0:x;p.dy=p.up?y:0;hist.push([e.timeStamp,e.clientX,e.clientY]);while(hist.length>2&&e.timeStamp-hist[0][0]>90)hist.shift();
+  n.getAnimations().forEach(function(a){a.cancel()});n.style.transform='translate('+p.dx+'px,'+p.dy+'px)';n.style.opacity=1-Math.min(.6,Math.abs(p.dx)/n.offsetWidth*.7)});
+ function up(e){if(!p||e.pointerId!==p.id)return;var q=p,a=hist[0],b=hist[hist.length-1],dt=Math.max(1,b[0]-a[0]),v=(q.up?b[2]-a[2]:b[1]-a[1])/dt,W=n.offsetWidth,o=n.style.opacity||1,from='translate('+q.dx+'px,'+q.dy+'px)';p=null;keep('drag',0);if(dead||!q.dx&&!q.dy)return;
+  n.style.transform=n.style.opacity='';
+  if(e.type==='pointerup'&&(q.up?q.dy<-28||v<-.4:Math.abs(q.dx)>W*.38||Math.abs(v)>.45&&v*q.dx>0)){snooze();out(function(){return an(n,[{transform:from,opacity:o},{transform:q.up?'translateY(-160%)':'translateX('+(q.dx>0?115:-115)+'%)',opacity:0}],Math.max(120,300-Math.abs(v)*80),'ease-out')})}
+  else an(n,[{transform:from,opacity:o},{transform:'none',opacity:1}],420,'cubic-bezier(.2,1,.3,1)')}
+ n.addEventListener('pointerup',up);n.addEventListener('pointercancel',up);
+ var a=calm.matches?an(n,[{opacity:0},{opacity:1}],250):(an(n,[{opacity:0},{opacity:1}],140),an(n,[{transform:'translateY(-90%) scale(.6)'},{transform:'none'}],SPR.ms,SPR.e));
+ a.onfinish=a.oncancel=function(){if(timer||dead)return;timer=bar.animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],{duration:SEC*1000,fill:'both'});timer.onfinish=function(){out()};if(Object.keys(hold).length)timer.pause()}}
+function look(){if(cur&&!(!D.getElementById('start').hidden)&&pop.out)pop.out();pop()}
+text();new MutationObserver(text).observe(D.documentElement,{attributes:true,attributeFilter:['lang']});
+D.getElementById('pNew').after(pb);new MutationObserver(look).observe(D.getElementById('start'),{attributes:true,attributeFilter:['hidden']});
+D.addEventListener('visibilitychange',look);
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();E=e;pb.hidden=false;setTimeout(look,600)});
+addEventListener('appinstalled',function(){E=null;pb.hidden=true;if(pop.out)pop.out()});
+look();
+})();
+</script>
+</body></html>
